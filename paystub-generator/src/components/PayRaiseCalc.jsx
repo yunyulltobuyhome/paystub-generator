@@ -250,22 +250,16 @@ export default function PayRaiseCalc() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'What is a good annual raise?', a: 'Typical US merit increases run about 3–4% a year, roughly tracking inflation. Promotions and job changes usually deliver more — often 10–20%. A raise below the inflation rate is effectively a pay cut in real terms.' },
-              { q: 'Why is my raise so small in my paycheck?', a: 'The extra income is taxed at your marginal rate, and Social Security, Medicare, and state tax all apply. Benefit deductions may rise too. Keeping roughly 70% of a raise is normal.' },
-              { q: 'Will a raise push me into a higher tax bracket and cost me money?', a: 'No. US tax brackets are marginal, so only the income above the bracket threshold is taxed at the higher rate. A raise always leaves you with more after-tax money than before.' },
-              { q: 'How do I ask for a raise?', a: 'Come with market data for your role and location, a written record of your results, and a specific number. Working backwards from the take-home you need — see our net to gross calculator — helps you name a figure with confidence.' },
-            ].map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'What is a good annual raise?', a: 'Typical US merit increases run about 3–4% a year, roughly tracking inflation. Promotions and job changes usually deliver more — often 10–20%. A raise below the inflation rate is effectively a pay cut in real terms.' },
+          { q: 'Will a raise push me into a higher tax bracket and cost me money?', a: 'No. US tax brackets are marginal, so only the income above the bracket threshold is taxed at the higher rate. A raise always leaves you with more after-tax money than before.' },
+          { q: 'How do I ask for a raise?', a: 'Come with market data for your role and location, a written record of your results, and a specific number. Working backwards from the take-home you need — see our net to gross calculator — helps you name a figure with confidence.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <RelatedTools current="/pay-raise-calculator" />
 

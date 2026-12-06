@@ -27,13 +27,6 @@ const mid = rows.find((r) => r.salary === 60000)
 const top = rows[rows.length - 1]
 const example = takeHomeForState(60000, 'CA')
 
-const FAQ = [
-  { q: 'What is the difference between gross pay and net pay?', a: 'Gross pay is what you earn before anything is taken out — the number in your offer letter. Net pay is what actually reaches your bank account after taxes and deductions. The gap is typically 20-35% of gross.' },
-  { q: 'How much of my gross pay do I actually keep?', a: `It depends on income and state. Our computed figures for a single filer: about ${pc(mid.keptFed)} of a ${usd(60000)} salary survives federal tax and FICA, falling to roughly ${pc(mid.keptWorst)} in the highest-tax state we model. The share you keep drops as income rises, because federal brackets are progressive.` },
-  { q: 'Why is my net pay lower than a calculator said?', a: 'Most online estimates only subtract taxes. Real pay stubs also carry health, dental and vision premiums, retirement contributions, and sometimes union dues, garnishments, or local taxes. Those are deductions, not taxes, and they can easily be another 10% of gross.' },
-  { q: 'Does gross or net pay matter for a rental application?', a: 'Landlords almost always work from gross annual income, and the common rule of thumb is that rent should be under a third of it. Lenders vary — mortgage underwriting typically uses gross, while affordability checks may look at net. Read the request carefully before you send a number.' },
-  { q: 'Which number goes on my tax return?', a: 'Neither exactly. Your W-2 Box 1 shows gross wages minus pre-tax deductions, which is why it is usually lower than your stated salary and does not match either the gross or net on your final pay stub.' },
-]
 
 export default function GrossVsNetPay() {
   usePageMeta({
@@ -242,18 +235,6 @@ export default function GrossVsNetPay() {
             limitations are on our{' '}
             <Link to="/methodology" className="text-blue-600 hover:underline">methodology page</Link>.
           </p>
-        </section>
-
-        <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently asked questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
         </section>
 
         <RelatedGuides items={[

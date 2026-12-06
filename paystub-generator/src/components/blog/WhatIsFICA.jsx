@@ -20,14 +20,6 @@ const rows = LADDER.map((salary) => {
 const low = rows.find((r) => r.salary === 60000)
 const high = rows.find((r) => r.salary === 1000000)
 
-const FAQ = [
-  { q: 'What is FICA tax?', a: `FICA (Federal Insurance Contributions Act) is the payroll tax that funds Social Security and Medicare. Employees pay 6.2% for Social Security and 1.45% for Medicare — 7.65% combined — and the employer pays the same again on top.` },
-  { q: 'Is FICA the same percentage for everyone?', a: `No, and this surprises people. Social Security only applies to the first ${usd(BASE)} of wages in 2026, so above that the combined rate falls. A worker on ${usd(60000)} pays an effective 7.65%; someone on ${usd(1000000)} pays about ${(high.effective * 100).toFixed(2)}% — less than half the rate, because most of their pay is above the Social Security cap.` },
-  { q: 'What is the 2026 Social Security wage base?', a: `${usd(BASE)}. Once your year-to-date wages pass it, Social Security withholding stops for the rest of the calendar year and your take-home rises. Medicare has no cap and continues on every dollar.` },
-  { q: 'Why did my paycheck get bigger late in the year?', a: `If you earn more than ${usd(BASE)}, you hit the Social Security cap partway through the year. From that paycheck on, the 6.2% line disappears and your net pay rises by roughly that amount until January, when it resets.` },
-  { q: 'Do self-employed people pay FICA?', a: 'Effectively yes, as self-employment tax: 15.3% (12.4% Social Security + 2.9% Medicare) on 92.35% of net earnings, because you are paying both the employee and employer halves. Half of it is deductible against income tax, which softens the blow.' },
-  { q: 'Can I get out of paying FICA?', a: 'Almost never as an employee. Narrow exemptions exist — certain student workers at their own school, some religious objectors, and some non-resident visa holders — but for the overwhelming majority of US workers FICA is not optional and there is no election to reduce it. Unlike income tax, your W-4 does not change it.' },
-]
 
 export default function WhatIsFICA() {
   usePageMeta({
@@ -222,17 +214,14 @@ export default function WhatIsFICA() {
           </p>
         </section>
 
-        <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently asked questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Can I get out of paying FICA?', a: 'Almost never as an employee. Narrow exemptions exist — certain student workers at their own school, some religious objectors, and some non-resident visa holders — but for the overwhelming majority of US workers FICA is not optional and there is no election to reduce it. Unlike income tax, your W-4 does not change it.' },
+        ].map((item) => (
+        <section key={item.q}>
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </section>
+        ))}
 
         <section>
           <h2 className="text-base font-bold text-gray-800 mb-3">How we calculated the table</h2>

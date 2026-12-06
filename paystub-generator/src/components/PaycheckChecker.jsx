@@ -70,13 +70,6 @@ export default function PaycheckChecker() {
     </div>
   )
 
-  const FAQ = [
-    { q: 'How do I know if my paycheck is correct?', a: 'Check the parts that follow fixed rules. Social Security must be 6.2% of your FICA wages and Medicare 1.45%, overtime is normally 1.5x your rate beyond 40 hours a week, gross should equal your rate times your hours, and gross minus every deduction must equal your net pay. This tool checks all of those at once.' },
-    { q: 'My Social Security deduction looks wrong. What causes that?', a: 'Most often pre-tax insurance, which lowers the wages Social Security is charged on, or hitting the annual wage cap after which the deduction stops entirely. If neither applies, the percentage should be exactly 6.2% and a mismatch is worth raising with payroll.' },
-    { q: 'Why is no federal income tax being withheld from my paycheck?', a: 'That is usually a W-4 outcome rather than a mistake — low earnings, dependents claimed in Step 3, or an exempt claim will all produce $0. It is not an error by itself, but if it runs all year you may owe when you file.' },
-    { q: 'What should I do if my paycheck is wrong?', a: 'Start with payroll or HR and ask them to walk through the specific line. Bring the stub and the figure you expected. Most discrepancies are data-entry or setup issues that are corrected on the next run. If pay was genuinely withheld or overtime unpaid, your state labor department and the US Department of Labor handle wage complaints.' },
-    { q: 'Does this tool see my pay information?', a: 'No. Everything is calculated inside your browser and nothing is uploaded, stored, or shared. Closing the tab discards it.' },
-  ]
 
   const sevStyle = {
     error: { box: 'bg-red-50 border-red-200', tag: 'bg-red-600', label: 'Does not add up' },
@@ -321,17 +314,15 @@ export default function PaycheckChecker() {
           </p>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Why is no federal income tax being withheld from my paycheck?', a: 'That is usually a W-4 outcome rather than a mistake — low earnings, dependents claimed in Step 3, or an exempt claim will all produce $0. It is not an error by itself, but if it runs all year you may owe when you file.' },
+          { q: 'What should I do if my paycheck is wrong?', a: 'Start with payroll or HR and ask them to walk through the specific line. Bring the stub and the figure you expected. Most discrepancies are data-entry or setup issues that are corrected on the next run. If pay was genuinely withheld or overtime unpaid, your state labor department and the US Department of Labor handle wage complaints.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <RelatedTools current="/paycheck-checker" />
 

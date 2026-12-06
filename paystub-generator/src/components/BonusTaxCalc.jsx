@@ -151,21 +151,15 @@ export default function BonusTaxCalc() {
           </p>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'Why was my bonus taxed at 40%?', a: 'It likely felt that high because of the flat 22% federal supplemental rate plus 7.65% FICA and state tax. That is withholding, not your final tax rate — excess is refunded when you file.' },
-              { q: 'Can I avoid tax on my bonus?', a: 'You cannot avoid it, but you can reduce taxable income by directing the bonus into a 401(k) or HSA if your employer allows it. Always check with a tax professional.' },
-              { q: 'Is the bonus tax rate really 22%?', a: 'For federal withholding under the percentage method, yes — 22% on bonuses up to $1 million in 2026. Your actual tax owed depends on your total annual income.' },
-            ].map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Why was my bonus taxed at 40%?', a: 'It likely felt that high because of the flat 22% federal supplemental rate plus 7.65% FICA and state tax. That is withholding, not your final tax rate — excess is refunded when you file.' },
+          { q: 'Can I avoid tax on my bonus?', a: 'You cannot avoid it, but you can reduce taxable income by directing the bonus into a 401(k) or HSA if your employer allows it. Always check with a tax professional.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <RelatedTools current="/bonus-tax-calculator" />
 

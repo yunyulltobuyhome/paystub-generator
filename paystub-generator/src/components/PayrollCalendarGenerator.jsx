@@ -58,13 +58,6 @@ export default function PayrollCalendarGenerator() {
   const inputClass = 'w-full px-3 py-3 border border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-300 text-sm'
   const labelClass = 'block text-sm font-semibold text-gray-700 mb-1'
 
-  const FAQ = [
-    { q: 'How many pay periods are in a year?', a: 'Weekly pay gives 52 (occasionally 53), bi-weekly gives 26 (occasionally 27), semi-monthly always gives 24, and monthly always gives 12. The extra weekly or bi-weekly period happens because 52 weeks is slightly less than a full calendar year, so the dates drift forward.' },
-    { q: 'What is a 27 pay period year and why does it matter?', a: 'Roughly every 11 years a bi-weekly schedule produces 27 paydays instead of 26. Salaried employees paid a fixed amount per period would receive an extra payment, so employers must decide in advance whether to absorb the cost or spread the annual salary across 27 periods. Set your first payday above and the generator tells you immediately.' },
-    { q: 'What happens when payday falls on a weekend or holiday?', a: 'Banks do not process ACH transfers on weekends or federal holidays. Most employers move the payday to the preceding business day so employees are not paid late. The calendar below flags every affected date and shows the likely adjusted date.' },
-    { q: 'What is the difference between semi-monthly and bi-weekly?', a: 'Semi-monthly pays twice a month on fixed dates (commonly the 15th and last day) for 24 paychecks a year. Bi-weekly pays every 14 days for 26 paychecks. Bi-weekly paydays always land on the same weekday; semi-monthly dates move around the week.' },
-    { q: 'Is this payroll calendar official?', a: 'No. It is a planning tool generated from the schedule you enter. Your employer sets the actual pay dates, and their policy on weekend and holiday adjustments may differ from the common practice shown here.' },
-  ]
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
@@ -273,17 +266,14 @@ export default function PayrollCalendarGenerator() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'What is a 27 pay period year and why does it matter?', a: 'Roughly every 11 years a bi-weekly schedule produces 27 paydays instead of 26. Salaried employees paid a fixed amount per period would receive an extra payment, so employers must decide in advance whether to absorb the cost or spread the annual salary across 27 periods. Set your first payday above and the generator tells you immediately.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <RelatedTools current="/payroll-calendar" />
 

@@ -72,13 +72,6 @@ export default function TaxRefundCalc() {
   const inputClass = 'w-full px-3 py-3 border border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-300 text-sm'
   const labelClass = 'block text-sm font-semibold text-gray-700 mb-1'
 
-  const FAQ = [
-    { q: 'How is a tax refund calculated?', a: 'A refund is simply the difference between what you already paid and what you actually owe. Your employer withholds tax from every paycheck based on your W-4. At filing, your real tax is worked out from your income, deductions, and credits — if withholding exceeded that number, the difference comes back as a refund.' },
-    { q: 'Why is my refund smaller this year?', a: 'The most common reasons are a change in withholding on your W-4, a raise that moved more income into a higher bracket, a second job, losing a dependent credit as a child ages out, or extra untaxed income such as freelance work.' },
-    { q: 'Is a big refund a good thing?', a: 'A large refund means you lent the government money interest-free during the year. Many people prefer to adjust their W-4 so that less is withheld and more lands in each paycheck, aiming for a refund near zero.' },
-    { q: 'Does this calculator include state tax refunds?', a: 'No. This estimates your federal position only. State refunds are calculated separately under each state\'s own rules and brackets.' },
-    { q: 'Why does my estimate differ from my tax software?', a: 'This tool uses the standard deduction and a simplified child tax credit. It does not model itemized deductions, education or energy credits, the earned income credit, self-employment tax, capital gains, or many other provisions. Treat it as a ballpark, not a return.' },
-  ]
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
@@ -270,17 +263,14 @@ export default function TaxRefundCalc() {
           </p>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Why is my refund smaller this year?', a: 'The most common reasons are a change in withholding on your W-4, a raise that moved more income into a higher bracket, a second job, losing a dependent credit as a child ages out, or extra untaxed income such as freelance work.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <RelatedTools current="/tax-refund-calculator" />
 

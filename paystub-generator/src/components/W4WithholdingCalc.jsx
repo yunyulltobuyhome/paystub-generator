@@ -70,13 +70,6 @@ export default function W4WithholdingCalc() {
   const inputClass = 'w-full px-3 py-3 border border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-300 text-sm'
   const labelClass = 'block text-sm font-semibold text-gray-700 mb-1'
 
-  const FAQ = [
-    { q: 'What is a W-4 and when should I update it?', a: 'Form W-4 tells your employer how much federal income tax to withhold from each paycheck. Update it whenever your situation changes — a new job, marriage or divorce, a new child, a second job, or a large refund or bill last year.' },
-    { q: 'How do I withhold more tax from my paycheck?', a: 'Enter an additional amount on line 4(c) of your W-4. That amount is withheld from every paycheck on top of the standard calculation. This is the simplest lever if you owed money last year.' },
-    { q: 'How do I get more money in each paycheck?', a: 'If you consistently receive a large refund you are over-withholding. Claiming dependents on step 3, or reducing any extra withholding on line 4(c), lowers what comes out each pay period. Be careful not to under-withhold and owe at filing.' },
-    { q: 'What does "exempt" on a W-4 mean?', a: 'Claiming exempt means no federal income tax is withheld. You may only claim it if you had no tax liability last year and expect none this year. Claiming it incorrectly can lead to a large bill and potential penalties.' },
-    { q: 'Why did the W-4 stop using allowances?', a: 'The form was redesigned in 2020. Instead of counting allowances, it now asks directly about multiple jobs, dependents, other income, and deductions, which is intended to make withholding more accurate.' },
-  ]
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
@@ -296,17 +289,15 @@ export default function W4WithholdingCalc() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'What does "exempt" on a W-4 mean?', a: 'Claiming exempt means no federal income tax is withheld. You may only claim it if you had no tax liability last year and expect none this year. Claiming it incorrectly can lead to a large bill and potential penalties.' },
+          { q: 'Why did the W-4 stop using allowances?', a: 'The form was redesigned in 2020. Instead of counting allowances, it now asks directly about multiple jobs, dependents, other income, and deductions, which is intended to make withholding more accurate.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <RelatedTools current="/w4-withholding-calculator" />
 

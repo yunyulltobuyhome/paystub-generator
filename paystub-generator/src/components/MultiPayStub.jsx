@@ -210,18 +210,14 @@ export default function MultiPayStub() {
           <h2 className="text-base font-bold text-gray-800 mb-3">What is YTD on a Pay Stub?</h2>
           <p className="leading-relaxed">YTD (Year-to-Date) shows the total amount earned and deducted from the start of the calendar year up to the current pay date. Lenders, landlords, and accountants often look at YTD figures to verify income. This tool calculates YTD automatically across multiple pay periods, so each stub correctly accumulates totals.</p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'Can I generate multiple pay stubs at once?', a: 'Yes. Choose how many stubs you need (up to 12) and the tool generates them in sequence with running year-to-date totals — no need to re-enter data for each one.' },
-              { q: 'How is YTD calculated?', a: 'Each pay stub adds the current period\'s gross, taxes, and net pay to the running total from previous periods, giving an accurate year-to-date figure on every stub.' },
-              { q: 'Are these official pay stubs?', a: 'No. These are estimates for personal record-keeping only, using simplified tax rates. They are not official payroll documents. For exact per-state withholding, use our main paycheck calculator.' },
-            ].map((it, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4"><p className="font-semibold text-gray-700 mb-1">{it.q}</p><p className="text-gray-600 text-xs leading-relaxed">{it.a}</p></div>
-            ))}
-          </div>
+        {[
+          { q: 'How is YTD calculated?', a: 'Each pay stub adds the current period\'s gross, taxes, and net pay to the running total from previous periods, giving an accurate year-to-date figure on every stub.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
       </div>
     </div>
   )

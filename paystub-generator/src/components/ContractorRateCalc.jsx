@@ -289,23 +289,6 @@ export default function ContractorRateCalc() {
           </p>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'How much more should a 1099 contractor charge than a W-2 employee?', a: 'A common rule of thumb is 25–50% more, but the exact figure depends on your state, how much time off you take, and what you pay for health insurance. The calculator above works out your specific number instead of guessing.' },
-              { q: 'How do I convert a salary to an hourly contract rate?', a: 'Do not just divide by 2,080. Divide the grossed-up amount by your realistic billable hours — usually 1,600 to 1,900 a year once vacation, admin, and gaps between clients are removed.' },
-              { q: 'What is self-employment tax?', a: 'It is the contractor version of FICA: 12.4% Social Security plus 2.9% Medicare on 92.35% of net earnings. Half of it is deductible against income tax, which this calculator accounts for.' },
-              { q: 'Is 1099 or W-2 better?', a: 'Neither is universally better. W-2 offers benefits, paid leave, and employer-paid payroll taxes; 1099 offers higher rates, deductible business expenses, and flexibility. Compare total value, not headline pay.' },
-            ].map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
         <RelatedTools current="/1099-vs-w2-calculator" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">

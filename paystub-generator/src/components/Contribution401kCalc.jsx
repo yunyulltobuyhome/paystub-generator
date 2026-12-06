@@ -226,22 +226,14 @@ export default function Contribution401kCalc() {
           </p>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'How much will a 401(k) reduce my paycheck?', a: 'Less than the amount you contribute. Because contributions are pre-tax for income tax purposes, a $500 monthly contribution might reduce take-home pay by only $370–$400 depending on your bracket and state.' },
-              { q: 'Does a 401(k) reduce Social Security and Medicare taxes?', a: 'No. FICA taxes apply to your full gross wages regardless of traditional 401(k) contributions. Only federal and state income tax are reduced.' },
-              { q: 'How much should I contribute to my 401(k)?', a: 'A common starting point is contributing at least enough to receive your full employer match, since that match is additional compensation you are otherwise not paid. Many financial planners suggest working toward 10–15% of income including the match, but the right amount depends on your circumstances.' },
-              { q: 'Is there a limit on 401(k) contributions?', a: 'Yes. The IRS sets an annual employee deferral limit, with an additional catch-up amount for those aged 50 and over. Limits are adjusted each year, so check the current figures on IRS.gov or with your plan administrator.' },
-            ].map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Is there a limit on 401(k) contributions?', a: 'Yes. The IRS sets an annual employee deferral limit, with an additional catch-up amount for those aged 50 and over. Limits are adjusted each year, so check the current figures on IRS.gov or with your plan administrator.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <RelatedTools current="/401k-paycheck-calculator" />
 

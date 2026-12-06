@@ -295,22 +295,14 @@ export default function SelfEmploymentTaxCalc() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'How is self-employment tax calculated?', a: 'Your net profit (income minus business expenses) is multiplied by 92.35%, then by 15.3%. The Social Security portion (12.4%) only applies up to the annual wage base; the Medicare portion (2.9%) applies to all earnings.' },
-              { q: 'What are the 2026 quarterly due dates?', a: 'April 15, 2026 (Q1), June 15, 2026 (Q2), September 15, 2026 (Q3), and January 15, 2027 (Q4). If a date falls on a weekend or holiday, it moves to the next business day.' },
-              { q: 'Can business expenses lower my tax?', a: 'Yes — legitimate business expenses reduce your net profit, which lowers both your self-employment tax and income tax. Keep accurate records and receipts.' },
-              { q: 'Is this calculator a substitute for filing taxes?', a: 'No. This is a planning estimate only. It does not file taxes, does not account for every credit or deduction, and is not a substitute for professional tax advice or the IRS Form 1040-ES worksheet.' },
-            ].map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'What are the 2026 quarterly due dates?', a: 'April 15, 2026 (Q1), June 15, 2026 (Q2), September 15, 2026 (Q3), and January 15, 2027 (Q4). If a date falls on a weekend or holiday, it moves to the next business day.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <RelatedTools current="/self-employment-tax-calculator" />
 

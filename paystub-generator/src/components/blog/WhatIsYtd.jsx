@@ -17,14 +17,6 @@ const combined = JOB1 + JOB2
 const excessWages = Math.max(0, combined - BASE)
 const refundable = excessWages * FICA.socialSecurityRate
 
-const FAQ = [
-  { q: 'What does YTD mean on a paycheck?', a: 'Year-to-date — the running total of a figure from 1 January through the current pay date. Your stub shows YTD alongside the current period for gross pay, each tax, and usually each deduction, so you can see the year accumulating.' },
-  { q: 'Does YTD reset when I change jobs?', a: 'Yes, and this matters. A new employer starts your YTD at zero because they only report what they paid you. Your personal year-to-date income is the sum across employers, which no single pay stub shows.' },
-  { q: 'Can I be over-charged Social Security after changing jobs?', a: `Yes, and it is common. Each employer applies the ${usd(BASE)} wage base independently. On ${usd(JOB1)} from one job and ${usd(JOB2)} from another, roughly ${usd(refundable)} of excess Social Security tax is withheld. It is refundable on your federal return, but nothing prompts you to claim it.` },
-  { q: 'Why does my YTD gross not match my salary?', a: 'Part-year employment, unpaid leave, bonuses, overtime, and pay changes all move it. At year end, YTD gross should match your final gross for the year — but it will not match W-2 Box 1, which is after pre-tax deductions.' },
-  { q: 'How do I use YTD to project my annual income?', a: 'Divide YTD gross by the number of pay periods completed, then multiply by the total periods in the year. It is reliable for steady salaried pay and unreliable if your hours vary or a bonus is coming.' },
-  { q: 'Do landlords and lenders look at YTD?', a: 'Frequently. YTD is how they check that a recent stub is typical rather than an unusually good period, which is why stubs that show YTD totals are more useful in an application than ones that do not.' },
-]
 
 export default function WhatIsYtd() {
   usePageMeta({
@@ -158,18 +150,6 @@ export default function WhatIsYtd() {
             <li><strong>Were benefit premiums taken the expected number of times?</strong> YTD deductions divided by the premium should equal the number of paychecks so far.</li>
             <li><strong>Does the final stub of the year reconcile to your W-2?</strong> It will not match Box 1 exactly — see our <Link to="/guides/pay-stub-vs-w2" className="text-blue-600 hover:underline">pay stub vs W-2 guide</Link> for why, and how to check the difference is the right size.</li>
           </ul>
-        </section>
-
-        <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently asked questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
         </section>
 
         <section>

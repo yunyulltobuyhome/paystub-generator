@@ -222,22 +222,16 @@ export default function TimeCardCalc() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'Does this time card calculator handle overnight shifts?', a: 'Yes. If your clock-out time is earlier than your clock-in time (for example, in at 10:00 PM and out at 6:00 AM), the calculator assumes the shift crossed midnight and counts 8 hours.' },
-              { q: 'Are breaks paid or unpaid?', a: 'The break minutes you enter are treated as unpaid and subtracted from the shift. Under federal rules, short breaks (usually under 20 minutes) are generally paid, while bona fide meal periods of 30 minutes or more are generally unpaid. State rules vary.' },
-              { q: 'When does overtime start?', a: 'Under the federal FLSA, non-exempt employees earn overtime after 40 hours in a workweek. Some states (such as California) also require daily overtime after 8 hours — you can change the threshold above.' },
-              { q: 'Is my timesheet data saved?', a: 'No. Everything you type stays in your browser for this session only. Nothing is uploaded, stored, or shared.' },
-            ].map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Are breaks paid or unpaid?', a: 'The break minutes you enter are treated as unpaid and subtracted from the shift. Under federal rules, short breaks (usually under 20 minutes) are generally paid, while bona fide meal periods of 30 minutes or more are generally unpaid. State rules vary.' },
+          { q: 'When does overtime start?', a: 'Under the federal FLSA, non-exempt employees earn overtime after 40 hours in a workweek. Some states (such as California) also require daily overtime after 8 hours — you can change the threshold above.' },
+          { q: 'Is my timesheet data saved?', a: 'No. Everything you type stays in your browser for this session only. Nothing is uploaded, stored, or shared.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <RelatedTools current="/time-card-calculator" />
 

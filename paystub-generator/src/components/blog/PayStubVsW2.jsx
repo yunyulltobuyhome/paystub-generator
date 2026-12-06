@@ -14,14 +14,6 @@ const box1 = EX.gross - EX.health - EX.k401
 const box3 = EX.gross - EX.health
 const box5 = box3
 
-const FAQ = [
-  { q: 'What is the difference between a pay stub and a W-2?', a: 'A pay stub covers one pay period and is issued by your employer every payday. A W-2 is an annual summary of taxable wages and withholding, issued once after year end and also filed with the IRS. You file taxes from the W-2, not from stubs.' },
-  { q: 'Why does my W-2 show less than my salary?', a: `Because Box 1 is wages after pre-tax deductions, not gross pay. On a ${usd(EX.gross)} salary with ${usd(EX.health)} of pre-tax health premiums and a ${usd(EX.k401)} traditional 401(k) contribution, Box 1 reads ${usd(box1)}. Nothing is missing — those deductions came out before the wage was taxable.` },
-  { q: 'Why are Box 1 and Box 3 different on my W-2?', a: `Because a traditional 401(k) reduces income-tax wages but not Social Security wages. Box 3 minus Box 1 should equal your 401(k) contribution for the year almost exactly — in our example ${usd(box3)} − ${usd(box1)} = ${usd(EX.k401)}. It is a quick way to check your own W-2.` },
-  { q: 'Can I file my taxes with a pay stub?', a: 'You should not. Your final stub is a reasonable estimate, but it will not match Box 1 once pre-tax deductions and any imputed income are applied, and the IRS receives the W-2 directly. Filing from a stub is a common cause of a mismatch notice.' },
-  { q: 'What if my W-2 is wrong?', a: 'Ask your employer for a corrected W-2 (Form W-2c) and show the figures you believe are right. Comparing against your final pay stub of the year is the usual way to spot it. If the employer will not correct it, the IRS has a process for reporting the discrepancy.' },
-  { q: 'What if I never received a W-2?', a: 'Employers must furnish it by the end of January. If it has not arrived, check the address on file and any payroll portal first, then ask the employer. Your final December pay stub is useful evidence of what should be on it.' },
-]
 
 export default function PayStubVsW2() {
   usePageMeta({
@@ -199,17 +191,15 @@ export default function PayStubVsW2() {
           </p>
         </section>
 
-        <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently asked questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'What if my W-2 is wrong?', a: 'Ask your employer for a corrected W-2 (Form W-2c) and show the figures you believe are right. Comparing against your final pay stub of the year is the usual way to spot it. If the employer will not correct it, the IRS has a process for reporting the discrepancy.' },
+          { q: 'What if I never received a W-2?', a: 'Employers must furnish it by the end of January. If it has not arrived, check the address on file and any payroll portal first, then ask the employer. Your final December pay stub is useful evidence of what should be on it.' },
+        ].map((item) => (
+        <section key={item.q}>
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </section>
+        ))}
 
         <RelatedGuides items={[
           { to: '/guides/what-is-fica-tax', label: 'What Is FICA Tax? Why it is not 7.65% for everyone' },

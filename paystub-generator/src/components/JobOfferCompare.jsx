@@ -79,14 +79,6 @@ export default function JobOfferCompare() {
     </div>
   )
 
-  const FAQ = [
-    { q: 'How do you compare two job offers with different salaries?', a: 'Convert both to what actually reaches you over a year. Start from base pay plus bonus, subtract federal, state, and FICA taxes, subtract what the job costs you (health premiums, commuting), then add the employer 401(k) match. A $7,000 salary difference routinely reverses once state tax and a commute are included.' },
-    { q: 'Is a higher salary in a high-tax state worth it?', a: 'Often not. Moving from a no-income-tax state to one taxing around 9% costs roughly 9% of gross straight away, so the higher offer needs to clear that gap before it is even level. This tool shows the crossover point for your specific numbers.' },
-    { q: 'How much is a 401(k) match actually worth?', a: 'A 5% match on a $90,000 salary is $4,500 a year of additional compensation you would otherwise have to fund yourself. It is real money, though it lands in a retirement account rather than your bank, so it is counted separately from spendable pay here.' },
-    { q: 'Should a signing bonus decide my choice?', a: 'Be careful. A signing bonus is paid once, so it flatters the first year and does nothing thereafter. This calculator ranks offers on ongoing value and reports the first-year figure separately, so a one-off payment cannot win a multi-year decision on its own.' },
-    { q: 'How do I put a value on a commute?', a: 'Two ways, both of which matter. It costs money (fuel, transit, parking) and it costs time the job consumes but does not pay for. A 45-minute each-way commute is 7.5 unpaid hours a week — nearly a full working day — which is why the real hourly figure often separates offers that look close on salary.' },
-    { q: 'Does this account for cost of living differences?', a: 'No. It compares taxes, benefits, and job costs, not housing or groceries. A city with lower taxes may have higher rent. Treat the result as the pay-and-benefits half of the decision.' },
-  ]
 
   const medal = ['🥇', '🥈', '🥉']
 
@@ -324,17 +316,14 @@ export default function JobOfferCompare() {
           </ul>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Does this account for cost of living differences?', a: 'No. It compares taxes, benefits, and job costs, not housing or groceries. A city with lower taxes may have higher rent. Treat the result as the pay-and-benefits half of the decision.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <div className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">Next Steps</h2>

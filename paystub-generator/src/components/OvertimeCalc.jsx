@@ -173,21 +173,15 @@ export default function OvertimeCalc() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'What is time-and-a-half?', a: 'Time-and-a-half means 1.5 times your regular hourly rate, the federal minimum overtime rate for non-exempt employees working over 40 hours per week.' },
-              { q: 'Who is entitled to overtime pay?', a: 'Most hourly (non-exempt) employees are. Certain salaried executive, administrative, and professional employees who meet the FLSA salary and duties tests are exempt.' },
-              { q: 'Is overtime taxed differently?', a: 'No. Overtime is taxed like regular wages; it can feel higher because the extra income may fall in a higher withholding bracket for that pay period, but the tax rate itself is the same.' },
-            ].map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Who is entitled to overtime pay?', a: 'Most hourly (non-exempt) employees are. Certain salaried executive, administrative, and professional employees who meet the FLSA salary and duties tests are exempt.' },
+          { q: 'Is overtime taxed differently?', a: 'No. Overtime is taxed like regular wages; it can feel higher because the extra income may fall in a higher withholding bracket for that pay period, but the tax rate itself is the same.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <RelatedTools current="/overtime-calculator" />
 

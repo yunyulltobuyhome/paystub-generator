@@ -237,22 +237,15 @@ export default function PtoAccrualCalc() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'How do I calculate my PTO accrual rate?', a: 'Divide your total annual PTO hours by the hours you work in a year. For 15 days (120 hours) at 40 hours a week, that is 120 ÷ 2,080 = 0.0577 PTO hours per hour worked.' },
-              { q: 'How much PTO do I earn per paycheck?', a: 'Divide annual PTO hours by the number of pay periods: 26 for bi-weekly, 24 for semi-monthly, 12 for monthly, 52 for weekly.' },
-              { q: 'Does unused PTO have to be paid out when I leave?', a: 'It depends on the state and your employer policy. Some states treat accrued vacation as earned wages that must be paid out; others leave it to company policy. Check your state labor department and your handbook.' },
-              { q: 'What is a PTO accrual cap?', a: 'Many employers cap how much PTO you can bank. Once you hit the cap you stop accruing until you use some time — often called a "use it or lose it" or accrual ceiling policy, which some states restrict.' },
-            ].map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Does unused PTO have to be paid out when I leave?', a: 'It depends on the state and your employer policy. Some states treat accrued vacation as earned wages that must be paid out; others leave it to company policy. Check your state labor department and your handbook.' },
+          { q: 'What is a PTO accrual cap?', a: 'Many employers cap how much PTO you can bank. Once you hit the cap you stop accruing until you use some time — often called a "use it or lose it" or accrual ceiling policy, which some states restrict.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <RelatedTools current="/pto-accrual-calculator" />
 

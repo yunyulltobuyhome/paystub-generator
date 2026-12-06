@@ -246,21 +246,14 @@ export default function PaycheckCalc() {
           </p>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'How accurate is this paycheck calculator?', a: 'This calculator provides a close estimate using 2026 federal tax brackets, FICA rates, and state tax rates. Your actual paycheck may differ slightly due to pre-tax deductions (401k, health insurance), additional withholding elections on your W-4, or local city taxes.' },
-              { q: 'Which states have no income tax?', a: 'Nine states have no state income tax: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming. If you work in these states, your take-home pay is higher because no state tax is withheld.' },
-              { q: 'What is the difference between gross and net pay?', a: 'Gross pay is your total earnings before any deductions. Net pay (take-home pay) is what remains after federal tax, state tax, Social Security, and Medicare are withheld. Net pay is the amount deposited into your bank account.' },
-            ].map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Which states have no income tax?', a: 'Nine states have no state income tax: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming. If you work in these states, your take-home pay is higher because no state tax is withheld.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
       <div className="bg-white rounded-xl border border-gray-200/80 p-6 mt-6">
         <h2 className="text-base font-bold text-gray-800 mb-1">Paycheck Calculator by State</h2>
         <p className="text-xs text-gray-500 mb-4">

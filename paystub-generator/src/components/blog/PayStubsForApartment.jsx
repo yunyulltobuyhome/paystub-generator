@@ -24,13 +24,6 @@ const rows = LADDER.map((salary) => {
 const low = rows[0]
 const high = rows[rows.length - 1]
 
-const FAQ = [
-  { q: 'How many pay stubs do landlords ask for?', a: 'Two to three consecutive recent stubs is the norm, covering roughly the last 30 to 60 days. Some ask for a month, some for three. Anything older than 60 days is usually rejected as stale, so gather them close to when you apply.' },
-  { q: 'What is the 3x rent rule?', a: 'A screening shortcut where your gross monthly income must be at least three times the monthly rent — equivalently, annual gross of at least 40 times the rent. It is a landlord filter, not a budgeting rule, and it is applied to gross pay rather than what you actually take home.' },
-  { q: 'Can I rent if I do not have pay stubs?', a: 'Usually yes. Offer letters, bank statements showing deposits, tax returns, 1099s, or a letter from your employer are all commonly accepted. Self-employed and gig applicants normally lead with tax returns plus recent bank statements, and an organised summary helps considerably.' },
-  { q: 'Do landlords verify pay stubs with employers?', a: 'Larger property managers frequently do — by calling the employer, using a verification service, or requiring the offer letter and bank deposits to line up. Submitting anything inaccurate risks the application and, depending on what was submitted, can carry legal consequences.' },
-  { q: 'What if I earn enough but only just?', a: 'Options that commonly work: a co-signer or guarantor, offering a larger deposit or a few months up front, showing savings, or a longer lease term. Ask what the landlord will accept rather than assuming rejection — screening thresholds are often negotiable in a soft rental market.' },
-]
 
 export default function PayStubsForApartment() {
   usePageMeta({
@@ -203,17 +196,15 @@ export default function PayStubsForApartment() {
           </p>
         </section>
 
-        <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently asked questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Do landlords verify pay stubs with employers?', a: 'Larger property managers frequently do — by calling the employer, using a verification service, or requiring the offer letter and bank deposits to line up. Submitting anything inaccurate risks the application and, depending on what was submitted, can carry legal consequences.' },
+          { q: 'What if I earn enough but only just?', a: 'Options that commonly work: a co-signer or guarantor, offering a larger deposit or a few months up front, showing savings, or a longer lease term. Ask what the landlord will accept rather than assuming rejection — screening thresholds are often negotiable in a soft rental market.' },
+        ].map((item) => (
+        <section key={item.q}>
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </section>
+        ))}
 
         <RelatedGuides items={[
           { to: '/guides/gross-vs-net-pay', label: 'Gross Pay vs Net Pay — how much you keep' },

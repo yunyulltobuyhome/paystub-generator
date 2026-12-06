@@ -79,13 +79,6 @@ export default function RealHourlyWageCalc() {
   const inputClass = 'w-full px-3 py-2.5 border border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-300 text-sm'
   const labelClass = 'block text-xs font-semibold text-gray-700 mb-1'
 
-  const FAQ = [
-    { q: 'What is a real hourly wage?', a: 'It is what you actually keep, divided by all the time the job actually takes. Standard salary-to-hourly maths uses gross pay and 2,080 hours. Your real wage uses take-home pay after taxes, minus the costs the job creates, divided by paid hours plus unpaid overtime, commuting, and preparation time.' },
-    { q: 'Why is my real hourly wage so much lower than my salary suggests?', a: 'Three things compound. Taxes remove 20-35% of gross. Job-related costs like commuting, parking, and childcare come out of what is left. And the hours are larger than the contract says once commuting and unpaid overtime are counted. A 25-35% gap between nominal and real is common.' },
-    { q: 'Should I include childcare as a job cost?', a: 'Include it if you pay for it because you work. It is one of the largest job-related costs there is, and leaving it out can make a second household income look far more worthwhile than it is. If you would pay for the same care regardless, leave it out.' },
-    { q: 'How do I use this number?', a: 'As a comparison tool. Run it for your current job and again for an offer — a role paying less with a short commute and no unpaid overtime often wins on real wage. It is also useful for purchasing decisions: dividing a price by your real hourly wage shows how many hours of your life it actually costs.' },
-    { q: 'Does a remote job change the result much?', a: 'Usually a lot. Removing a 45-minute each-way commute gives back roughly 7.5 hours a week — nearly a full working day — plus the fuel, parking, and transit costs attached to it.' },
-  ]
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
@@ -324,17 +317,15 @@ export default function RealHourlyWageCalc() {
           <p className="text-xs text-gray-400 mt-2">*Equivalent 8-hour working days spent travelling, unpaid.</p>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Should I include childcare as a job cost?', a: 'Include it if you pay for it because you work. It is one of the largest job-related costs there is, and leaving it out can make a second household income look far more worthwhile than it is. If you would pay for the same care regardless, leave it out.' },
+          { q: 'How do I use this number?', a: 'As a comparison tool. Run it for your current job and again for an offer — a role paying less with a short commute and no unpaid overtime often wins on real wage. It is also useful for purchasing decisions: dividing a price by your real hourly wage shows how many hours of your life it actually costs.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <div className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">Next Steps</h2>

@@ -213,21 +213,15 @@ export default function EmploymentVerificationLetter() {
           </ul>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'Who should write and sign it?', a: 'An authorized representative of the employer — typically HR, a supervisor, or a company officer. It should be printed on company letterhead and signed to be considered valid.' },
-              { q: 'Should I include salary?', a: 'Only include compensation if the employee has requested or authorized it, since salary is sensitive information. Many verification letters confirm employment and title without stating salary.' },
-              { q: 'Is this a legal or official document?', a: 'This tool provides a template only. It becomes a legitimate verification document once an authorized employer representative reviews, completes, and signs it. It is not legal advice.' },
-            ].map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Who should write and sign it?', a: 'An authorized representative of the employer — typically HR, a supervisor, or a company officer. It should be printed on company letterhead and signed to be considered valid.' },
+          { q: 'Is this a legal or official document?', a: 'This tool provides a template only. It becomes a legitimate verification document once an authorized employer representative reviews, completes, and signs it. It is not legal advice.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
           ℹ️ Need to show income too? Create a <a href="/" className="underline font-semibold">pay stub</a> or

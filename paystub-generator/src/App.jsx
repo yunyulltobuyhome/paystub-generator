@@ -216,23 +216,16 @@ function HomePage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-            <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-            <div className="space-y-3">
-              {[
-                { q: 'Is this pay stub generator really free?', a: 'Yes — 100% free with no hidden fees, no watermark, and no sign-up required. Generate as many pay stubs as you need. Features that other sites charge for — multiple professional templates and company logo upload — are completely free here.' },
-                { q: 'Can I choose a template and add my company logo?', a: 'Yes. Choose from 4 professional pay stub templates (Classic Blue, Modern Slate, Minimal B&W, and Corporate Green) and optionally upload your company logo. Your logo is processed entirely in your browser and never uploaded to a server.' },
-                { q: 'Is it legal to generate your own pay stub?', a: 'Generating pay stubs for legitimate personal record-keeping is legal. However, using a pay stub to misrepresent your income to a lender, landlord, or government agency is fraud and is illegal. Always ensure all information entered is accurate and truthful.' },
-                { q: 'How do I save the pay stub as a PDF?', a: 'Click "Print / Save PDF" after generating your stub. In the print dialog, select "Save as PDF" as the destination. This works on all modern browsers on desktop and mobile.' },
-                { q: 'Will lenders or landlords accept this pay stub?', a: 'This tool generates pay stubs for personal record-keeping only. Whether a lender or landlord accepts it depends on their specific requirements. For official income verification, contact your employer or a licensed payroll provider.' },
-              ].map((item, i) => (
-                <div key={i} className="bg-gray-50 rounded-lg p-4">
-                  <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                  <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-                </div>
-              ))}
-            </div>
+          {[
+            { q: 'Is it legal to generate your own pay stub?', a: 'Generating pay stubs for legitimate personal record-keeping is legal. However, using a pay stub to misrepresent your income to a lender, landlord, or government agency is fraud and is illegal. Always ensure all information entered is accurate and truthful.' },
+            { q: 'How do I save the pay stub as a PDF?', a: 'Click "Print / Save PDF" after generating your stub. In the print dialog, select "Save as PDF" as the destination. This works on all modern browsers on desktop and mobile.' },
+            { q: 'Will lenders or landlords accept this pay stub?', a: 'This tool generates pay stubs for personal record-keeping only. Whether a lender or landlord accepts it depends on their specific requirements. For official income verification, contact your employer or a licensed payroll provider.' },
+          ].map((item) => (
+          <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+            <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+            <p className="leading-relaxed">{item.a}</p>
           </div>
+          ))}
 
           <div className="bg-white rounded-xl border border-gray-200/80 p-6">
             <h2 className="text-base font-bold text-gray-800 mb-3">Pay Stub Guides by State</h2>

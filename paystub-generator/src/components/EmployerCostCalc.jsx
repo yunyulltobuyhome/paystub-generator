@@ -247,22 +247,14 @@ export default function EmployerCostCalc() {
           </p>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'How much does an employee cost beyond their salary?', a: 'Typically 25–40% on top of base salary. Mandatory employer payroll taxes alone are roughly 8–10%, with health insurance and retirement benefits making up most of the remainder.' },
-              { q: 'What payroll taxes does an employer pay?', a: 'Employers pay a matching 6.2% Social Security and 1.45% Medicare on wages, plus FUTA (federal unemployment) and SUTA (state unemployment). Income tax is withheld from the employee, not paid by the employer.' },
-              { q: 'What is the difference between FUTA and SUTA?', a: 'FUTA is the federal unemployment tax — 6.0% on the first $7,000 of wages, usually reduced to 0.6% by a state credit. SUTA is the state equivalent; both the rate and wage base are set by your state and depend on your claims history.' },
-              { q: 'Is a contractor cheaper than an employee?', a: 'On paper often yes, because you avoid employer payroll taxes and benefits — but contractors charge more to compensate, and misclassifying an employee as a contractor carries serious penalties. Classification is determined by IRS and state tests, not by cost.' },
-            ].map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Is a contractor cheaper than an employee?', a: 'On paper often yes, because you avoid employer payroll taxes and benefits — but contractors charge more to compensate, and misclassifying an employee as a contractor carries serious penalties. Classification is determined by IRS and state tests, not by cost.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <RelatedTools current="/employee-cost-calculator" />
 

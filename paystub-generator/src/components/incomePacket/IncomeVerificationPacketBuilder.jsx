@@ -123,21 +123,15 @@ export default function IncomeVerificationPacketBuilder() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'What is an income verification packet?', a: 'A document that organizes your self-reported income — monthly totals, a profit and loss summary, and your income sources — into a single readable PDF, commonly used for rental applications, loans, or other income requests.' },
-              { q: 'Is this an official or certified document?', a: 'No. This tool organizes the numbers you provide into a readable format. It is not issued or verified by any government agency, employer, or financial institution, and does not guarantee acceptance by any landlord or lender.' },
-              { q: 'Is my income data saved anywhere?', a: 'No. Everything is processed in your browser and is never transmitted to or stored on a server. Your data is not saved to local storage either — closing or refreshing the page clears it.' },
-            ].map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Is this an official or certified document?', a: 'No. This tool organizes the numbers you provide into a readable format. It is not issued or verified by any government agency, employer, or financial institution, and does not guarantee acceptance by any landlord or lender.' },
+          { q: 'Is my income data saved anywhere?', a: 'No. Everything is processed in your browser and is never transmitted to or stored on a server. Your data is not saved to local storage either — closing or refreshing the page clears it.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800 leading-relaxed">
           ⚠️ This tool helps you organize self-reported income information into a readable document.

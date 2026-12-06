@@ -215,22 +215,15 @@ export default function NetToGrossCalc() {
           </ul>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'How do you calculate gross pay from net pay?', a: 'You cannot simply add the tax rate back, because tax brackets are progressive — the extra gross is taxed at your top rate. This calculator solves it by testing gross amounts until the after-tax result matches your target take-home.' },
-              { q: 'Why is the gross so much higher than the net I asked for?', a: 'Federal income tax, Social Security (6.2%), Medicare (1.45%), and state income tax all come out of gross pay. Combined, they commonly take 20–35% of a salary, so the gross needs to be meaningfully higher than your target take-home.' },
-              { q: 'Does this include pre-tax deductions like 401(k) or health insurance?', a: 'No. Those lower your taxable income, so if you have them you would need slightly less gross than shown. Use the paycheck calculator to model them exactly.' },
-              { q: 'Is this the same as a bonus gross-up?', a: 'It is the same idea. Employers "gross up" a bonus or relocation payment so the employee receives a specific amount after tax. Note that bonuses are often withheld at the flat 22% supplemental rate — see our bonus tax calculator.' },
-            ].map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'How do you calculate gross pay from net pay?', a: 'You cannot simply add the tax rate back, because tax brackets are progressive — the extra gross is taxed at your top rate. This calculator solves it by testing gross amounts until the after-tax result matches your target take-home.' },
+          { q: 'Is this the same as a bonus gross-up?', a: 'It is the same idea. Employers "gross up" a bonus or relocation payment so the employee receives a specific amount after tax. Note that bonuses are often withheld at the flat 22% supplemental rate — see our bonus tax calculator.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <RelatedTools current="/net-to-gross-calculator" />
 

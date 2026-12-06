@@ -19,14 +19,6 @@ const correctOtPremium = regularRate * 0.5 * otHours         // premium on the t
 const weeklyShortfall = correctOtPremium - naiveOtPremium
 const annualShortfall = weeklyShortfall * 52
 
-const FAQ = [
-  { q: 'How do I calculate overtime pay?', a: 'Take your regular rate — total pay for the week divided by total hours worked — and pay an extra half of it for every hour past 40, on top of the straight-time pay you already earned for those hours. For a simple hourly job with no bonuses that works out to the familiar 1.5× your hourly rate.' },
-  { q: 'Does a bonus change my overtime rate?', a: `Yes, if it is non-discretionary — production, attendance, or safety bonuses, and most shift differentials. It must be added into the regular rate before overtime is computed. In our worked example a ${usd0(EX.bonus)} weekly bonus lifts the regular rate from ${usd(EX.rate)} to ${usd(regularRate)}, and leaving it out underpays about ${usd(weeklyShortfall)} a week.` },
-  { q: 'Is overtime based on the workweek or the pay period?', a: 'The workweek. A fixed, recurring seven-day period is the unit under federal law. Working 30 hours one week and 50 the next in the same bi-weekly period is still 10 hours of overtime, even though the total is 80.' },
-  { q: 'Am I entitled to overtime if I am salaried?', a: 'Possibly. Being paid a salary does not by itself make you exempt — exemption depends on meeting both a salary threshold and a duties test. Many salaried employees are non-exempt and legally owed overtime.' },
-  { q: 'Does my state have different overtime rules?', a: 'Several do, and where they differ the rule more favourable to the employee applies. California and a few other states require daily overtime past 8 hours, and some have double-time rules. Check your state labor department for the specifics.' },
-  { q: 'Can my employer average my hours across two weeks?', a: 'Generally no for non-exempt employees. Averaging two weeks to avoid an overtime obligation is not permitted under the standard FLSA rules; each workweek stands alone.' },
-]
 
 export default function HowToCalculateOvertime() {
   usePageMeta({
@@ -177,18 +169,6 @@ export default function HowToCalculateOvertime() {
             <li>Compare the implied overtime rate on your stub to what the calculation gives. Our <Link to="/paycheck-checker" className="text-blue-600 hover:underline">paycheck checker</Link> flags overtime paid below 1.5×.</li>
             <li>If it looks short, ask payroll first — it is usually a setup issue rather than intent. If it is not resolved, the US Department of Labor and your state labor department handle wage complaints.</li>
           </ul>
-        </section>
-
-        <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently asked questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
         </section>
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">

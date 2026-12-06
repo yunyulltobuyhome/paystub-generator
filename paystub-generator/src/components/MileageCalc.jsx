@@ -219,22 +219,15 @@ export default function MileageCalc() {
           </p>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {[
-              { q: 'How do I calculate mileage reimbursement?', a: 'Multiply your qualifying business miles by the applicable rate per mile. For example, 1,200 miles at $0.70 per mile is $840. Always confirm the current-year IRS rate before filing.' },
-              { q: 'Standard mileage rate or actual expenses — which is better?', a: 'The standard rate is far simpler and often larger for high-mileage drivers. Actual expenses (gas, repairs, insurance, depreciation) can be better for expensive vehicles with lower mileage. There are restrictions on switching methods, so ask a tax professional.' },
-              { q: 'Can I deduct mileage as a W-2 employee?', a: 'Generally no. Unreimbursed employee business expenses are not deductible on federal returns for most employees under current law, though some states still allow it. Self-employed people and contractors can deduct business mileage.' },
-              { q: 'Is mileage reimbursement taxable income?', a: 'Reimbursement at or below the IRS standard rate under an accountable plan is generally not taxable. Amounts above the standard rate, or paid without proper substantiation, may be treated as taxable wages.' },
-            ].map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
+        {[
+          { q: 'Standard mileage rate or actual expenses — which is better?', a: 'The standard rate is far simpler and often larger for high-mileage drivers. Actual expenses (gas, repairs, insurance, depreciation) can be better for expensive vehicles with lower mileage. There are restrictions on switching methods, so ask a tax professional.' },
+          { q: 'Can I deduct mileage as a W-2 employee?', a: 'Generally no. Unreimbursed employee business expenses are not deductible on federal returns for most employees under current law, though some states still allow it. Self-employed people and contractors can deduct business mileage.' },
+        ].map((item) => (
+        <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+          <p className="leading-relaxed">{item.a}</p>
         </div>
+        ))}
 
         <RelatedTools current="/mileage-reimbursement-calculator" />
 
