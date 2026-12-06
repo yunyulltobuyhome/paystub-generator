@@ -65,13 +65,13 @@ const RELATED = {
 
 const DEFAULT_RELATED = ['/paycheck-calculator', '/time-card-calculator', '/salary', '/']
 
-export default function RelatedTools({ current, title = 'Related Free Tools' }) {
+export default function RelatedTools({ current, title = 'You might also need' }) {
   const paths = (RELATED[current] || DEFAULT_RELATED).filter((p) => p !== current && TOOLS[p]).slice(0, 4)
   if (paths.length === 0) return null
 
   return (
     <div className="bg-white rounded-xl border border-gray-200/80 p-6 print:hidden">
-      <h2 className="text-base font-bold text-gray-800 mb-3">{title}</h2>
+      <p className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3">{title}</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {paths.map((path) => {
           const t = TOOLS[path]

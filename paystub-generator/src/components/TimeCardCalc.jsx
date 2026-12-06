@@ -182,7 +182,7 @@ export default function TimeCardCalc() {
           <h2 className="text-base font-bold text-gray-800 mb-3">How to Use This Time Card Calculator</h2>
           <ol className="space-y-2 list-decimal list-inside leading-relaxed">
             <li>Enter the time you clocked in and out for each day you worked.</li>
-            <li>Add unpaid break minutes (a 30-minute lunch is typical) — these are subtracted automatically.</li>
+            <li>Add unpaid break minutes (a 30-minute lunch is typical): these are subtracted automatically.</li>
             <li>Optionally add your hourly rate to see gross pay for the week.</li>
             <li>Set the overtime threshold (40 hours under federal FLSA rules) and multiplier.</li>
           </ol>
@@ -224,7 +224,7 @@ export default function TimeCardCalc() {
 
         {[
           { q: 'Are breaks paid or unpaid?', a: 'The break minutes you enter are treated as unpaid and subtracted from the shift. Under federal rules, short breaks (usually under 20 minutes) are generally paid, while bona fide meal periods of 30 minutes or more are generally unpaid. State rules vary.' },
-          { q: 'When does overtime start?', a: 'Under the federal FLSA, non-exempt employees earn overtime after 40 hours in a workweek. Some states (such as California) also require daily overtime after 8 hours — you can change the threshold above.' },
+          { q: 'When does overtime start?', a: 'Under the federal FLSA, non-exempt employees earn overtime after 40 hours in a workweek. Some states (such as California) also require daily overtime after 8 hours: you can change the threshold above.' },
           { q: 'Is my timesheet data saved?', a: 'No. Everything you type stays in your browser for this session only. Nothing is uploaded, stored, or shared.' },
         ].map((item) => (
         <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">

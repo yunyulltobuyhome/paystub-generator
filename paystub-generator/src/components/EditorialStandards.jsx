@@ -49,9 +49,9 @@ export default function EditorialStandards() {
         <section>
           <h2 className="text-lg font-bold text-gray-800 mb-3">How we source figures</h2>
           <ul className="space-y-2 leading-relaxed">
-            <li><strong>Primary sources only.</strong> Tax and wage figures come from the IRS, the Social Security Administration, the Department of Labor, and state agencies — not from other calculator sites.</li>
+            <li><strong>Primary sources only.</strong> Tax and wage figures come from the IRS, the Social Security Administration, the Department of Labor, and state agencies, not from other calculator sites.</li>
             <li><strong>One source of truth.</strong> Every rate lives in a single place in our code. Our <Link to="/methodology" className="text-blue-600 hover:underline">methodology page</Link> renders directly from those constants, so the published figures cannot drift away from what the tools actually compute.</li>
-            <li><strong>Editable where volatile.</strong> When a figure changes often and we cannot verify it for your tax year — the IRS mileage rate, state unemployment rates — we make it an input you control and link the official source, instead of asserting a number that may be stale.</li>
+            <li><strong>Editable where volatile.</strong> When a figure changes often and we cannot verify it for your tax year (the IRS mileage rate, state unemployment rates), we make it an input you control and link the official source, instead of asserting a number that may be stale.</li>
           </ul>
         </section>
 

@@ -12,7 +12,7 @@ export default function NicheLanding() {
       ? `Proof of Income for ${data.label} (2026) | MyFreePayStub`
       : 'Proof of Income Guides | MyFreePayStub',
     description: data
-      ? `How ${data.label.toLowerCase()} can show proof of income for rental applications and loans — where to find your ${data.platforms} earnings records, and how to organize them into a free income verification packet.`
+      ? `How ${data.label.toLowerCase()} can show proof of income for rental applications and loans: where to find your ${data.platforms} earnings records, and how to organize them into a free income verification packet.`
       : 'Proof of income guides for freelancers and gig workers.',
     canonicalPath: data ? `/for/${niche}` : '/how-to-prove-income',
   })
@@ -30,8 +30,6 @@ export default function NicheLanding() {
   }
 
   const otherNiches = NICHE_LIST.filter((n) => n.slug !== niche).slice(0, 3)
-
-  const faq = data.faq.map(f => ({ q: f.q, a: f.a }))
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
@@ -60,14 +58,14 @@ export default function NicheLanding() {
         </section>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">When You Will Be Asked for Proof</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">When {data.label} Get Asked for Proof of Income</h2>
           <p className="leading-relaxed">{data.scenario}</p>
         </section>
 
         <ToolCTA
           to={`/income-verification-packet?occupation=${data.occupationPreset}`}
           title={`Build Your ${data.label} Income Packet`}
-          desc={`Organize your ${data.platforms} income into a clean PDF packet — free, no sign-up, nothing leaves your browser.`}
+          desc={`Organize your ${data.platforms} income into a clean PDF packet: free, no sign-up, nothing leaves your browser.`}
           label="Build My Packet →"
         />
 

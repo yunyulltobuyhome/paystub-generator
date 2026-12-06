@@ -120,12 +120,12 @@ function HomePage() {
             <h2 className="text-base font-bold text-gray-800 mb-3">More Free Tools</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
-                { path: '/invoice-generator', icon: 'receipt', title: 'Invoice Generator', desc: 'Create & download invoices — free, no watermark' },
+                { path: '/invoice-generator', icon: 'receipt', title: 'Invoice Generator', desc: 'Create & download invoices, free, no watermark' },
                 { path: '/self-employment-tax-calculator', icon: 'receipt', title: 'Self-Employment Tax Calculator', desc: '1099 & gig tax + quarterly payments' },
                 { path: '/job-offer-comparison-calculator', icon: 'scale', title: 'Compare Job Offers', desc: 'Which offer is actually better? Often not the big one' },
-                { path: '/paycheck-checker', icon: 'search', title: 'Is My Paycheck Correct?', desc: 'Audit your pay stub — FICA, overtime & net pay' },
+                { path: '/paycheck-checker', icon: 'search', title: 'Is My Paycheck Correct?', desc: 'Audit your pay stub: FICA, overtime & net pay' },
                 { path: '/real-hourly-wage-calculator', icon: 'hourglass', title: 'Real Hourly Wage', desc: 'What your job actually pays per hour' },
-                { path: '/paycheck-calculator', icon: 'banknote', title: 'Paycheck Calculator', desc: 'Take-home pay after taxes — all 50 states' },
+                { path: '/paycheck-calculator', icon: 'banknote', title: 'Paycheck Calculator', desc: 'Take-home pay after taxes, all 50 states' },
                 { path: '/tax-refund-calculator', icon: 'wallet', title: 'Tax Refund Calculator', desc: 'Estimate your federal refund or bill' },
                 { path: '/w4-withholding-calculator', icon: 'clipboard', title: 'W-4 Withholding Calculator', desc: 'Fix over- or under-withholding' },
                 { path: '/time-card-calculator', icon: 'clock', title: 'Time Card Calculator', desc: 'Weekly timesheet with breaks & overtime' },
@@ -161,10 +161,10 @@ function HomePage() {
             <ol className="space-y-2 list-decimal list-inside text-gray-600">
               {[
                 'Enter your employer and employee information',
-                'Add pay details — salary or hourly rate, pay frequency, and pay period dates',
+                'Add pay details: salary or hourly rate, pay frequency, and pay period dates',
                 'Select your filing status and work state for accurate tax withholding',
                 'Add any pre-tax deductions (health insurance, 401k, etc.)',
-                'Preview your pay stub and print or save as PDF — completely free',
+                'Preview your pay stub and print or save as PDF, completely free',
               ].map((step, i) => <li key={i}>{step}</li>)}
             </ol>
           </div>
@@ -273,7 +273,7 @@ function HomePage() {
           <div className="bg-white rounded-xl border border-gray-200/80 p-6">
             <h2 className="text-base font-bold text-gray-800 mb-3">$X an Hour Is How Much a Year?</h2>
             <p className="text-xs text-gray-500 mb-3">
-              Convert an hourly wage to yearly pay — before and after taxes in your state.
+              Convert an hourly wage to yearly pay, before and after taxes in your state.
             </p>
             <div className="flex flex-wrap gap-2">
               {[15, 18, 20, 25, 30, 40].map((r) => (
@@ -292,7 +292,7 @@ function HomePage() {
             <h2 className="text-base font-bold text-gray-800 mb-2">How These Calculators Work</h2>
             <p className="text-xs text-gray-600 leading-relaxed mb-3">
               These tools deal with your pay and your taxes, so we publish the rates, brackets, and
-              formulas behind every result — including what they deliberately leave out and where our
+              formulas behind every result, including what they deliberately leave out and where our
               figures are approximate. You should be able to check our work.
             </p>
             <div className="flex flex-wrap gap-2">
@@ -493,8 +493,8 @@ function Layout({ children }) {
             <p className="leading-relaxed">
               MyFreePayStub provides free tools for <strong>estimation and personal record-keeping purposes only</strong>.
               It is NOT a licensed payroll service, tax preparer, or financial advisor, and does not constitute
-              official payroll documentation. All pay stubs, tax figures, and calculator results — including
-              self-employment, paycheck, and quarterly tax estimates — are approximations based on 2026 IRS tables
+              official payroll documentation. All pay stubs, tax figures, and calculator results, including
+              self-employment, paycheck, and quarterly tax estimates, are approximations based on 2026 IRS tables
               and simplified state rates, and <strong>do not constitute tax, legal, or financial advice</strong>.
               Actual amounts may vary; always verify with the IRS and a qualified CPA or tax professional.
               <strong> Intentionally falsifying income information is illegal and may constitute fraud under
@@ -530,7 +530,7 @@ function Layout({ children }) {
               <Link to="/terms" className="hover:text-blue-500 transition-colors">Terms of Service</Link>
               <button onClick={openCookieSettings} className="hover:text-blue-500 transition-colors">Cookie settings</button>
             </div>
-            <p>© 2026 MyFreePayStub — Free Pay Stub Generator</p>
+            <p>© 2026 MyFreePayStub · Free Pay Stub Generator</p>
             <p>For informational and record-keeping purposes only. Not a licensed payroll service.</p>
           </div>
         </div>

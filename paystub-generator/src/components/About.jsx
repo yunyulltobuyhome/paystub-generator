@@ -17,7 +17,7 @@ export default function About() {
           <p className="leading-relaxed text-blue-700">
             MyFreePayStub is a free online pay stub generator built for US employees, freelancers,
             contractors, and small business owners. We provide accurate pay stub estimates using
-            official 2026 IRS tax tables and state tax rates for all 50 states — completely free,
+            official 2026 IRS tax tables and state tax rates for all 50 states, completely free,
             with no sign-up, no watermark, and no hidden fees.
           </p>
         </section>
@@ -28,7 +28,7 @@ export default function About() {
             Most pay stub generators online charge $5–$10 per stub or require a subscription.
             For freelancers, gig workers, and small business owners who just need a simple record
             of their earnings, that's unnecessary. MyFreePayStub was built to provide a genuinely
-            free, accurate, and easy-to-use alternative — with no strings attached.
+            free, accurate, and easy-to-use alternative, with no strings attached.
           </p>
         </section>
 
@@ -40,10 +40,10 @@ export default function About() {
           </p>
           <div className="space-y-2">
             {[
-              { name: 'IRS Publication 15-T — Federal Income Tax Withholding', url: 'https://www.irs.gov/publications/p15t' },
-              { name: 'IRS — Social Security & Medicare Tax Rates 2026', url: 'https://www.irs.gov/taxtopics/tc751' },
-              { name: 'IRS — FICA Wage Base 2026 ($184,500)', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/payroll-taxes' },
-              { name: 'State Revenue Departments — 50-State Tax Rates', url: 'https://www.taxfoundation.org/data/all/state/state-income-tax-rates/' },
+              { name: 'IRS Publication 15-T: Federal Income Tax Withholding', url: 'https://www.irs.gov/publications/p15t' },
+              { name: 'IRS: Social Security & Medicare Tax Rates 2026', url: 'https://www.irs.gov/taxtopics/tc751' },
+              { name: 'IRS: FICA Wage Base 2026 ($184,500)', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/payroll-taxes' },
+              { name: 'State Revenue Departments: 50-State Tax Rates', url: 'https://www.taxfoundation.org/data/all/state/state-income-tax-rates/' },
             ].map((s) => (
               <div key={s.name} className="bg-gray-50 rounded-lg p-3">
                 <a href={s.url} target="_blank" rel="noopener noreferrer"
@@ -82,9 +82,9 @@ export default function About() {
         <section>
           <h2 className="text-base font-bold text-gray-800 mb-3">How It's Free</h2>
           <p className="leading-relaxed">
-            MyFreePayStub is supported by Google AdSense advertising — small, non-intrusive ads
+            MyFreePayStub is supported by Google AdSense advertising: small, non-intrusive ads
             that appear on our pages. This allows us to keep the tool completely free for everyone.
-            All calculations happen in your browser — we never see your data.
+            All calculations happen in your browser: we never see your data.
           </p>
         </section>
 

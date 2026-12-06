@@ -65,7 +65,7 @@ export default function Methodology() {
         <h1 className="text-2xl font-extrabold text-gray-800 mt-3 mb-2">How We Calculate</h1>
         <p className="text-sm text-gray-500">
           Our tools deal with your pay and your taxes, so you should be able to check our work.
-          This page publishes every rate, bracket, and formula the calculators use — along with what
+          This page publishes every rate, bracket, and formula the calculators use, along with what
           they deliberately leave out.
         </p>
       </div>
@@ -142,7 +142,7 @@ export default function Methodology() {
         </section>
 
         <section>
-          <h2 className="text-lg font-bold text-gray-800 mb-3">3. State income tax — our biggest approximation</h2>
+          <h2 className="text-lg font-bold text-gray-800 mb-3">3. State income tax: our biggest approximation</h2>
           <p className="leading-relaxed">
             This is the part we are least precise about, and we would rather tell you plainly than
             imply more accuracy than we have.
@@ -171,7 +171,7 @@ export default function Methodology() {
           </div>
           <p className="leading-relaxed mt-3">
             <strong>What this means for you:</strong> our state figures are reliable for comparing
-            states against each other — the direction and rough size of the gap are right. They are
+            states against each other: the direction and rough size of the gap are right. They are
             not a substitute for your state's own withholding tables. We do not model local or city
             income taxes, state disability insurance, or paid family leave contributions at all.
           </p>
@@ -181,7 +181,7 @@ export default function Methodology() {
           <h2 className="text-lg font-bold text-gray-800 mb-3">4. Hours, overtime and conversions</h2>
           <p className="leading-relaxed">
             Salary-to-hourly conversions assume a full-time schedule of 40 hours a week across 52
-            weeks — 2,080 hours a year — unless a tool lets you set your own hours, in which case
+            weeks (2,080 hours a year) unless a tool lets you set your own hours, in which case
             yours are used. Overtime defaults to 1.5× the base rate beyond 40 hours in a workweek,
             following the federal Fair Labor Standards Act, with the threshold and multiplier
             editable because state rules and job classifications differ. Our payroll calendar
@@ -194,7 +194,7 @@ export default function Methodology() {
           <h2 className="text-lg font-bold text-gray-800 mb-3">5. Minimum wage</h2>
           <p className="leading-relaxed">
             The federal floor we use is {'$'}{FEDERAL_MIN_WAGE.toFixed(2)} an hour. State figures are
-            approximate and change often — many states adjust every January, and cities and counties
+            approximate and change often: many states adjust every January, and cities and counties
             frequently set higher local rates. Tipped employees, minors, trainees, and small
             employers may be subject to different rates entirely. Treat our{' '}
             <Link to="/minimum-wage" className="text-blue-600 hover:underline">minimum wage pages</Link>{' '}
@@ -253,14 +253,14 @@ export default function Methodology() {
           <p className="leading-relaxed">
             Rates change every year, and some change mid-year. Our tax constants live in one place in
             the codebase and this page renders directly from them, so what you read here is
-            necessarily what the calculators are using — it cannot quietly fall out of date while the
+            necessarily what the calculators are using: it cannot quietly fall out of date while the
             tools change. Where a figure is known to move often and we cannot verify it for your tax
             year, we make it an editable field and point you to the official source instead of
             asserting it.
           </p>
           <p className="leading-relaxed mt-3">
             Found a rate you believe is wrong? Please{' '}
-            <Link to="/contact" className="text-blue-600 hover:underline">tell us</Link> — corrections
+            <Link to="/contact" className="text-blue-600 hover:underline">tell us</Link>: corrections
             are the fastest way this page gets better, and we would rather be corrected than
             confidently wrong. Our{' '}
             <Link to="/editorial-standards" className="text-blue-600 hover:underline">editorial standards</Link>{' '}

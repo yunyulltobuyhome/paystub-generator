@@ -222,7 +222,7 @@ export default function PaycheckCalc() {
           <div className="bg-blue-50 border border-blue-200 rounded-xl p-5">
             <p className="font-bold text-blue-800 mb-1">Need a Pay Stub?</p>
             <p className="text-blue-700 text-xs mb-3">
-              Turn this calculation into a professional pay stub document — free, no sign-up.
+              Turn this calculation into a professional pay stub document, free, no sign-up.
             </p>
             <a href="/" className="inline-block bg-blue-600 text-white text-sm font-bold px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
               Create Free Pay Stub →
@@ -257,7 +257,7 @@ export default function PaycheckCalc() {
       <div className="bg-white rounded-xl border border-gray-200/80 p-6 mt-6">
         <h2 className="text-base font-bold text-gray-800 mb-1">Paycheck Calculator by State</h2>
         <p className="text-xs text-gray-500 mb-4">
-          Open a version pre-set to your state — each one also shows what the same salary would
+          Open a version pre-set to your state: each one also shows what the same salary would
           leave you in every other state.
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">

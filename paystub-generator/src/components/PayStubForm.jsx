@@ -316,7 +316,7 @@ export default function PayStubForm() {
           {/* Pre-tax deductions */}
           <div className="bg-white rounded-xl border border-gray-200/80 p-6">
             <h2 className="text-base font-bold text-gray-800 mb-1">Pre-Tax Deductions</h2>
-            <p className="text-xs text-gray-400 mb-4">(optional — leave blank if not applicable)</p>
+            <p className="text-xs text-gray-400 mb-4">(optional, leave blank if not applicable)</p>
             <div className="grid grid-cols-2 gap-3">
               {[
                 { key: 'health', label: 'Health Insurance' },

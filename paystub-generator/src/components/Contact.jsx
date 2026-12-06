@@ -62,7 +62,7 @@ export default function Contact() {
         <div className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-1">Send Us a Message</h2>
           <p className="text-xs text-gray-400 mb-4">
-            This form opens your own email app with the details filled in — nothing is submitted to or stored on our servers.
+            This form opens your own email app with the details filled in: nothing is submitted to or stored on our servers.
           </p>
           <div className="space-y-4">
             <div>

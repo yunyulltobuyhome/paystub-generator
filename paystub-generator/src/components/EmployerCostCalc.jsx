@@ -206,7 +206,7 @@ export default function EmployerCostCalc() {
             costs $75,000–$84,000 a year in practice.
           </p>
           <p className="leading-relaxed mt-3">
-            Some of that is legally required — the employer share of Social Security and Medicare,
+            Some of that is legally required: the employer share of Social Security and Medicare,
             federal unemployment tax (FUTA), state unemployment tax (SUTA), and in almost every state
             workers' compensation insurance. The rest (health cover, retirement match, equipment) is
             discretionary but usually necessary to hire competitively.
@@ -248,7 +248,7 @@ export default function EmployerCostCalc() {
         </div>
 
         {[
-          { q: 'Is a contractor cheaper than an employee?', a: 'On paper often yes, because you avoid employer payroll taxes and benefits — but contractors charge more to compensate, and misclassifying an employee as a contractor carries serious penalties. Classification is determined by IRS and state tests, not by cost.' },
+          { q: 'Is a contractor cheaper than an employee?', a: 'On paper often yes, because you avoid employer payroll taxes and benefits, but contractors charge more to compensate, and misclassifying an employee as a contractor carries serious penalties. Classification is determined by IRS and state tests, not by cost.' },
         ].map((item) => (
         <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
@@ -259,7 +259,7 @@ export default function EmployerCostCalc() {
         <RelatedTools current="/employee-cost-calculator" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ Estimates for budgeting only — not tax, legal, accounting, or payroll advice. SUTA rates,
+          ⚠️ Estimates for budgeting only, not tax, legal, accounting, or payroll advice. SUTA rates,
           wage bases, workers' compensation rates, and local payroll taxes vary by state, industry,
           and employer. Verify your figures with your state agency and a qualified payroll or tax
           professional.

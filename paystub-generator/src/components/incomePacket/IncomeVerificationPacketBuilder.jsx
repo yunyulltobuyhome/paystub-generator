@@ -51,7 +51,7 @@ export default function IncomeVerificationPacketBuilder() {
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">Income Verification Packet Builder</h1>
         <p className="text-sm text-gray-500">
-          Organize your self-reported income into a clean, professional PDF packet — built for
+          Organize your self-reported income into a clean, professional PDF packet, built for
           freelancers, rideshare and delivery drivers, and gig workers.
         </p>
       </div>
@@ -98,10 +98,10 @@ export default function IncomeVerificationPacketBuilder() {
         <div className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">What's in the Packet?</h2>
           <ul className="space-y-2 list-disc list-inside">
-            <li>Cover summary — your income snapshot and what's included</li>
-            <li>Income summary — monthly totals over your chosen period</li>
-            <li>Profit &amp; loss statement — income and expenses by category (if you add expenses)</li>
-            <li>Income source list — the clients or platforms you were paid by</li>
+            <li>Cover summary: your income snapshot and what's included</li>
+            <li>Income summary: monthly totals over your chosen period</li>
+            <li>Profit &amp; loss statement: income and expenses by category (if you add expenses)</li>
+            <li>Income source list: the clients or platforms you were paid by</li>
           </ul>
         </div>
 
@@ -125,7 +125,7 @@ export default function IncomeVerificationPacketBuilder() {
 
         {[
           { q: 'Is this an official or certified document?', a: 'No. This tool organizes the numbers you provide into a readable format. It is not issued or verified by any government agency, employer, or financial institution, and does not guarantee acceptance by any landlord or lender.' },
-          { q: 'Is my income data saved anywhere?', a: 'No. Everything is processed in your browser and is never transmitted to or stored on a server. Your data is not saved to local storage either — closing or refreshing the page clears it.' },
+          { q: 'Is my income data saved anywhere?', a: 'No. Everything is processed in your browser and is never transmitted to or stored on a server. Your data is not saved to local storage either: closing or refreshing the page clears it.' },
         ].map((item) => (
         <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>

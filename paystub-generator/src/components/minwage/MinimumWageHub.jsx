@@ -103,7 +103,7 @@ export default function MinimumWageHub() {
         <RelatedTools current="/minimum-wage" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ Rates are approximate and change frequently — many states adjust on January 1, and cities
+          ⚠️ Rates are approximate and change frequently: many states adjust on January 1, and cities
           and counties often set higher local minimums. Tipped employees, minors, small employers, and
           certain industries may be subject to different rates. Informational only, not legal advice.
           Verify with the{' '}

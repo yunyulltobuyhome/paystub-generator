@@ -48,10 +48,11 @@ export default function WhatIsFICA() {
 
       <div className="space-y-6 text-sm text-gray-600">
         <p className="leading-relaxed text-base">
-          Every explanation of FICA gives you the same number: 7.65%. It is correct for most people
-          and it is the least interesting thing about the tax. The part worth understanding is that
-          <strong> the rate you actually pay depends on how much you earn</strong> — and it goes
-          <em> down</em> as income rises, which is the opposite of how income tax behaves.
+          Social Security and Medicare take 7.65% of a typical paycheck. That rate holds only until
+          your wages for the year reach {usd(BASE)}. Past that point Social Security stops and
+          Medicare carries on alone, so the share of income you pay <strong>falls as you earn
+          more</strong>, the reverse of how income tax works. Below: what each line funds, the 2026
+          figures, and what the cap does to take-home pay.
         </p>
 
         <section>
@@ -78,14 +79,14 @@ export default function WhatIsFICA() {
           </div>
           <p className="leading-relaxed mt-3">
             Your employer pays a matching 6.2% and 1.45% on top of your wages. That employer half
-            never appears on your pay stub, but it is part of what you cost — our{' '}
+            never appears on your pay stub, but it is part of what you cost: our{' '}
             <Link to="/employee-cost-calculator" className="text-blue-600 hover:underline">employee cost calculator</Link>{' '}
             shows the full picture from the employer side.
           </p>
         </section>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">The part most articles skip: FICA is regressive</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">Why high earners pay a lower FICA rate</h2>
           <p className="leading-relaxed mb-3">
             Because Social Security stops at {usd(BASE)} and Medicare does not, the combined
             percentage you pay is flat up to the cap and then falls steadily. We ran the calculation
@@ -123,7 +124,7 @@ export default function WhatIsFICA() {
             </table>
           </div>
           <p className="leading-relaxed mt-3">
-            Read the last column. It holds at exactly 7.65% all the way to the cap, then drops — a
+            Read the last column. It holds at exactly 7.65% all the way to the cap, then drops: a
             worker on {usd(60000)} pays <strong>{(low.effective * 100).toFixed(2)}%</strong> of their
             wages to FICA, while someone on {usd(1000000)} pays{' '}
             <strong>{(high.effective * 100).toFixed(2)}%</strong>. In dollar terms the high earner
@@ -131,7 +132,7 @@ export default function WhatIsFICA() {
           </p>
           <p className="leading-relaxed mt-3">
             This is not a loophole or an error. Social Security benefits are also capped, so the
-            contribution is capped to match — you stop paying in because you stop accruing. Whether
+            contribution is capped to match: you stop paying in because you stop accruing. Whether
             that is the right design is a live policy argument, but the mechanic is deliberate and
             it is worth knowing it exists before you compare your pay stub to someone else's.
           </p>
@@ -148,7 +149,7 @@ export default function WhatIsFICA() {
             </li>
             <li>
               <strong>If you earn over {usd(BASE)}:</strong> you will cross the cap partway through
-              the year and your take-home will jump on that paycheck — the 6.2% line stops. It
+              the year and your take-home will jump on that paycheck: the 6.2% line stops. It
               resets every January, which is why January take-home is lower than December's.
             </li>
             <li>
@@ -159,7 +160,7 @@ export default function WhatIsFICA() {
             <li>
               <strong>Pre-tax health insurance lowers FICA; 401(k) does not.</strong> Section 125
               premiums come out before FICA is calculated. Traditional 401(k) deferrals reduce income
-              tax but are still fully subject to FICA — a distinction that trips up a lot of people
+              tax but are still fully subject to FICA: a distinction that trips up a lot of people
               checking their own stub.
             </li>
           </ul>
@@ -168,12 +169,12 @@ export default function WhatIsFICA() {
         <ToolCTA
           to="/paycheck-checker"
           title="Check your own FICA lines"
-          desc="Enter the numbers off your pay stub and we will tell you whether Social Security and Medicare were withheld at the right rate — including the cap and the surtax."
+          desc="Enter the numbers off your pay stub and we will tell you whether Social Security and Medicare were withheld at the right rate, including the cap and the surtax."
           label="Open Paycheck Checker →"
         />
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Where people go wrong reading these lines</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">Reading the two FICA lines on your stub</h2>
           <ul className="space-y-2 leading-relaxed">
             <li>
               <strong>Assuming a wrong-looking percentage means an error.</strong> If your Social
@@ -184,7 +185,7 @@ export default function WhatIsFICA() {
               <strong>Expecting the cap to reset on your work anniversary.</strong> It is a calendar
               year. Changing jobs mid-year is the awkward case: the new employer starts your wage
               base at zero and will over-withhold Social Security. You claim the excess back on your
-              federal return — it is not lost, but nobody tells you to look for it.
+              federal return: it is not lost, but nobody tells you to look for it.
             </li>
             <li>
               <strong>Thinking a raise past the cap is taxed harder.</strong> The opposite: income
@@ -194,7 +195,7 @@ export default function WhatIsFICA() {
             <li>
               <strong>Confusing FICA with federal income tax.</strong> They are separate lines with
               separate rules. FICA is a fixed percentage you cannot adjust; income tax withholding is
-              driven by your W-4 and you can change it — see our{' '}
+              driven by your W-4 and you can change it; see our{' '}
               <Link to="/w4-withholding-calculator" className="text-blue-600 hover:underline">W-4 calculator</Link>.
             </li>
           </ul>
@@ -215,7 +216,7 @@ export default function WhatIsFICA() {
         </section>
 
         {[
-          { q: 'Can I get out of paying FICA?', a: 'Almost never as an employee. Narrow exemptions exist — certain student workers at their own school, some religious objectors, and some non-resident visa holders — but for the overwhelming majority of US workers FICA is not optional and there is no election to reduce it. Unlike income tax, your W-4 does not change it.' },
+          { q: 'Can I get out of paying FICA?', a: 'Almost never as an employee. Narrow exemptions exist (certain student workers at their own school, some religious objectors, some non-resident visa holders), but for the overwhelming majority of US workers FICA is not optional and there is no election to reduce it. Unlike income tax, your W-4 does not change it.' },
         ].map((item) => (
         <section key={item.q}>
           <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
@@ -224,12 +225,11 @@ export default function WhatIsFICA() {
         ))}
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">How we calculated the table</h2>
-          <p className="leading-relaxed">
+          <p className="text-xs text-gray-400 leading-relaxed border-t border-gray-200/80 pt-4">
             Social Security is 6.2% of wages up to {usd(BASE)}; Medicare is 1.45% of all wages plus
             0.9% on the portion above {usd(SURTAX_AT)}. The table is generated by the same function
             our calculators call, so it cannot disagree with them. It assumes a single employer and
-            wages only — other income, and the employer's matching half, are outside it. Full detail
+            wages only: other income, and the employer's matching half, are outside it. Full detail
             and sources are on our{' '}
             <Link to="/methodology" className="text-blue-600 hover:underline">methodology page</Link>.
           </p>
@@ -238,7 +238,7 @@ export default function WhatIsFICA() {
         <RelatedGuides items={[
           { to: '/guides/how-to-read-your-pay-stub', label: 'How to Read Your Pay Stub' },
           { to: '/guides/gross-vs-net-pay', label: 'Gross Pay vs Net Pay' },
-          { to: '/paycheck-checker', label: 'Paycheck Checker — is your stub right?' },
+          { to: '/paycheck-checker', label: 'Paycheck Checker: is your stub right?' },
           { to: '/self-employment-tax-calculator', label: 'Self-Employment Tax Calculator' },
         ]} />
 

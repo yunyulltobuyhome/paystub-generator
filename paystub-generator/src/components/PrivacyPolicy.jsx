@@ -50,7 +50,7 @@ export default function PrivacyPolicy() {
             logo you add is read locally in your browser and is not uploaded. We have no technical
             ability to view or retrieve what you enter. When you close or refresh the page, that data
             is permanently cleared from your device's memory. The income verification packet builder
-            specifically does not use local storage either — its data exists only for your current
+            specifically does not use local storage either: its data exists only for your current
             session.
           </p>
         </section>
@@ -121,9 +121,9 @@ export default function PrivacyPolicy() {
             following legal bases under the UK GDPR and EU GDPR:
           </p>
           <ul className="space-y-2 ml-4 list-disc text-gray-600">
-            <li><strong>Consent</strong> (Art. 6(1)(a)) — for advertising and analytics cookies. You may withdraw consent at any time via “Cookie settings”.</li>
-            <li><strong>Legitimate interests</strong> (Art. 6(1)(f)) — to keep the site secure, prevent abuse, and run essential measurement, balanced against your rights.</li>
-            <li><strong>Legal obligation</strong> (Art. 6(1)(c)) — where we must retain or disclose information to comply with the law.</li>
+            <li><strong>Consent</strong> (Art. 6(1)(a)): for advertising and analytics cookies. You may withdraw consent at any time via “Cookie settings”.</li>
+            <li><strong>Legitimate interests</strong> (Art. 6(1)(f)): to keep the site secure, prevent abuse, and run essential measurement, balanced against your rights.</li>
+            <li><strong>Legal obligation</strong> (Art. 6(1)(c)): where we must retain or disclose information to comply with the law.</li>
           </ul>
         </section>
 

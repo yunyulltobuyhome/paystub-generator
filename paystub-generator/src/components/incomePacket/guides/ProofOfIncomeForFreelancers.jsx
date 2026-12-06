@@ -32,7 +32,7 @@ export default function ProofOfIncomeForFreelancers() {
 
       <div className="space-y-6 text-sm text-gray-600">
         <p className="leading-relaxed text-base">
-          Without a traditional employer, freelancers don't get a standard pay stub — but landlords,
+          Without a traditional employer, freelancers don't get a standard pay stub, but landlords,
           lenders, and other institutions still need to see reliable proof of income. Here's what
           typically counts, and how to organize it.
         </p>
@@ -68,8 +68,8 @@ export default function ProofOfIncomeForFreelancers() {
           <h2 className="text-base font-bold text-gray-800 mb-3">Organizing Multiple Clients</h2>
           <p className="leading-relaxed">
             Many freelancers get paid by several clients on different schedules, which can make raw
-            bank statements confusing to read. A clear income summary — total monthly income, plus a
-            list of your clients or platforms — is often easier for a reviewer to evaluate than a
+            bank statements confusing to read. A clear income summary (total monthly income plus a
+            list of your clients or platforms) is often easier for a reviewer to evaluate than a
             stack of individual invoices.
           </p>
         </section>
@@ -77,7 +77,7 @@ export default function ProofOfIncomeForFreelancers() {
         <ToolCTA
           to="/income-verification-packet"
           title="Organize Your Freelance Income"
-          desc="Turn your monthly income and client list into a clean, professional PDF packet — free, no sign-up, nothing leaves your browser."
+          desc="Turn your monthly income and client list into a clean, professional PDF packet: free, no sign-up, nothing leaves your browser."
           label="Build My Income Packet →"
         />
 

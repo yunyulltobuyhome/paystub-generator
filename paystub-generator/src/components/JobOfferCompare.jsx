@@ -100,7 +100,7 @@ export default function JobOfferCompare() {
         <h1 className="text-2xl font-extrabold text-gray-800 mt-3 mb-1">Job Offer Comparison Calculator</h1>
         <p className="text-sm text-gray-500">
           The bigger salary is not always the better offer. Compare what each one actually leaves you
-          after state taxes, benefits, and the commute — the numbers recruiters never put side by side.
+          after state taxes, benefits, and the commute: the numbers recruiters never put side by side.
         </p>
       </div>
 
@@ -115,8 +115,8 @@ export default function JobOfferCompare() {
           {result.upsetOnValue && result.baseGap > 0 && (
             <div className="mt-4 bg-white/15 rounded-xl p-3 text-sm">
               ⚡ <strong>Plot twist:</strong> {result.winner.label} has the{' '}
-              <strong>lower base salary</strong> — {fmt0(result.baseGap)} less than{' '}
-              {result.highestBase.label} — and still comes out ahead.
+              <strong>lower base salary</strong>: {fmt0(result.baseGap)} less than{' '}
+              {result.highestBase.label}, and still comes out ahead.
             </div>
           )}
           <div className="grid grid-cols-2 gap-3 mt-4">
@@ -299,7 +299,7 @@ export default function JobOfferCompare() {
             <li><strong>State income tax.</strong> The same salary can differ by 9-10% of gross depending purely on where you work. That gap alone swallows most raises.</li>
             <li><strong>The 401(k) match.</strong> Going from a 3% to a 5% match on $90,000 is $1,800 a year of pay that never appears in the salary line.</li>
             <li><strong>Health premiums.</strong> The difference between a $120 and a $350 monthly premium is $2,760 a year out of take-home.</li>
-            <li><strong>The commute.</strong> 45 minutes each way is 7.5 unpaid hours a week plus fuel and parking — it lowers your real hourly rate far more than most people expect.</li>
+            <li><strong>The commute.</strong> 45 minutes each way is 7.5 unpaid hours a week plus fuel and parking: it lowers your real hourly rate far more than most people expect.</li>
           </ul>
         </div>
 
@@ -343,7 +343,7 @@ export default function JobOfferCompare() {
         <RelatedTools current="/job-offer-comparison-calculator" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ Estimates for personal decision-making only — not tax, legal, financial, or career advice.
+          ⚠️ Estimates for personal decision-making only, not tax, legal, financial, or career advice.
           Take-home figures assume the standard deduction and an approximate flat state rate, and do
           not model local or city taxes, pre-tax elections, equity or stock compensation, relocation
           packages, or differences in cost of living between locations. Confirm every figure against

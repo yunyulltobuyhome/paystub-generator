@@ -266,11 +266,11 @@ export default function ContractorRateCalc() {
             pay cut. As a 1099 contractor you take on costs an employer used to absorb:
           </p>
           <ul className="space-y-2 leading-relaxed mt-3">
-            <li><strong>Self-employment tax</strong> — employees split FICA with their employer (7.65% each). Contractors pay the full 15.3% themselves.</li>
-            <li><strong>No paid time off</strong> — every vacation day, holiday, and sick day is unbilled.</li>
-            <li><strong>Health insurance</strong> — the employer subsidy disappears.</li>
-            <li><strong>No 401(k) match</strong> — an immediate loss of employer contributions.</li>
-            <li><strong>Unbillable time</strong> — sales, invoicing, and gaps between contracts are unpaid.</li>
+            <li><strong>Self-employment tax</strong>: employees split FICA with their employer (7.65% each). Contractors pay the full 15.3% themselves.</li>
+            <li><strong>No paid time off</strong>: every vacation day, holiday, and sick day is unbilled.</li>
+            <li><strong>Health insurance</strong>: the employer subsidy disappears.</li>
+            <li><strong>No 401(k) match</strong>: an immediate loss of employer contributions.</li>
+            <li><strong>Unbillable time</strong>: sales, invoicing, and gaps between contracts are unpaid.</li>
           </ul>
           <p className="leading-relaxed mt-3">
             Once these are added up, contractors typically need <strong>25–50% more gross</strong> than
@@ -292,7 +292,7 @@ export default function ContractorRateCalc() {
         <RelatedTools current="/1099-vs-w2-calculator" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ Estimates for planning only — not tax, legal, or financial advice. Worker classification
+          ⚠️ Estimates for planning only, not tax, legal, or financial advice. Worker classification
           (whether a role may legally be 1099 rather than W-2) is decided by IRS and state rules, not
           by preference. Consult a qualified tax professional before making a decision.
         </div>

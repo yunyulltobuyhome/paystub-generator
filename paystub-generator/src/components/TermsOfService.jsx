@@ -14,7 +14,7 @@ export default function TermsOfService() {
       <div className="space-y-8 text-sm text-gray-600">
 
         <section className="bg-red-50 border border-red-200 rounded-xl p-5">
-          <h2 className="text-base font-bold text-red-800 mb-2">⚠️ Important — Read Before Using</h2>
+          <h2 className="text-base font-bold text-red-800 mb-2">⚠️ Important: Read Before Using</h2>
           <ul className="space-y-2 text-red-700">
             <li>❌ This tool is <strong>NOT</strong> a licensed payroll service</li>
             <li>❌ Pay stubs generated here are <strong>NOT</strong> official payroll documents</li>
@@ -28,7 +28,7 @@ export default function TermsOfService() {
           <h2 className="text-base font-bold text-gray-800 mb-3">1. Acceptance of Terms</h2>
           <p className="leading-relaxed">
             By accessing or using this website and any of its tools, calculators, or document
-            generators — including the pay stub generator, paycheck calculator, hourly-to-salary
+            generators, including the pay stub generator, paycheck calculator, hourly-to-salary
             calculator, overtime calculator, bonus tax calculator, self-employment / 1099 tax
             calculator, multiple pay stub generator, invoice generator, employment verification
             letter generator, and income verification packet builder (collectively, "the Tool") —
@@ -39,7 +39,7 @@ export default function TermsOfService() {
         </section>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">2. Nature of the Tool — Not a Payroll Service</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">2. Nature of the Tool: Not a Payroll Service</h2>
           <p className="leading-relaxed mb-3">
             MyFreePayStub is a free online tool that generates pay stub documents based on information
             provided by the user. It is provided for <strong>informational and general record-keeping
@@ -75,7 +75,7 @@ export default function TermsOfService() {
               only</strong>. An employment verification letter is not valid unless it is completed and
               signed by an authorized representative of the actual employer. Issuing a verification
               letter, invoice, or pay stub that <strong>misrepresents employment, income, or job
-              title</strong> — or signing one without authority to do so — may constitute fraud.
+              title</strong> (or signing one without authority to do so) may constitute fraud.
             </li>
             <li>
               The income verification packet builder only <strong>formats income figures you
@@ -83,7 +83,7 @@ export default function TermsOfService() {
               accuracy of that information, and is <strong>not issued or verified by any government
               agency, employer, or financial institution</strong>. It does not guarantee that any
               landlord, lender, or other third party will accept the resulting document. Data you
-              enter is processed only in your browser for the current session — it is never sent to
+              enter is processed only in your browser for the current session: it is never sent to
               or stored on our servers, and is not saved to your device (no local storage); closing
               or refreshing the page clears it.
             </li>
@@ -91,7 +91,7 @@ export default function TermsOfService() {
         </section>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">3. Prohibited Uses — Fraud Warning</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">3. Prohibited Uses: Fraud Warning</h2>
           <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-3">
             <p className="text-red-800 font-bold text-sm">
               ⚠️ Using this Tool to create fraudulent income documentation is a serious crime.

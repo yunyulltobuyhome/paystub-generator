@@ -75,7 +75,7 @@ export default function PayrollCalendarGenerator() {
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">{year} Payroll Calendar Generator</h1>
         <p className="text-sm text-gray-500">
-          Every payday for the year, built from your own schedule — with pay periods, bank holiday
+          Every payday for the year, built from your own schedule, with pay periods, bank holiday
           warnings, and a heads-up if you land in a 27-pay-period year.
         </p>
       </div>
@@ -121,7 +121,7 @@ export default function PayrollCalendarGenerator() {
             <p className="text-xs text-gray-400 mt-1">
               {frequency === 'monthly'
                 ? 'The day of the month is used; short months fall back to the last day.'
-                : 'Enter any single payday you know — the whole year is projected from it.'}
+                : 'Enter any single payday you know: the whole year is projected from it.'}
             </p>
           </div>
         )}
@@ -150,7 +150,7 @@ export default function PayrollCalendarGenerator() {
         <div className="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900">
           ⚠️ <strong>This is a {rows.length}-pay-period year.</strong> On this schedule {year} contains
           one more payday than the usual {freqMeta.perYear}. For salaried staff paid a fixed amount
-          each period, that is an extra payroll run to budget for — employers typically either absorb
+          each period, that is an extra payroll run to budget for, employers typically either absorb
           the additional cost or divide the annual salary by {rows.length} instead of {freqMeta.perYear}.
         </div>
       )}
@@ -184,9 +184,9 @@ export default function PayrollCalendarGenerator() {
                           </td>
                           <td className="p-2 border border-gray-200 text-gray-600">
                             {r.holiday
-                              ? <span className="text-amber-700">{r.holiday} — likely paid {fmtDate(r.adjusted)}</span>
+                              ? <span className="text-amber-700">{r.holiday}, likely paid {fmtDate(r.adjusted)}</span>
                               : r.isWeekend
-                              ? <span className="text-amber-700">Weekend — likely paid {fmtDate(r.adjusted)}</span>
+                              ? <span className="text-amber-700">Weekend, likely paid {fmtDate(r.adjusted)}</span>
                               : ''}
                           </td>
                         </tr>

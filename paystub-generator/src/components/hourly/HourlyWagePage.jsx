@@ -89,7 +89,7 @@ export default function HourlyWagePage() {
       <div className="space-y-6 text-sm text-gray-600">
         <p className="leading-relaxed text-base">
           <strong>${rate} an hour</strong> is <strong>{fmt0(annual)} a year</strong> working full time
-          (40 hours a week, 52 weeks). Here's the full breakdown — monthly, weekly, and part-time pay,
+          (40 hours a week, 52 weeks). Here's the full breakdown: monthly, weekly, and part-time pay,
           and what you actually keep after 2026 taxes in each state.
         </p>
 
@@ -143,7 +143,7 @@ export default function HourlyWagePage() {
         <section>
           <h2 className="text-base font-bold text-gray-800 mb-3">Take-Home Pay by State (2026)</h2>
           <p className="leading-relaxed mb-3">
-            Estimated annual take-home for ${rate} an hour full time, single filer — highest first.
+            Estimated annual take-home for ${rate} an hour full time, single filer, highest first.
             Tap a state for its full paycheck guide.
           </p>
           <div className="overflow-x-auto">
@@ -179,7 +179,7 @@ export default function HourlyWagePage() {
 
         <RelatedGuides items={[
           ...relatedRates.map((r) => ({ to: `/hourly/${hourlyWageSlug(r)}`, label: `$${r} an Hour a Year` })),
-          { to: '/salary', label: 'Salary After Tax — by amount' },
+          { to: '/salary', label: 'Salary After Tax: by amount' },
           { to: '/hourly-to-salary-calculator', label: 'Hourly to Salary Calculator' },
         ]} />
 

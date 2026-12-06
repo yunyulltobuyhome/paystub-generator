@@ -60,7 +60,7 @@ export default function EmbedFrame() {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center p-6 text-center">
         <a href="https://myfreepaystub.com" className="text-blue-600 font-bold underline">
-          MyFreePayStub — Free Pay Stub & Tax Tools
+          MyFreePayStub · Free Pay Stub & Tax Tools
         </a>
       </div>
     )
@@ -75,7 +75,7 @@ export default function EmbedFrame() {
       <div className="border-t border-gray-200 py-3 text-center">
         <a href={target} target="_blank" rel="noopener"
           className="text-xs font-semibold text-blue-600 hover:underline">
-          ⚡ Powered by MyFreePayStub — Free {entry.title}
+          ⚡ Powered by MyFreePayStub · Free {entry.title}
         </a>
       </div>
     </div>

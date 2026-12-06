@@ -133,7 +133,7 @@ export default function MultiPayStub() {
               </table>
             </div>
             <div className="px-6 py-2 bg-gray-50 text-center">
-              <p className="text-xs text-gray-400">For record-keeping purposes only. Estimates — not an official payroll document.</p>
+              <p className="text-xs text-gray-400">For record-keeping purposes only. Estimates, not an official payroll document.</p>
             </div>
           </div>
         ))}

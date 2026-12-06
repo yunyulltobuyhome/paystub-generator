@@ -17,7 +17,7 @@ export default function HowToReadPayStub() {
     <div className="max-w-3xl mx-auto px-4 py-8">
       <ArticleJsonLd
         headline="How to Read Your Pay Stub: A Complete Guide (2026)"
-        description="Understand every line on your pay stub — gross pay, federal & state tax, FICA, deductions, net pay, and YTD totals."
+        description="Understand every line on your pay stub: gross pay, federal & state tax, FICA, deductions, net pay, and YTD totals."
         slug="/guides/how-to-read-your-pay-stub"
       />
 
@@ -136,7 +136,7 @@ export default function HowToReadPayStub() {
           { to: '/guides/what-is-ytd-on-a-paycheck', label: 'What Is YTD on a Paycheck?' },
           { to: '/guides/what-is-fica-tax', label: 'What Is FICA Tax? Social Security & Medicare Explained' },
           { to: '/guides/how-many-pay-stubs-for-apartment', label: 'How Many Pay Stubs Do You Need to Rent an Apartment?' },
-          { to: '/paycheck-calculator', label: 'Paycheck Calculator — estimate your take-home pay' },
+          { to: '/paycheck-calculator', label: 'Paycheck Calculator: estimate your take-home pay' },
         ]} />
 
         <ArticleDisclaimer />

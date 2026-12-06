@@ -124,7 +124,7 @@ export default function BonusTaxCalc() {
           </div>
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800 leading-relaxed">
             ℹ️ This uses the IRS flat 22% supplemental withholding method (37% over $1M) plus FICA and an
-            estimated state rate. It shows <strong>withholding</strong>, not your final tax — over- or
+            estimated state rate. It shows <strong>withholding</strong>, not your final tax: over- or
             under-withholding is settled when you file. Social Security applies only up to the annual
             wage base. Not tax advice; consult a CPA for your situation.
           </div>
@@ -147,12 +147,12 @@ export default function BonusTaxCalc() {
           </ul>
           <p className="leading-relaxed mt-3">
             Either way, Social Security (6.2%), Medicare (1.45%), and any state income tax also apply.
-            Withholding isn't your final tax bill — if too much is withheld, you get it back at tax time.
+            Withholding isn't your final tax bill: if too much is withheld, you get it back at tax time.
           </p>
         </div>
 
         {[
-          { q: 'Why was my bonus taxed at 40%?', a: 'It likely felt that high because of the flat 22% federal supplemental rate plus 7.65% FICA and state tax. That is withholding, not your final tax rate — excess is refunded when you file.' },
+          { q: 'Why was my bonus taxed at 40%?', a: 'It likely felt that high because of the flat 22% federal supplemental rate plus 7.65% FICA and state tax. That is withholding, not your final tax rate: excess is refunded when you file.' },
           { q: 'Can I avoid tax on my bonus?', a: 'You cannot avoid it, but you can reduce taxable income by directing the bonus into a 401(k) or HSA if your employer allows it. Always check with a tax professional.' },
         ].map((item) => (
         <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">

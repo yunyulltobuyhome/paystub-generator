@@ -2,7 +2,7 @@ import { usePageMeta } from '../../hooks/usePageMeta'
 import { ArticleJsonLd, ArticleByline, ToolCTA, RelatedGuides, ArticleDisclaimer } from './blogShared'
 
 const FAQ = [
-  { q: 'What is the difference between federal and state income tax?', a: 'Federal income tax is set by the IRS and applies nationwide using progressive brackets (10%–37%). State income tax is set by each state — some have no income tax, others use flat or progressive rates up to about 13.3%.' },
+  { q: 'What is the difference between federal and state income tax?', a: 'Federal income tax is set by the IRS and applies nationwide using progressive brackets (10%–37%). State income tax is set by each state: some have no income tax, others use flat or progressive rates up to about 13.3%.' },
   { q: 'Which states have no income tax?', a: 'Nine states have no state income tax: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming.' },
 ]
 
@@ -41,7 +41,7 @@ export default function FederalVsStateTax() {
           <p className="leading-relaxed mb-3">
             Federal income tax is collected by the IRS and funds federal government programs
             including national defense, Social Security, Medicare, federal highways, and more.
-            It uses a <strong>progressive tax bracket system</strong> — meaning higher income
+            It uses a <strong>progressive tax bracket system</strong>, meaning higher income
             is taxed at higher rates, but only the portion within each bracket.
           </p>
           <div className="overflow-x-auto">
@@ -82,7 +82,7 @@ export default function FederalVsStateTax() {
           <p className="leading-relaxed mb-3">
             State income tax is collected by your state government and funds state programs
             including schools, roads, police, and public services. State tax rates vary enormously
-            — from zero in nine states to over 13% in California.
+           : from zero in nine states to over 13% in California.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-xs border-collapse">
@@ -125,8 +125,8 @@ export default function FederalVsStateTax() {
               <tbody>
                 {[
                   ['Who collects it', 'IRS (federal government)', 'State revenue department'],
-                  ['Rate structure', 'Progressive (10%–37%)', 'Varies — flat or progressive'],
-                  ['Applies everywhere', 'Yes — all 50 states', 'No — 9 states have $0'],
+                  ['Rate structure', 'Progressive (10%–37%)', 'Varies: flat or progressive'],
+                  ['Applies everywhere', 'Yes, all 50 states', 'No, 9 states have $0'],
                   ['Standard deduction', '$16,100 (single, 2026)', 'Varies by state'],
                   ['Filed with', 'Form 1040 (April 15)', 'State return (varies)'],
                   ['What it funds', 'Federal programs', 'State programs'],
@@ -199,7 +199,7 @@ export default function FederalVsStateTax() {
         <RelatedGuides items={[
           { to: '/guides/what-is-fica-tax', label: 'What Is FICA Tax? Social Security & Medicare' },
           { to: '/guides/how-to-read-your-pay-stub', label: 'How to Read Your Pay Stub' },
-          { to: '/paycheck-calculator', label: 'Paycheck Calculator — all 50 states' },
+          { to: '/paycheck-calculator', label: 'Paycheck Calculator: all 50 states' },
         ]} />
 
         <ArticleDisclaimer />

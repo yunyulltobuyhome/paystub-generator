@@ -89,7 +89,7 @@ export default function SalaryAfterTax() {
       <div className="space-y-6 text-sm text-gray-600">
         <p className="leading-relaxed text-base">
           A <strong>${amountStr}</strong> annual salary works out to about <strong>{fmt2(c.hourly)} per hour</strong>{' '}
-          for a full-time schedule. Here's the full breakdown — how it converts to hourly, weekly, and
+          for a full-time schedule. Here's the full breakdown: how it converts to hourly, weekly, and
           monthly pay, and what you actually take home after 2026 taxes in each state.
         </p>
 
@@ -139,7 +139,7 @@ export default function SalaryAfterTax() {
         <section>
           <h2 className="text-base font-bold text-gray-800 mb-3">Take-Home Pay by State (2026)</h2>
           <p className="leading-relaxed mb-3">
-            Estimated annual take-home for ${amountStr} in every state, single filer — highest first.
+            Estimated annual take-home for ${amountStr} in every state, single filer, highest first.
             Tap a state for its full paycheck guide.
           </p>
           <div className="overflow-x-auto">
@@ -175,7 +175,7 @@ export default function SalaryAfterTax() {
 
         <RelatedGuides items={[
           ...relatedAmounts.map((a) => ({ to: `/salary/${salarySlug(a)}`, label: `$${a.toLocaleString('en-US')} a Year After Taxes` })),
-          { to: '/paycheck-calculator', label: 'Paycheck Calculator — all 50 states' },
+          { to: '/paycheck-calculator', label: 'Paycheck Calculator: all 50 states' },
           { to: '/hourly-to-salary-calculator', label: 'Hourly to Salary Calculator' },
         ]} />
 

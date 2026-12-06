@@ -131,7 +131,7 @@ export default function IncomePacketDocument({ data }) {
   ]
 
   return (
-    <Document title={`Income Verification Packet — ${aboutYou.name}`}>
+    <Document title={`Income Verification Packet, ${aboutYou.name}`}>
       {/* Page 1: Cover Summary */}
       <Page size="LETTER" style={styles.page}>
         <DocHeader name={aboutYou.name} dateRange={dateRange} />

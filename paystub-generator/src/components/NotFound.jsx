@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 export default function NotFound() {
   useEffect(() => {
-    document.title = 'Page Not Found (404) — MyFreePayStub'
+    document.title = 'Page Not Found (404) | MyFreePayStub'
     let tag = document.querySelector('meta[name="robots"]')
     if (!tag) {
       tag = document.createElement('meta')

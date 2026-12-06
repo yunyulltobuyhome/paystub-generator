@@ -55,10 +55,10 @@ export default function GrossVsNetPay() {
 
       <div className="space-y-6 text-sm text-gray-600">
         <p className="leading-relaxed text-base">
-          Gross pay is the number in your offer letter. Net pay is the number in your bank account.
-          The definition takes one sentence; the useful question is <strong>how big the gap is</strong>,
-          and that turns out to depend on two things almost nobody accounts for when they accept a
-          job: how much you earn, and which state you work in.
+          On a {usd(60000)} salary in California, about <strong>{usd(example.net)}</strong> reaches
+          your bank account once federal tax, Social Security, Medicare and state tax are taken out.
+          The first number is gross pay and the second is net pay. How far apart they sit depends
+          mostly on two things, your income and your state, and both are measured below.
         </p>
 
         <section>
@@ -75,7 +75,7 @@ export default function GrossVsNetPay() {
             <div className="bg-white border border-gray-200/80 rounded-xl p-4">
               <p className="font-bold text-gray-800 text-sm">Net pay</p>
               <p className="text-xs mt-1 leading-relaxed">
-                What is left after taxes and deductions — the amount actually deposited. It is the
+                What is left after taxes and deductions: the amount actually deposited. It is the
                 bottom line of your stub, and the only number that matters for what you can spend.
               </p>
             </div>
@@ -108,14 +108,14 @@ export default function GrossVsNetPay() {
               </div>
             </div>
             <p className="text-xs text-gray-400 mt-3">
-              {pc(example.net / 60000)} of gross survives — before any benefit deductions.
+              {pc(example.net / 60000)} of gross survives, before any benefit deductions.
             </p>
           </div>
           <p className="leading-relaxed mt-3">
             <strong>Pre-tax deductions come out first.</strong> Health, dental and vision premiums
             are removed before tax is calculated, which is why they cost you less than their sticker
             price. <strong>Traditional 401(k) contributions</strong> reduce income tax but not FICA.
-            <strong> Post-tax deductions</strong> — Roth contributions, garnishments, union dues —
+            <strong> Post-tax deductions</strong>: Roth contributions, garnishments, union dues —
             come out last and reduce net pay dollar for dollar.
           </p>
         </section>
@@ -158,14 +158,14 @@ export default function GrossVsNetPay() {
             <strong>First, the share you keep falls as you earn more.</strong> At {usd(40000)} about{' '}
             {pc(rows[0].keptFed)} of gross survives federal tax and FICA; at {usd(150000)} it is{' '}
             {pc(top.keptFed)}. That is progressive brackets working as designed, but it means a raise
-            never lands in full — see our{' '}
+            never lands in full; see our{' '}
             <Link to="/pay-raise-calculator" className="text-blue-600 hover:underline">pay raise calculator</Link>{' '}
             for what a specific one is worth after tax.
           </p>
           <p className="leading-relaxed mt-3">
             <strong>Second, the state gap widens with income.</strong> At {usd(40000)} the difference
             between the best and worst state is {usd(rows[0].spread)} a year. At {usd(150000)} it is{' '}
-            <strong>{usd(top.spread)}</strong> — larger than many people's annual raise, decided
+            <strong>{usd(top.spread)}</strong>: larger than many people's annual raise, decided
             entirely by which side of a state line they work on.
           </p>
         </section>
@@ -215,23 +215,22 @@ export default function GrossVsNetPay() {
         </section>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Common mistakes</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">Budgeting and comparison mistakes</h2>
           <ul className="space-y-2 leading-relaxed">
             <li><strong>Budgeting on gross.</strong> Dividing your salary by 12 overstates monthly income by a fifth to a third. It is the most common cause of a budget that never balances.</li>
-            <li><strong>Assuming net is a fixed percentage.</strong> It is not — it falls as you earn more, and it moves whenever benefits, bonuses, or the Social Security cap come into play.</li>
+            <li><strong>Assuming net is a fixed percentage.</strong> It is not: it falls as you earn more, and it moves whenever benefits, bonuses, or the Social Security cap come into play.</li>
             <li><strong>Comparing your net to a colleague's.</strong> Different W-4 entries, benefit elections, and retirement contributions make two identical salaries produce very different net pay. It usually is not a payroll error.</li>
             <li><strong>Expecting your W-2 to match.</strong> Box 1 is gross minus pre-tax deductions, so it matches neither figure on your final stub.</li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">How we calculated these figures</h2>
-          <p className="leading-relaxed">
+          <p className="text-xs text-gray-400 leading-relaxed border-t border-gray-200/80 pt-4">
             Each salary was run through the 2026 federal brackets with the single-filer standard
             deduction, Social Security and Medicare at statutory rates, and each state's income tax.
             The tables are generated by the same functions our calculators call. State tax is modelled
             as a flat effective rate, so treat the state comparison as directionally right rather than
-            bracket-exact, and note that no benefit deductions are included — full detail and
+            bracket-exact, and note that no benefit deductions are included; full detail and
             limitations are on our{' '}
             <Link to="/methodology" className="text-blue-600 hover:underline">methodology page</Link>.
           </p>
@@ -241,7 +240,7 @@ export default function GrossVsNetPay() {
           { to: '/guides/what-is-fica-tax', label: 'What Is FICA Tax? Why it is not 7.65% for everyone' },
           { to: '/guides/how-to-read-your-pay-stub', label: 'How to Read Your Pay Stub' },
           { to: '/net-to-gross-calculator', label: 'Net to Gross Calculator' },
-          { to: '/paycheck-checker', label: 'Paycheck Checker — is your stub right?' },
+          { to: '/paycheck-checker', label: 'Paycheck Checker: is your stub right?' },
         ]} />
 
         <ArticleDisclaimer />

@@ -75,7 +75,7 @@ export default function MileageCalc() {
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">Mileage Reimbursement Calculator</h1>
         <p className="text-sm text-gray-500">
-          Work out what your driving is worth — for expense reimbursement or a business mileage
+          Work out what your driving is worth, for expense reimbursement or a business mileage
           deduction. Built with rideshare, delivery, and freelance drivers in mind.
         </p>
       </div>
@@ -111,7 +111,7 @@ export default function MileageCalc() {
 
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-xs text-blue-800">
           ℹ️ The IRS updates its standard mileage rates every year. The defaults above are a starting
-          point — confirm the current rate for your tax year on{' '}
+          point: confirm the current rate for your tax year on{' '}
           <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" target="_blank" rel="noopener noreferrer" className="underline font-semibold">IRS.gov</a>{' '}
           and edit the field if it differs. If your employer reimburses at a different rate, enter theirs.
         </div>
@@ -192,7 +192,7 @@ export default function MileageCalc() {
           <h2 className="text-base font-bold text-gray-800 mb-3">How Mileage Reimbursement Works</h2>
           <p className="leading-relaxed">
             The IRS publishes a <strong>standard mileage rate</strong> each year that represents the
-            average cost of operating a vehicle — fuel, maintenance, insurance, and depreciation
+            average cost of operating a vehicle: fuel, maintenance, insurance, and depreciation
             combined. Multiply your qualifying miles by that rate to get your deduction or
             reimbursement.
           </p>
@@ -220,7 +220,7 @@ export default function MileageCalc() {
         </div>
 
         {[
-          { q: 'Standard mileage rate or actual expenses — which is better?', a: 'The standard rate is far simpler and often larger for high-mileage drivers. Actual expenses (gas, repairs, insurance, depreciation) can be better for expensive vehicles with lower mileage. There are restrictions on switching methods, so ask a tax professional.' },
+          { q: 'Standard mileage rate or actual expenses: which is better?', a: 'The standard rate is far simpler and often larger for high-mileage drivers. Actual expenses (gas, repairs, insurance, depreciation) can be better for expensive vehicles with lower mileage. There are restrictions on switching methods, so ask a tax professional.' },
           { q: 'Can I deduct mileage as a W-2 employee?', a: 'Generally no. Unreimbursed employee business expenses are not deductible on federal returns for most employees under current law, though some states still allow it. Self-employed people and contractors can deduct business mileage.' },
         ].map((item) => (
         <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
@@ -232,7 +232,7 @@ export default function MileageCalc() {
         <RelatedTools current="/mileage-reimbursement-calculator" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ Estimates only — not tax or legal advice. IRS standard mileage rates change annually and
+          ⚠️ Estimates only, not tax or legal advice. IRS standard mileage rates change annually and
           the rates pre-filled here may not match your tax year. Eligibility rules, recordkeeping
           requirements, and state reimbursement laws vary. Verify current rates at{' '}
           <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" target="_blank" rel="noopener noreferrer" className="underline">IRS.gov</a>{' '}

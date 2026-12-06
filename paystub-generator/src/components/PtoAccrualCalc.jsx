@@ -198,13 +198,13 @@ export default function PtoAccrualCalc() {
           <p className="leading-relaxed">
             Most US employers grant paid time off in one of two ways. With a <strong>lump-sum grant</strong>,
             your whole annual allowance appears at the start of the year. With <strong>accrual</strong>,
-            you earn PTO gradually — a set number of hours each pay period, or a fraction of an hour
+            you earn PTO gradually: a set number of hours each pay period, or a fraction of an hour
             for every hour you work.
           </p>
           <p className="leading-relaxed mt-3">
             The standard accrual formula is: <strong>annual PTO hours ÷ annual work hours</strong>. Someone
             with 15 days (120 hours) of PTO working 2,080 hours a year accrues 0.0577 hours of PTO for
-            every hour worked — about 4.62 hours per bi-weekly paycheck.
+            every hour worked, about 4.62 hours per bi-weekly paycheck.
           </p>
         </div>
 
@@ -239,7 +239,7 @@ export default function PtoAccrualCalc() {
 
         {[
           { q: 'Does unused PTO have to be paid out when I leave?', a: 'It depends on the state and your employer policy. Some states treat accrued vacation as earned wages that must be paid out; others leave it to company policy. Check your state labor department and your handbook.' },
-          { q: 'What is a PTO accrual cap?', a: 'Many employers cap how much PTO you can bank. Once you hit the cap you stop accruing until you use some time — often called a "use it or lose it" or accrual ceiling policy, which some states restrict.' },
+          { q: 'What is a PTO accrual cap?', a: 'Many employers cap how much PTO you can bank. Once you hit the cap you stop accruing until you use some time, often called a "use it or lose it" or accrual ceiling policy, which some states restrict.' },
         ].map((item) => (
         <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
@@ -250,7 +250,7 @@ export default function PtoAccrualCalc() {
         <RelatedTools current="/pto-accrual-calculator" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ For estimation only — not legal, HR, or payroll advice. PTO accrual, carryover, caps, and
+          ⚠️ For estimation only, not legal, HR, or payroll advice. PTO accrual, carryover, caps, and
           payout on termination are governed by your employer's written policy and by state law, which
           varies considerably. Verify with your HR department.
         </div>

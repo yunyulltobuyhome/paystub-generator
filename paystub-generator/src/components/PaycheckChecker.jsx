@@ -87,7 +87,7 @@ export default function PaycheckChecker() {
         'applicationCategory': 'FinanceApplication',
         'operatingSystem': 'Any',
         'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD' },
-        'description': 'Check whether the numbers on your pay stub add up — FICA rates, overtime multiples, and net pay.',
+        'description': 'Check whether the numbers on your pay stub add up: FICA rates, overtime multiples, and net pay.',
       }) }} />
 
       <div className="mb-6">
@@ -95,7 +95,7 @@ export default function PaycheckChecker() {
         <h1 className="text-2xl font-extrabold text-gray-800 mt-3 mb-1">Is My Paycheck Correct?</h1>
         <p className="text-sm text-gray-500">
           Most people never check. Type the numbers off your pay stub and this will tell you whether
-          the math holds — and exactly what to ask your employer if it doesn't.
+          the math holds, and exactly what to ask your employer if it doesn't.
         </p>
       </div>
 
@@ -165,7 +165,7 @@ export default function PaycheckChecker() {
         <div className="border-t border-gray-100 pt-4">
           <p className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-3">Other Deductions</p>
           <div className="grid grid-cols-2 gap-3">
-            <Money k="preTaxHealth" label="Pre-Tax Insurance" hint="Health/dental/vision — lowers FICA" />
+            <Money k="preTaxHealth" label="Pre-Tax Insurance" hint="Health/dental/vision, lowers FICA" />
             <Money k="retirement401k" label="401(k) / Retirement" />
             <Money k="otherDeductions" label="Everything Else" hint="Union dues, garnishments, HSA…" />
             <Money k="ytdGross" label="YTD Gross (optional)" hint="Improves accuracy for high earners" />
@@ -173,7 +173,7 @@ export default function PaycheckChecker() {
         </div>
 
         <div className="border-t border-gray-100 pt-4">
-          <Money k="net" label="Net Pay — what you actually received *" />
+          <Money k="net" label="Net Pay (what you actually received) *" />
         </div>
 
         <button onClick={run} className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors">
@@ -276,11 +276,11 @@ export default function PaycheckChecker() {
               </thead>
               <tbody>
                 {[
-                  ['Social Security', 'Exactly 6.2%, stops at the annual wage cap', 'Yes — exact'],
-                  ['Medicare', '1.45%, no cap, +0.9% on high wages', 'Yes — exact'],
-                  ['Net pay', 'Gross minus every deduction', 'Yes — arithmetic'],
-                  ['Gross (hourly)', 'Rate × hours, overtime at 1.5×', 'Yes — arithmetic'],
-                  ['Federal income tax', 'Depends on your W-4 elections', 'No — context only'],
+                  ['Social Security', 'Exactly 6.2%, stops at the annual wage cap', 'Yes, exact'],
+                  ['Medicare', '1.45%, no cap, +0.9% on high wages', 'Yes, exact'],
+                  ['Net pay', 'Gross minus every deduction', 'Yes, arithmetic'],
+                  ['Gross (hourly)', 'Rate × hours, overtime at 1.5×', 'Yes, arithmetic'],
+                  ['Federal income tax', 'Depends on your W-4 elections', 'No, context only'],
                   ['State income tax', 'Varies by state and state form', 'Partly'],
                 ].map(([a, b, c], i) => (
                   <tr key={a} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
@@ -299,11 +299,11 @@ export default function PaycheckChecker() {
         <div className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">The Most Common Paycheck Mistakes</h2>
           <ul className="space-y-2 leading-relaxed">
-            <li><strong>Overtime at the wrong rate</strong> — paid straight time instead of 1.5×, or overtime calculated per pay period instead of per workweek.</li>
-            <li><strong>Hours missing</strong> — an unrecorded shift, or time rounded against you every day.</li>
-            <li><strong>Deduction taken twice</strong> — insurance premiums pulled on both stubs of a three-paycheck month.</li>
-            <li><strong>Wrong state</strong> — withholding set to the company's home state rather than where you actually work.</li>
-            <li><strong>Stale W-4</strong> — not wrong, but a life change you never filed leaves withholding far off.</li>
+            <li><strong>Overtime at the wrong rate</strong>: paid straight time instead of 1.5×, or overtime calculated per pay period instead of per workweek.</li>
+            <li><strong>Hours missing</strong>: an unrecorded shift, or time rounded against you every day.</li>
+            <li><strong>Deduction taken twice</strong>: insurance premiums pulled on both stubs of a three-paycheck month.</li>
+            <li><strong>Wrong state</strong>: withholding set to the company's home state rather than where you actually work.</li>
+            <li><strong>Stale W-4</strong>: not wrong, but a life change you never filed leaves withholding far off.</li>
           </ul>
           <p className="leading-relaxed mt-3">
             Reading every line first helps —{' '}
@@ -315,7 +315,7 @@ export default function PaycheckChecker() {
         </div>
 
         {[
-          { q: 'Why is no federal income tax being withheld from my paycheck?', a: 'That is usually a W-4 outcome rather than a mistake — low earnings, dependents claimed in Step 3, or an exempt claim will all produce $0. It is not an error by itself, but if it runs all year you may owe when you file.' },
+          { q: 'Why is no federal income tax being withheld from my paycheck?', a: 'That is usually a W-4 outcome rather than a mistake: low earnings, dependents claimed in Step 3, or an exempt claim will all produce $0. It is not an error by itself, but if it runs all year you may owe when you file.' },
           { q: 'What should I do if my paycheck is wrong?', a: 'Start with payroll or HR and ask them to walk through the specific line. Bring the stub and the figure you expected. Most discrepancies are data-entry or setup issues that are corrected on the next run. If pay was genuinely withheld or overtime unpaid, your state labor department and the US Department of Labor handle wage complaints.' },
         ].map((item) => (
         <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
@@ -327,7 +327,7 @@ export default function PaycheckChecker() {
         <RelatedTools current="/paycheck-checker" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ This is an arithmetic check for your own information — not legal, tax, or payroll advice,
+          ⚠️ This is an arithmetic check for your own information, not legal, tax, or payroll advice,
           and not an audit or a determination that anyone did anything wrong. A flagged line very
           often has a legitimate explanation this tool cannot see, such as pre-tax benefits, multiple
           state withholding, supplemental wage rates, retroactive adjustments, or an exempt

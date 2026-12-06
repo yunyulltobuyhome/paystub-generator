@@ -2,7 +2,7 @@ import { usePageMeta } from '../../../hooks/usePageMeta'
 import { ArticleJsonLd, ToolCTA, RelatedGuides, ArticleDisclaimer } from '../../blog/blogShared'
 
 const FAQ = [
-  { q: 'What is an income verification packet?', a: 'A document that organizes self-reported income into a single readable PDF — typically a cover summary, monthly income totals, an optional profit and loss statement, and a list of income sources.' },
+  { q: 'What is an income verification packet?', a: 'A document that organizes self-reported income into a single readable PDF, typically a cover summary, monthly income totals, an optional profit and loss statement, and a list of income sources.' },
   { q: 'Is an income verification packet an official document?', a: 'No. It organizes the numbers you provide into a readable format. It is not issued or verified by any government agency, employer, or financial institution, and does not guarantee acceptance by any landlord or lender.' },
   { q: 'Who typically needs one?', a: 'Freelancers, rideshare and delivery drivers, online sellers, and other self-employed workers who don\'t receive traditional pay stubs and need to document income for a rental application, loan, or similar request.' },
 ]
@@ -33,17 +33,17 @@ export default function WhatIsIncomeVerificationPacket() {
       <div className="space-y-6 text-sm text-gray-600">
         <p className="leading-relaxed text-base">
           An income verification packet is a single, organized document that presents your
-          self-reported income clearly — built for people who don't get a traditional pay stub, like
+          self-reported income clearly: built for people who don't get a traditional pay stub, like
           freelancers, gig workers, and other self-employed individuals.
         </p>
 
         <section>
           <h2 className="text-base font-bold text-gray-800 mb-3">What's Typically Included</h2>
           <ul className="space-y-2 list-disc list-inside">
-            <li><strong>Cover summary</strong> — your name, occupation, and an income snapshot</li>
-            <li><strong>Income summary</strong> — monthly totals over a chosen period (3, 6, or 12 months)</li>
-            <li><strong>Profit &amp; loss statement</strong> (optional) — income minus business expenses</li>
-            <li><strong>Income source list</strong> — the clients or platforms you were paid by</li>
+            <li><strong>Cover summary</strong>: your name, occupation, and an income snapshot</li>
+            <li><strong>Income summary</strong>: monthly totals over a chosen period (3, 6, or 12 months)</li>
+            <li><strong>Profit &amp; loss statement</strong> (optional): income minus business expenses</li>
+            <li><strong>Income source list</strong>: the clients or platforms you were paid by</li>
           </ul>
         </section>
 
@@ -69,7 +69,7 @@ export default function WhatIsIncomeVerificationPacket() {
           <p className="font-bold text-amber-800 mb-1">⚠️ What it isn't</p>
           <p className="text-amber-800 leading-relaxed text-xs">
             An income verification packet is not issued or verified by any government agency,
-            employer, or financial institution — it organizes the numbers you provide. It doesn't
+            employer, or financial institution: it organizes the numbers you provide. It doesn't
             guarantee acceptance by any landlord or lender. Always enter truthful, accurate
             information.
           </p>

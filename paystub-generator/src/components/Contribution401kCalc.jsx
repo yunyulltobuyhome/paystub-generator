@@ -162,7 +162,7 @@ export default function Contribution401kCalc() {
 
           <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm text-emerald-800 text-center">
             💡 Every <strong>$1.00</strong> you put into your 401(k) only reduces take-home pay by{' '}
-            <strong>{fmt2(result.costPerDollar)}</strong> — the rest is tax you would have paid anyway.
+            <strong>{fmt2(result.costPerDollar)}</strong>: the rest is tax you would have paid anyway.
           </div>
 
           <div className="bg-white border border-gray-200 rounded-xl p-5">
@@ -238,7 +238,7 @@ export default function Contribution401kCalc() {
         <RelatedTools current="/401k-paycheck-calculator" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ Estimates for planning only — not tax, investment, or financial advice. This tool does not
+          ⚠️ Estimates for planning only, not tax, investment, or financial advice. This tool does not
           check IRS annual contribution limits, which change each year and depend on your age and plan.
           Confirm limits and your plan's match formula with your plan administrator, and consult a
           qualified professional before making retirement decisions.

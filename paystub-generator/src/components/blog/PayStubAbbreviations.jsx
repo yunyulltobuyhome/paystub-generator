@@ -2,8 +2,8 @@ import { usePageMeta } from '../../hooks/usePageMeta'
 import { ArticleJsonLd, ArticleByline, ToolCTA, RelatedGuides, ArticleDisclaimer } from './blogShared'
 
 const FAQ = [
-  { q: 'What does YTD mean on a pay stub?', a: 'YTD means year-to-date — the running total of an amount (gross, taxes, deductions, or net) from January 1st through the current pay period.' },
-  { q: 'What does FICA mean on my paycheck?', a: 'FICA stands for the Federal Insurance Contributions Act — the combined Social Security (6.2%) and Medicare (1.45%) payroll taxes.' },
+  { q: 'What does YTD mean on a pay stub?', a: 'YTD means year-to-date: the running total of an amount (gross, taxes, deductions, or net) from January 1st through the current pay period.' },
+  { q: 'What does FICA mean on my paycheck?', a: 'FICA stands for the Federal Insurance Contributions Act: the combined Social Security (6.2%) and Medicare (1.45%) payroll taxes.' },
   { q: 'What does FED or FIT mean on a pay stub?', a: 'FED, FIT, or FWT refer to federal income tax withholding. SIT or ST refer to state income tax withholding.' },
 ]
 
@@ -37,7 +37,7 @@ export default function PayStubAbbreviations() {
     <div className="max-w-3xl mx-auto px-4 py-8">
       <ArticleJsonLd
         headline="Pay Stub Abbreviations Explained (Cheat Sheet)"
-        description="A plain-English cheat sheet for every common pay stub abbreviation — YTD, FICA, OASDI, FED, SIT, 401(k) and more."
+        description="A plain-English cheat sheet for every common pay stub abbreviation: YTD, FICA, OASDI, FED, SIT, 401(k) and more."
         slug="/guides/pay-stub-abbreviations"
       />
 
@@ -81,7 +81,7 @@ export default function PayStubAbbreviations() {
         <ToolCTA
           to="/"
           title="Generate a Clearly-Labeled Pay Stub"
-          desc="Our free generator produces a clean pay stub with every line clearly labeled — gross, each tax, deductions, net, and YTD."
+          desc="Our free generator produces a clean pay stub with every line clearly labeled: gross, each tax, deductions, net, and YTD."
           label="Create Free Pay Stub →"
         />
 

@@ -42,10 +42,10 @@ export default function PayStubVsW2() {
 
       <div className="space-y-6 text-sm text-gray-600">
         <p className="leading-relaxed text-base">
-          Most explanations of this stop at "a stub is per paycheck, a W-2 is annual". True, and not
-          the thing anyone is actually confused about. The real question is why the W-2 shows a
-          number that matches <strong>neither your salary nor your final pay stub</strong> — and why
-          two boxes on the same form disagree with each other.
+          Your W-2 will almost never show your salary. Box 1 is pay after pre-tax deductions, Box 3
+          is a different figure again, and your final pay stub of the year shows a third. All three
+          are normally correct. The worked example below explains each one, followed by a
+          subtraction you can do on your own form to check it.
         </p>
 
         <section>
@@ -70,7 +70,7 @@ export default function PayStubVsW2() {
         </section>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Why the numbers differ — worked through</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">Why the numbers differ: a worked example</h2>
           <p className="leading-relaxed mb-3">
             Take someone earning {usd(EX.gross)}, paying {usd(EX.health)} a year in pre-tax health
             premiums and contributing {usd(EX.k401)} to a traditional 401(k). Here is what each
@@ -87,10 +87,10 @@ export default function PayStubVsW2() {
               </thead>
               <tbody>
                 {[
-                  ['Salary / final stub YTD gross', EX.gross, 'Nothing — this is gross pay'],
-                  ['W-2 Box 1 — federal taxable wages', box1, 'Health premiums and 401(k)'],
-                  ['W-2 Box 3 — Social Security wages', box3, 'Health premiums only'],
-                  ['W-2 Box 5 — Medicare wages', box5, 'Health premiums only'],
+                  ['Salary / final stub YTD gross', EX.gross, 'Nothing: this is gross pay'],
+                  ['W-2 Box 1: federal taxable wages', box1, 'Health premiums and 401(k)'],
+                  ['W-2 Box 3: Social Security wages', box3, 'Health premiums only'],
+                  ['W-2 Box 5: Medicare wages', box5, 'Health premiums only'],
                 ].map(([label, val, note], i) => (
                   <tr key={label} className={i === 0 ? 'bg-blue-50' : i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
                     <td className="p-2 border border-gray-200 font-medium text-gray-800">{label}</td>
@@ -117,7 +117,7 @@ export default function PayStubVsW2() {
               In the example above: {usd(box3)} − {usd(box1)} = <strong>{usd(EX.k401)}</strong>, exactly
               the amount deferred. Run the same subtraction on your own W-2 and compare it to the
               401(k) total on your final pay stub. If they match, the two boxes are consistent. If
-              they do not, something is worth asking payroll about — most often a Roth contribution
+              they do not, something is worth asking payroll about: most often a Roth contribution
               recorded as traditional, or a deferral applied to the wrong box.
             </p>
           </div>
@@ -143,9 +143,9 @@ export default function PayStubVsW2() {
               </thead>
               <tbody>
                 {[
-                  ['Filing your tax return', 'W-2 — the IRS already has a copy'],
+                  ['Filing your tax return', 'W-2: the IRS already has a copy'],
                   ['Renting an apartment', 'Recent pay stubs; the W-2 may be requested as backup'],
-                  ['Mortgage application', 'Both — stubs for current income, W-2s for history'],
+                  ['Mortgage application', 'Both: stubs for current income, W-2s for history'],
                   ['Checking your current withholding', 'Pay stub, because it reflects today'],
                   ['Confirming annual income', 'W-2'],
                   ['Disputing pay for one period', 'The stub for that period'],
@@ -168,21 +168,20 @@ export default function PayStubVsW2() {
         />
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Where this trips people up</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">Filing, lending and changing jobs</h2>
           <ul className="space-y-2 leading-relaxed">
             <li><strong>Filing from a final pay stub.</strong> It will not equal Box 1, the IRS has the real figure, and the mismatch generates a notice. Wait for the W-2.</li>
             <li><strong>Telling a lender the Box 1 number as your salary.</strong> Box 1 understates what you earn by the amount of your pre-tax deductions. For income questions, gross is the honest answer.</li>
-            <li><strong>Expecting Box 3 to keep rising with a high salary.</strong> Social Security wages stop at the annual wage base, so Box 3 caps out while Box 5 does not — see our <Link to="/guides/what-is-fica-tax" className="text-blue-600 hover:underline">FICA guide</Link> for the cap and why it makes the effective rate fall.</li>
+            <li><strong>Expecting Box 3 to keep rising with a high salary.</strong> Social Security wages stop at the annual wage base, so Box 3 caps out while Box 5 does not: see our <Link to="/guides/what-is-fica-tax" className="text-blue-600 hover:underline">FICA guide</Link> for the cap and why it makes the effective rate fall.</li>
             <li><strong>Two W-2s after a job change.</strong> Each employer restarts your Social Security wage base at zero, so you may have over-paid Social Security across the two. That excess is refundable on your return, and nobody prompts you to claim it.</li>
             <li><strong>Assuming imputed income is an error.</strong> Employer-paid group life over the tax-free threshold, and some fringe benefits, are added to taxable wages without ever appearing as cash. They raise Box 1 above what you were paid.</li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">How we produced the example</h2>
-          <p className="leading-relaxed">
-            The figures are arithmetic on stated assumptions — a single employer, one full year of
-            employment, pre-tax Section 125 health premiums, and a traditional 401(k) deferral — not
+          <p className="text-xs text-gray-400 leading-relaxed border-t border-gray-200/80 pt-4">
+            The figures are arithmetic on stated assumptions: a single employer, one full year of
+            employment, pre-tax Section 125 health premiums, and a traditional 401(k) deferral, not
             a real W-2. Real forms carry state boxes, dependent care benefits, HSA contributions
             coded in Box 12, and other items that shift the totals. This shows the mechanism, not
             your specific return. Our{' '}
@@ -205,7 +204,7 @@ export default function PayStubVsW2() {
           { to: '/guides/what-is-fica-tax', label: 'What Is FICA Tax? Why it is not 7.65% for everyone' },
           { to: '/guides/how-to-read-your-pay-stub', label: 'How to Read Your Pay Stub' },
           { to: '/guides/gross-vs-net-pay', label: 'Gross Pay vs Net Pay' },
-          { to: '/paycheck-checker', label: 'Paycheck Checker — is your stub right?' },
+          { to: '/paycheck-checker', label: 'Paycheck Checker: is your stub right?' },
         ]} />
 
         <ArticleDisclaimer />

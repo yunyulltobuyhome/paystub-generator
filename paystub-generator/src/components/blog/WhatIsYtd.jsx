@@ -45,10 +45,10 @@ export default function WhatIsYtd() {
 
       <div className="space-y-6 text-sm text-gray-600">
         <p className="leading-relaxed text-base">
-          YTD stands for <strong>year-to-date</strong>: the running total of a figure from 1 January
-          to the current pay date. That definition takes one line. The reason to care is that YTD is
-          the only part of a pay stub that lets you check your own year — and the one place a
-          mid-year job change quietly costs people money.
+          YTD means <strong>year-to-date</strong>: a running total from January 1 to the current pay
+          date, shown beside gross pay, each tax and most deductions. It is the only part of a pay
+          stub that lets you check the year as a whole. It is also where a mid-year job change can
+          leave you owed a refund that nobody tells you about.
         </p>
 
         <section>
@@ -87,7 +87,7 @@ export default function WhatIsYtd() {
           <h2 className="text-base font-bold text-gray-800 mb-3">The job-change trap</h2>
           <p className="leading-relaxed mb-3">
             Social Security tax applies only to the first {usd(BASE)} of wages each year. Your
-            employer enforces that cap using <em>their</em> YTD figure — which starts at zero the day
+            employer enforces that cap using <em>their</em> YTD figure, which starts at zero the day
             you join. If you change jobs mid-year and your combined pay crosses the cap, both
             employers withhold as though you had earned nothing elsewhere.
           </p>
@@ -105,7 +105,7 @@ export default function WhatIsYtd() {
             </div>
           </div>
           <p className="leading-relaxed mt-3">
-            Neither employer did anything wrong — each applied the cap correctly to the wages they
+            Neither employer did anything wrong: each applied the cap correctly to the wages they
             paid. The <strong>{usd(refundable)}</strong> is refundable when you file, as a credit for
             excess Social Security tax. But no stub shows it, no employer flags it, and if you do not
             claim it nobody returns it. Add your W-2s together at year end and check whether the
@@ -148,13 +148,12 @@ export default function WhatIsYtd() {
             <li><strong>Is YTD Social Security about 6.2% of YTD gross?</strong> Until you reach the cap it should be, allowing for pre-tax insurance lowering the base.</li>
             <li><strong>Did Social Security stop while Medicare continued?</strong> That is correct behaviour once you pass {usd(BASE)}, not an error.</li>
             <li><strong>Were benefit premiums taken the expected number of times?</strong> YTD deductions divided by the premium should equal the number of paychecks so far.</li>
-            <li><strong>Does the final stub of the year reconcile to your W-2?</strong> It will not match Box 1 exactly — see our <Link to="/guides/pay-stub-vs-w2" className="text-blue-600 hover:underline">pay stub vs W-2 guide</Link> for why, and how to check the difference is the right size.</li>
+            <li><strong>Does the final stub of the year reconcile to your W-2?</strong> It will not match Box 1 exactly: see our <Link to="/guides/pay-stub-vs-w2" className="text-blue-600 hover:underline">pay stub vs W-2 guide</Link> for why, and how to check the difference is the right size.</li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">How we calculated the example</h2>
-          <p className="leading-relaxed">
+          <p className="text-xs text-gray-400 leading-relaxed border-t border-gray-200/80 pt-4">
             The excess is the combined wages above the {usd(BASE)} wage base multiplied by the 6.2%
             employee Social Security rate, using the constants our calculators share. It assumes two
             employers, wages only, and no pre-tax deductions. The refundable credit applies to the
@@ -166,7 +165,7 @@ export default function WhatIsYtd() {
 
         <RelatedGuides items={[
           { to: '/guides/what-is-fica-tax', label: 'What Is FICA Tax? The wage cap explained' },
-          { to: '/guides/pay-stub-vs-w2', label: 'Pay Stub vs W-2 — why the numbers differ' },
+          { to: '/guides/pay-stub-vs-w2', label: 'Pay Stub vs W-2: why the numbers differ' },
           { to: '/guides/how-to-read-your-pay-stub', label: 'How to Read Your Pay Stub' },
           { to: '/multiple-paystubs', label: 'Multiple Pay Stub Generator with YTD' },
         ]} />

@@ -208,13 +208,13 @@ export default function EmploymentVerificationLetter() {
             <li>Employee's full name and job title</li>
             <li>Employment status (current or former) and type (full-time, part-time, etc.)</li>
             <li>Start date (and end date, if former)</li>
-            <li>Salary or pay rate — only if the employee authorizes disclosing it</li>
+            <li>Salary or pay rate, only if the employee authorizes disclosing it</li>
             <li>Signature of an authorized company representative</li>
           </ul>
         </div>
 
         {[
-          { q: 'Who should write and sign it?', a: 'An authorized representative of the employer — typically HR, a supervisor, or a company officer. It should be printed on company letterhead and signed to be considered valid.' },
+          { q: 'Who should write and sign it?', a: 'An authorized representative of the employer, typically HR, a supervisor, or a company officer. It should be printed on company letterhead and signed to be considered valid.' },
           { q: 'Is this a legal or official document?', a: 'This tool provides a template only. It becomes a legitimate verification document once an authorized employer representative reviews, completes, and signs it. It is not legal advice.' },
         ].map((item) => (
         <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">

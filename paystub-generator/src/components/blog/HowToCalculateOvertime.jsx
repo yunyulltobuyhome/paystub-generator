@@ -30,7 +30,7 @@ export default function HowToCalculateOvertime() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <ArticleJsonLd
-        headline="How to Calculate Overtime Pay — Including the Bonus Rule Most People Miss"
+        headline="How to Calculate Overtime Pay: Including the Bonus Rule Most People Miss"
         description="How overtime is actually computed under the FLSA, including the regular-rate rule for non-discretionary bonuses, with worked examples."
         slug="/guides/how-to-calculate-overtime"
       />
@@ -47,10 +47,10 @@ export default function HowToCalculateOvertime() {
 
       <div className="space-y-6 text-sm text-gray-600">
         <p className="leading-relaxed text-base">
-          Almost every explanation of overtime says "1.5× your hourly rate". That is right only when
-          your hourly rate is the whole story — and for a large share of hourly workers it is not.
-          The federal rule is built on your <strong>regular rate</strong>, which is not always the
-          number on your offer letter.
+          Overtime is 1.5 times your <strong>regular rate</strong> for every hour past 40 in a
+          workweek. If you are paid only an hourly wage, the regular rate is simply that wage. If you
+          also earn production or attendance bonuses, shift differentials or commission, those are
+          folded in first, and the overtime rate rises with them.
         </p>
 
         <section>
@@ -58,7 +58,7 @@ export default function HowToCalculateOvertime() {
           <p className="leading-relaxed">
             Under the federal Fair Labor Standards Act, non-exempt employees must receive at least
             one and a half times their regular rate for hours worked beyond 40 in a workweek. The
-            workweek is a fixed, recurring seven-day period — <strong>not</strong> your pay period.
+            workweek is a fixed, recurring seven-day period: <strong>not</strong> your pay period.
           </p>
           <p className="leading-relaxed mt-3">
             That distinction costs people money. Working 30 hours one week and 50 the next totals 80
@@ -74,14 +74,14 @@ export default function HowToCalculateOvertime() {
             have to be included in "total pay" before the division:
           </p>
           <ul className="space-y-2 leading-relaxed">
-            <li><strong>Non-discretionary bonuses</strong> — production, attendance, quality, safety, or anything promised in advance to encourage performance.</li>
-            <li><strong>Shift differentials</strong> — extra per hour for nights or weekends.</li>
+            <li><strong>Non-discretionary bonuses</strong>: production, attendance, quality, safety, or anything promised in advance to encourage performance.</li>
+            <li><strong>Shift differentials</strong>: extra per hour for nights or weekends.</li>
             <li><strong>Commissions</strong> earned during the period.</li>
             <li><strong>The value of some non-cash compensation.</strong></li>
           </ul>
           <p className="leading-relaxed mt-3">
-            A genuinely discretionary bonus — decided after the fact, not promised, not tied to
-            performance — is excluded. A holiday gift is discretionary. A "hit target, get $100"
+            A genuinely discretionary bonus: decided after the fact, not promised, not tied to
+            performance, is excluded. A holiday gift is discretionary. A "hit target, get $100"
             bonus is not, no matter what it is called.
           </p>
         </section>
@@ -118,7 +118,7 @@ export default function HowToCalculateOvertime() {
             </div>
           </div>
           <p className="leading-relaxed mt-3">
-            The gap is <strong>{usd(weeklyShortfall)} a week</strong> — around{' '}
+            The gap is <strong>{usd(weeklyShortfall)} a week</strong>: around{' '}
             <strong>{usd0(annualShortfall)} a year</strong> if it recurs. It is small enough per
             paycheck to go unnoticed and large enough over a year to matter, which is exactly why it
             is one of the most frequently cited overtime errors.
@@ -130,7 +130,7 @@ export default function HowToCalculateOvertime() {
         <ToolCTA
           to="/overtime-calculator"
           title="Work out your own overtime"
-          desc="Enter your rate, regular hours and overtime hours to see the split — or use the time card calculator if you need to total your week first."
+          desc="Enter your rate, regular hours and overtime hours to see the split, or use the time card calculator if you need to total your week first."
           label="Open Overtime Calculator →"
         />
 
@@ -139,7 +139,7 @@ export default function HowToCalculateOvertime() {
           <p className="leading-relaxed mb-3">
             Being salaried does not make you exempt. Exemption generally requires <em>both</em> a
             salary at or above the applicable threshold <em>and</em> duties that fit a recognised
-            exemption — executive, administrative, professional, outside sales, or certain computer
+            exemption: executive, administrative, professional, outside sales, or certain computer
             roles. Failing either test means you are non-exempt and owed overtime.
           </p>
           <ul className="space-y-2 leading-relaxed">
@@ -156,7 +156,7 @@ export default function HowToCalculateOvertime() {
             The common variations are <strong>daily overtime</strong> past 8 hours in a day,{' '}
             <strong>double time</strong> past a longer daily threshold, and <strong>seventh-day</strong>{' '}
             rules for consecutive days worked. California is the most cited example, but it is not
-            the only one — check your own state labor department rather than assuming the federal
+            the only one: check your own state labor department rather than assuming the federal
             rule is all that applies to you.
           </p>
         </section>
@@ -167,7 +167,7 @@ export default function HowToCalculateOvertime() {
             <li>Total your hours <strong>per workweek</strong>, not per pay period. Our <Link to="/time-card-calculator" className="text-blue-600 hover:underline">time card calculator</Link> does this and handles overnight shifts.</li>
             <li>Add every non-discretionary payment for that week before working out the regular rate.</li>
             <li>Compare the implied overtime rate on your stub to what the calculation gives. Our <Link to="/paycheck-checker" className="text-blue-600 hover:underline">paycheck checker</Link> flags overtime paid below 1.5×.</li>
-            <li>If it looks short, ask payroll first — it is usually a setup issue rather than intent. If it is not resolved, the US Department of Labor and your state labor department handle wage complaints.</li>
+            <li>If it looks short, ask payroll first: it is usually a setup issue rather than intent. If it is not resolved, the US Department of Labor and your state labor department handle wage complaints.</li>
           </ul>
         </section>
 
@@ -181,8 +181,8 @@ export default function HowToCalculateOvertime() {
 
         <RelatedGuides items={[
           { to: '/overtime-calculator', label: 'Overtime Pay Calculator' },
-          { to: '/time-card-calculator', label: 'Time Card Calculator — total your workweek' },
-          { to: '/paycheck-checker', label: 'Paycheck Checker — is your overtime right?' },
+          { to: '/time-card-calculator', label: 'Time Card Calculator: total your workweek' },
+          { to: '/paycheck-checker', label: 'Paycheck Checker: is your overtime right?' },
           { to: '/guides/how-to-read-your-pay-stub', label: 'How to Read Your Pay Stub' },
         ]} />
 

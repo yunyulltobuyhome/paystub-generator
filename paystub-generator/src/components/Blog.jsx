@@ -78,7 +78,7 @@ export default function Blog() {
     <div className="max-w-3xl mx-auto px-4 py-8">
       <h1 className="text-2xl font-extrabold text-gray-800 mb-2">Payroll & Tax Guides</h1>
       <p className="text-sm text-gray-400 mb-6">
-        Free guides on pay stubs, payroll taxes, overtime, and more — updated for 2026.
+        Free guides on pay stubs, payroll taxes, overtime, and more, updated for 2026.
       </p>
 
       <Link to="/how-to-prove-income"

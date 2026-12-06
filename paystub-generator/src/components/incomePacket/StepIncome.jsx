@@ -79,7 +79,7 @@ export default function StepIncome({ value, period, onChange, onNext, onBack }) 
                 </div>
                 {isLarge && (
                   <p className="text-xs text-amber-600 mt-1 ml-[8.75rem]">
-                    ⚠️ That's unusually high — double-check this amount.
+                    ⚠️ That's unusually high. Double-check this amount.
                   </p>
                 )}
               </div>
@@ -129,7 +129,7 @@ export default function StepIncome({ value, period, onChange, onNext, onBack }) 
         {value.sources.length > 0 && Math.abs(sourcesTotal - monthlyTotal) > 0.5 && (
           <p className="text-xs text-gray-400 mt-4 bg-gray-50 rounded-lg p-3">
             ℹ️ Your income sources total ({fmt(sourcesTotal)}) differs from your monthly income total ({fmt(monthlyTotal)}).
-            That's OK — sources are just for reference in your packet.
+            That's OK: sources are just for reference in your packet.
           </p>
         )}
       </div>

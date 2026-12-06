@@ -84,7 +84,7 @@ export default function PayRaiseCalc() {
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">Pay Raise Calculator</h1>
         <p className="text-sm text-gray-500">
-          See your new salary after a raise — and, more importantly, how much of it you actually
+          See your new salary after a raise and, more importantly, how much of it you actually
           keep once taxes and inflation take their share.
         </p>
       </div>
@@ -196,8 +196,8 @@ export default function PayRaiseCalc() {
 
           <div className={`border rounded-xl p-4 text-sm ${result.realGain >= 0 ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-red-50 border-red-200 text-red-700'}`}>
             {result.realGain >= 0
-              ? <>📈 After {result.infl}% inflation this is a <strong>real raise of about {result.realGain.toFixed(2)}%</strong> — your buying power went up.</>
-              : <>📉 After {result.infl}% inflation this is a <strong>real pay cut of about {Math.abs(result.realGain).toFixed(2)}%</strong> — the raise does not keep pace with rising prices.</>}
+              ? <>📈 After {result.infl}% inflation this is a <strong>real raise of about {result.realGain.toFixed(2)}%</strong>: your buying power went up.</>
+              : <>📉 After {result.infl}% inflation this is a <strong>real pay cut of about {Math.abs(result.realGain).toFixed(2)}%</strong>: the raise does not keep pace with rising prices.</>}
           </div>
 
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
@@ -219,7 +219,7 @@ export default function PayRaiseCalc() {
           </p>
           <p className="leading-relaxed mt-3">
             The number that matters more is what reaches your bank account. Because a raise sits on
-            top of your existing income, it is taxed at your <strong>marginal rate</strong> — typically
+            top of your existing income, it is taxed at your <strong>marginal rate</strong>: typically
             you keep 65–80% of it. A 5% raise rarely means 5% more spending money.
           </p>
         </div>
@@ -251,9 +251,9 @@ export default function PayRaiseCalc() {
         </div>
 
         {[
-          { q: 'What is a good annual raise?', a: 'Typical US merit increases run about 3–4% a year, roughly tracking inflation. Promotions and job changes usually deliver more — often 10–20%. A raise below the inflation rate is effectively a pay cut in real terms.' },
+          { q: 'What is a good annual raise?', a: 'Typical US merit increases run about 3–4% a year, roughly tracking inflation. Promotions and job changes usually deliver more, often 10–20%. A raise below the inflation rate is effectively a pay cut in real terms.' },
           { q: 'Will a raise push me into a higher tax bracket and cost me money?', a: 'No. US tax brackets are marginal, so only the income above the bracket threshold is taxed at the higher rate. A raise always leaves you with more after-tax money than before.' },
-          { q: 'How do I ask for a raise?', a: 'Come with market data for your role and location, a written record of your results, and a specific number. Working backwards from the take-home you need — see our net to gross calculator — helps you name a figure with confidence.' },
+          { q: 'How do I ask for a raise?', a: 'Come with market data for your role and location, a written record of your results, and a specific number. Working backwards from the take-home you need (see our net to gross calculator) helps you name a figure with confidence.' },
         ].map((item) => (
         <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
@@ -264,7 +264,7 @@ export default function PayRaiseCalc() {
         <RelatedTools current="/pay-raise-calculator" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ Estimates for planning only — not tax or financial advice. Take-home figures assume a
+          ⚠️ Estimates for planning only, not tax or financial advice. Take-home figures assume a
           single filer, standard deduction, and an approximate flat state rate; your actual result
           depends on your W-4, benefits, and local taxes.
         </div>

@@ -109,7 +109,7 @@ export default function SelfEmploymentTaxCalc() {
         </h1>
         <p className="text-sm text-gray-500">
           For 1099 contractors, freelancers & gig workers. Estimate your SE tax, income tax, and
-          quarterly estimated payments — so you know exactly how much to set aside.
+          quarterly estimated payments, so you know exactly how much to set aside.
         </p>
       </div>
 
@@ -207,7 +207,7 @@ export default function SelfEmploymentTaxCalc() {
               </div>
             </div>
             <p className="text-xs text-gray-400 mt-3">
-              You may deduct half of your SE tax ({fmt(result.halfSEDeduction)}) when filing — this is
+              You may deduct half of your SE tax ({fmt(result.halfSEDeduction)}) when filing: this is
               already reflected in the federal income tax above.
             </p>
           </div>
@@ -245,7 +245,7 @@ export default function SelfEmploymentTaxCalc() {
 
           {/* Tax disclaimer — prominent */}
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800 leading-relaxed">
-            <p className="font-bold mb-1">⚠️ Estimate only — not tax advice</p>
+            <p className="font-bold mb-1">⚠️ Estimate only, not tax advice</p>
             This is a simplified estimate for planning purposes. It does not account for tax credits
             (e.g. QBI, child tax credit, EITC), itemized deductions, retirement contributions, local
             taxes, the additional 0.9% Medicare surtax, or your full personal situation. Actual amounts
@@ -264,7 +264,7 @@ export default function SelfEmploymentTaxCalc() {
           <h2 className="text-base font-bold text-gray-800 mb-3">What Is Self-Employment Tax?</h2>
           <p className="leading-relaxed">
             When you work for an employer, you and the employer split Social Security and Medicare
-            (FICA) taxes — you each pay 7.65%. When you're self-employed (a 1099 contractor,
+            (FICA) taxes: you each pay 7.65%. When you're self-employed (a 1099 contractor,
             freelancer, or gig worker), you pay <strong>both halves</strong>: a combined
             <strong> 15.3% self-employment tax</strong> (12.4% Social Security + 2.9% Medicare).
             This is on top of regular federal and state income tax, which is why setting money aside

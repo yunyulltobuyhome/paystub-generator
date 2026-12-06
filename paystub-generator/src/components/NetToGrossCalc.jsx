@@ -194,13 +194,13 @@ export default function NetToGrossCalc() {
           <h2 className="text-base font-bold text-gray-800 mb-3">What Is a Net to Gross Calculation?</h2>
           <p className="leading-relaxed">
             Most calculators go one way: you enter a salary and see what's left after taxes. A
-            <strong> net to gross</strong> (or "gross-up") calculation runs in reverse — you start
+            <strong> net to gross</strong> (or "gross-up") calculation runs in reverse: you start
             with the take-home pay you actually need, and it finds the gross salary that produces it.
           </p>
           <p className="leading-relaxed mt-3">
             This is the number that matters when you're negotiating a salary, setting a freelance
             rate, or checking whether a job offer covers your rent and bills. Asking for "$60,000"
-            is not the same as taking home $60,000 — in a high-tax state the difference can be
+            is not the same as taking home $60,000: in a high-tax state the difference can be
             $15,000 or more a year.
           </p>
         </div>
@@ -208,16 +208,16 @@ export default function NetToGrossCalc() {
         <div className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">When to Use It</h2>
           <ul className="space-y-2 leading-relaxed">
-            <li><strong>Salary negotiation</strong> — turn your target monthly budget into the number you ask for.</li>
-            <li><strong>Job offers in different states</strong> — the same take-home needs a very different gross in California vs Texas.</li>
-            <li><strong>Freelance and contract rates</strong> — work out the gross invoice amount that leaves you the income you need.</li>
-            <li><strong>Relocation</strong> — see how much of a raise a move actually requires.</li>
+            <li><strong>Salary negotiation</strong>: turn your target monthly budget into the number you ask for.</li>
+            <li><strong>Job offers in different states</strong>: the same take-home needs a very different gross in California vs Texas.</li>
+            <li><strong>Freelance and contract rates</strong>: work out the gross invoice amount that leaves you the income you need.</li>
+            <li><strong>Relocation</strong>: see how much of a raise a move actually requires.</li>
           </ul>
         </div>
 
         {[
-          { q: 'How do you calculate gross pay from net pay?', a: 'You cannot simply add the tax rate back, because tax brackets are progressive — the extra gross is taxed at your top rate. This calculator solves it by testing gross amounts until the after-tax result matches your target take-home.' },
-          { q: 'Is this the same as a bonus gross-up?', a: 'It is the same idea. Employers "gross up" a bonus or relocation payment so the employee receives a specific amount after tax. Note that bonuses are often withheld at the flat 22% supplemental rate — see our bonus tax calculator.' },
+          { q: 'How do you calculate gross pay from net pay?', a: 'You cannot simply add the tax rate back, because tax brackets are progressive: the extra gross is taxed at your top rate. This calculator solves it by testing gross amounts until the after-tax result matches your target take-home.' },
+          { q: 'Is this the same as a bonus gross-up?', a: 'It is the same idea. Employers "gross up" a bonus or relocation payment so the employee receives a specific amount after tax. Note that bonuses are often withheld at the flat 22% supplemental rate; see our bonus tax calculator.' },
         ].map((item) => (
         <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>

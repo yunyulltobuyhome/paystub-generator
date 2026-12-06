@@ -87,7 +87,7 @@ export default function W4WithholdingCalc() {
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">W-4 Withholding Calculator</h1>
         <p className="text-sm text-gray-500">
-          Find out whether you're withholding too much or too little federal tax — and exactly what
+          Find out whether you're withholding too much or too little federal tax, and exactly what
           to put on line 4(c) to fix it.
         </p>
       </div>
@@ -159,7 +159,7 @@ export default function W4WithholdingCalc() {
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">$</span>
               <input type="number" value={targetRefund} onChange={(e) => setTargetRefund(e.target.value)} placeholder="0" className={`${inputClass} pl-7`} />
             </div>
-            <p className="text-xs text-gray-400 mt-1">Enter 0 to break even — the goal for most people.</p>
+            <p className="text-xs text-gray-400 mt-1">Enter 0 to break even: the goal for most people.</p>
           </div>
         </div>
 
@@ -194,7 +194,7 @@ export default function W4WithholdingCalc() {
 
           {result.extraPerPeriod !== null && (
             <div className="bg-white border border-gray-200 rounded-xl p-5">
-              <p className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-2">W-4 Line 4(c) — Extra Withholding</p>
+              <p className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-2">W-4 Line 4(c): Extra Withholding</p>
               {result.extraPerPeriod > 0 ? (
                 <>
                   <p className="text-3xl font-extrabold text-gray-800">{fmt2(result.extraPerPeriod)}</p>
@@ -206,7 +206,7 @@ export default function W4WithholdingCalc() {
                 </>
               ) : (
                 <p className="text-sm text-gray-600">
-                  ✅ No extra withholding needed — your current rate already meets your target for the
+                  ✅ No extra withholding needed: your current rate already meets your target for the
                   rest of the year.
                 </p>
               )}
@@ -250,11 +250,11 @@ export default function W4WithholdingCalc() {
         <div className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">How to Fill Out a W-4</h2>
           <ol className="space-y-3 list-decimal list-inside leading-relaxed">
-            <li><strong>Step 1 — Personal information.</strong> Your name, address, Social Security number, and filing status. Everyone completes this.</li>
-            <li><strong>Step 2 — Multiple jobs.</strong> Complete only if you hold more than one job or you're married filing jointly and your spouse also works. Skipping this is the most common cause of under-withholding.</li>
-            <li><strong>Step 3 — Dependents.</strong> Claim the child tax credit and credits for other dependents here. This reduces withholding.</li>
-            <li><strong>Step 4 — Other adjustments.</strong> Line 4(a) for other income, 4(b) for deductions beyond the standard deduction, and <strong>4(c) for extra withholding per paycheck</strong> — the simplest dial for fine-tuning.</li>
-            <li><strong>Step 5 — Sign.</strong> The form isn't valid until signed. Give it to your employer's payroll or HR, not to the IRS.</li>
+            <li><strong>Step 1: Personal information.</strong> Your name, address, Social Security number, and filing status. Everyone completes this.</li>
+            <li><strong>Step 2: Multiple jobs.</strong> Complete only if you hold more than one job or you're married filing jointly and your spouse also works. Skipping this is the most common cause of under-withholding.</li>
+            <li><strong>Step 3: Dependents.</strong> Claim the child tax credit and credits for other dependents here. This reduces withholding.</li>
+            <li><strong>Step 4: Other adjustments.</strong> Line 4(a) for other income, 4(b) for deductions beyond the standard deduction, and <strong>4(c) for extra withholding per paycheck</strong>: the simplest dial for fine-tuning.</li>
+            <li><strong>Step 5: Sign.</strong> The form isn't valid until signed. Give it to your employer's payroll or HR, not to the IRS.</li>
           </ol>
         </div>
 
@@ -302,7 +302,7 @@ export default function W4WithholdingCalc() {
         <RelatedTools current="/w4-withholding-calculator" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ Simplified estimate for planning only — not tax advice, and not affiliated with or
+          ⚠️ Simplified estimate for planning only, not tax advice, and not affiliated with or
           endorsed by the IRS. Actual employer withholding follows the IRS percentage-method tables
           and accounts for factors this tool does not model. For the official tool see the{' '}
           <a href="https://www.irs.gov/individuals/tax-withholding-estimator" target="_blank" rel="noopener noreferrer" className="underline">IRS Tax Withholding Estimator</a>,

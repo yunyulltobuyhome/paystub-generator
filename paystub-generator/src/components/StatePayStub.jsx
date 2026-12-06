@@ -27,7 +27,7 @@ export default function StatePayStub() {
 
   usePageMeta({
     title: state
-      ? `${state.name} Pay Stub & Paycheck Taxes (2026) — Free Generator | MyFreePayStub`
+      ? `${state.name} Pay Stub & Paycheck Taxes (2026), Free Generator | MyFreePayStub`
       : 'State Pay Stub Guides | MyFreePayStub',
     description: state
       ? `${state.name} paycheck taxes for 2026: state income tax rate, federal & FICA withholding, a sample take-home breakdown, pay stub requirements, and a free ${state.name} pay stub generator.`
@@ -74,7 +74,7 @@ export default function StatePayStub() {
       <div className="space-y-6 text-sm text-gray-600">
         <p className="leading-relaxed text-base">
           Whether you're checking your withholding or creating a pay stub for your records, here's how
-          paychecks are taxed in <strong>{state.name}</strong> for 2026 — including the state income
+          paychecks are taxed in <strong>{state.name}</strong> for 2026, including the state income
           tax, federal tax, FICA, and a real take-home example.
         </p>
 
@@ -82,7 +82,7 @@ export default function StatePayStub() {
           <h2 className="text-base font-bold text-gray-800 mb-3">Does {state.name} Have a State Income Tax?</h2>
           <div className={`rounded-xl border p-4 ${hasTax ? 'bg-blue-50 border-blue-200' : 'bg-green-50 border-green-200'}`}>
             <p className={`font-bold ${hasTax ? 'text-blue-800' : 'text-green-800'}`}>
-              {hasTax ? `Yes — estimated ${pct(state.rate)} (2026)` : 'No state income tax 🎉'}
+              {hasTax ? `Yes: estimated ${pct(state.rate)} (2026)` : 'No state income tax 🎉'}
             </p>
             <p className={`text-xs mt-1 ${hasTax ? 'text-blue-700' : 'text-green-700'}`}>
               {hasTax
@@ -166,7 +166,7 @@ export default function StatePayStub() {
             </div>
           </div>
           <p className="text-xs text-gray-400 mt-2">
-            Approximate 2026 figure. Some cities set higher local minimums — verify with the {state.name} Department of Labor.
+            Approximate 2026 figure. Some cities set higher local minimums: verify with the {state.name} Department of Labor.
           </p>
         </section>
 
@@ -183,12 +183,12 @@ export default function StatePayStub() {
         <ToolCTA
           to="/"
           title={`Create a ${state.name} Pay Stub`}
-          desc={`Generate a free pay stub with ${state.name} state tax, federal tax, and FICA calculated automatically for 2026 — no sign-up, no watermark.`}
+          desc={`Generate a free pay stub with ${state.name} state tax, federal tax, and FICA calculated automatically for 2026: no sign-up, no watermark.`}
           label="Create Free Pay Stub →"
         />
 
         <RelatedGuides items={[
-          { to: '/paycheck-calculator', label: `Paycheck Calculator — your exact ${state.name} take-home` },
+          { to: '/paycheck-calculator', label: `Paycheck Calculator: your exact ${state.name} take-home` },
           { to: '/states', label: 'Browse paycheck guides for all 50 states' },
           ...otherStates.slice(0, 3).map((x) => ({ to: `/pay-stub/${x.slug}`, label: `${x.name} Pay Stub & Paycheck Taxes` })),
           { to: '/guides/how-to-read-your-pay-stub', label: 'How to Read Your Pay Stub' },

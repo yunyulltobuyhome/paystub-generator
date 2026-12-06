@@ -18,10 +18,10 @@ export default function MinimumWagePage() {
 
   usePageMeta({
     title: state
-      ? `${state.name} Minimum Wage 2026 — Hourly, Weekly & Yearly Pay | MyFreePayStub`
+      ? `${state.name} Minimum Wage 2026: Hourly, Weekly & Yearly Pay | MyFreePayStub`
       : 'Minimum Wage by State | MyFreePayStub',
     description: state
-      ? `${state.name}'s minimum wage is about ${fmt2(wage)} an hour in 2026 — roughly ${fmt0(wage * 2080)} a year full time. See weekly, monthly, and after-tax take-home pay, plus how it compares to the federal minimum.`
+      ? `${state.name}'s minimum wage is about ${fmt2(wage)} an hour in 2026, roughly ${fmt0(wage * 2080)} a year full time. See weekly, monthly, and after-tax take-home pay, plus how it compares to the federal minimum.`
       : 'Minimum wage rates for all 50 states.',
     canonicalPath: state ? `/minimum-wage/${state.slug}` : '/minimum-wage',
     robots: robotsFor(INDEX_CLUSTERS.minimumWageStates),
@@ -73,7 +73,7 @@ export default function MinimumWagePage() {
         <h1 className="text-2xl font-extrabold text-gray-800 mt-3 mb-2">
           {state.name} Minimum Wage (2026)
         </h1>
-        <p className="text-sm text-gray-400">Updated July 2026 · Rates change — verify before relying on this</p>
+        <p className="text-sm text-gray-400">Updated July 2026 · Rates change; verify before relying on this</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 mb-6">
@@ -99,7 +99,7 @@ export default function MinimumWagePage() {
           {atFederal
             ? `${state.name} has not set a state minimum above the federal floor, so the federal rate of ${fmt2(FEDERAL_MIN_WAGE)} applies.`
             : aboveFederal
-            ? `That is ${fmt2(diff)} an hour more than the federal minimum wage of ${fmt2(FEDERAL_MIN_WAGE)} — about ${fmt0(diff * 2080)} more a year.`
+            ? `That is ${fmt2(diff)} an hour more than the federal minimum wage of ${fmt2(FEDERAL_MIN_WAGE)}, about ${fmt0(diff * 2080)} more a year.`
             : `Where a state rate is lower than the federal minimum, covered employers must generally pay the federal rate of ${fmt2(FEDERAL_MIN_WAGE)}.`}
         </p>
 
@@ -144,7 +144,7 @@ export default function MinimumWagePage() {
               </div>
             </div>
             <p className="text-xs text-gray-400 mt-3">
-              About {fmt0(th.net / 12)} a month. Single filer estimate — your actual withholding varies.
+              About {fmt0(th.net / 12)} a month. Single filer estimate: your actual withholding varies.
             </p>
           </div>
         </section>
@@ -165,7 +165,7 @@ export default function MinimumWagePage() {
         <RelatedTools current="/minimum-wage" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ Minimum wage rates are approximate and change frequently — many states adjust on January 1,
+          ⚠️ Minimum wage rates are approximate and change frequently: many states adjust on January 1,
           and cities and counties often set higher local rates. Tipped employees, minors, small
           employers, and certain industries may be subject to different rates. This page is
           informational only and is not legal advice. Always verify with the{' '}

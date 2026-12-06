@@ -3,8 +3,8 @@ import { ArticleJsonLd, ToolCTA, RelatedGuides, ArticleDisclaimer } from '../../
 
 const FAQ = [
   { q: 'What is a profit and loss statement?', a: 'A profit and loss (P&L) statement summarizes your income and expenses over a period, showing your net income after costs. For gig workers, it typically covers categories like mileage, supplies, and software.' },
-  { q: 'Do I need a P&L statement to prove income?', a: 'It\'s not always required, but it can help — especially if you have significant business expenses. It shows a reviewer your realistic take-home income, not just gross earnings.' },
-  { q: 'What expense categories should gig workers track?', a: 'Common categories include car and mileage, supplies, software and subscriptions, phone and internet, home office, and insurance — similar to IRS Schedule C categories.' },
+  { q: 'Do I need a P&L statement to prove income?', a: 'It\'s not always required, but it can help, especially if you have significant business expenses. It shows a reviewer your realistic take-home income, not just gross earnings.' },
+  { q: 'What expense categories should gig workers track?', a: 'Common categories include car and mileage, supplies, software and subscriptions, phone and internet, home office, and insurance: similar to IRS Schedule C categories.' },
 ]
 
 export default function ProfitAndLossForGigWorkers() {
@@ -41,7 +41,7 @@ export default function ProfitAndLossForGigWorkers() {
           <h2 className="text-base font-bold text-gray-800 mb-3">What Is a P&L Statement?</h2>
           <p className="leading-relaxed">
             A profit and loss statement lists your <strong>total income</strong>, subtracts your
-            <strong> business expenses</strong>, and shows your <strong>net income</strong> — what
+            <strong> business expenses</strong>, and shows your <strong>net income</strong>: what
             you actually keep. For gig workers, this is often simpler than a full business P&L: a
             list of income totals and a handful of expense categories is usually enough.
           </p>
@@ -81,7 +81,7 @@ export default function ProfitAndLossForGigWorkers() {
           <p className="leading-relaxed">
             Showing gross income alone can overstate what you actually take home, especially for
             online sellers and delivery drivers with real costs. A simple P&L gives a landlord or
-            lender a more accurate, honest picture — and it's optional if your situation doesn't
+            lender a more accurate, honest picture, and it's optional if your situation doesn't
             need it.
           </p>
         </section>

@@ -31,10 +31,10 @@ export default function StatePaycheckCalculator() {
 
   usePageMeta({
     title: state
-      ? `${state.name} Paycheck Calculator 2026 — Take-Home Pay After Taxes | MyFreePayStub`
+      ? `${state.name} Paycheck Calculator 2026: Take-Home Pay After Taxes | MyFreePayStub`
       : 'Paycheck Calculator by State | MyFreePayStub',
     description: state
-      ? `Free ${state.name} paycheck calculator for 2026. See your take-home pay after federal, ${state.name} state, Social Security, and Medicare taxes — and compare what the same salary would leave you in other states.`
+      ? `Free ${state.name} paycheck calculator for 2026. See your take-home pay after federal, ${state.name} state, Social Security, and Medicare taxes, and compare what the same salary would leave you in other states.`
       : 'Paycheck calculators for every US state.',
     canonicalPath: state ? `/paycheck-calculator/${state.slug}` : '/paycheck-calculator',
     robots: robotsFor(INDEX_CLUSTERS.statePaycheckCalculators),
@@ -108,7 +108,7 @@ export default function StatePaycheckCalculator() {
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">{state.name} Paycheck Calculator 2026</h1>
         <p className="text-sm text-gray-500">
-          Work out your {state.name} take-home pay after federal, state, and FICA taxes — then see
+          Work out your {state.name} take-home pay after federal, state, and FICA taxes, then see
           what the same salary would leave you in every other state.
         </p>
       </div>
@@ -116,7 +116,7 @@ export default function StatePaycheckCalculator() {
       <div className="bg-white rounded-xl border border-gray-200/80 p-6 space-y-4">
         <div className="flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-xs text-blue-800">
           <span>📍</span>
-          <span>Pre-set to <strong>{state.name}</strong>{hasIncomeTax ? ` — state income tax applied at about ${(state.rate * 100).toFixed(2)}%` : ' — no state income tax'}.</span>
+          <span>Pre-set to <strong>{state.name}</strong>{hasIncomeTax ? ` (state income tax applied at about ${(state.rate * 100).toFixed(2)}%)` : ', no state income tax'}.</span>
         </div>
 
         <div>
@@ -225,7 +225,7 @@ export default function StatePaycheckCalculator() {
           </h2>
           <p className="text-xs text-gray-500 mb-4">
             On {fmt0(compareSalary)} a year, {state.name} leaves you about{' '}
-            <strong>{fmt0(here.net)}</strong> — ranking <strong>#{rankAmongAll} of 51</strong> for
+            <strong>{fmt0(here.net)}</strong>: ranking <strong>#{rankAmongAll} of 51</strong> for
             take-home pay. {result ? 'Based on the salary you entered.' : 'Enter your salary above to update this.'}
           </p>
           <div className="overflow-x-auto">
@@ -270,7 +270,7 @@ export default function StatePaycheckCalculator() {
                 </span>
               ))}{' '}
               would keep roughly <strong>{fmt0(noTaxStates[0].net - here.net)}</strong> more of this
-              salary each year — before accounting for differences in cost of living.
+              salary each year: before accounting for differences in cost of living.
             </p>
           )}
         </section>
@@ -309,16 +309,16 @@ export default function StatePaycheckCalculator() {
         <section className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">What Comes Out of a {state.name} Paycheck</h2>
           <ul className="space-y-2 leading-relaxed">
-            <li><strong>Federal income tax</strong> — based on your W-4, filing status, and the 2026 brackets.</li>
-            <li><strong>Social Security</strong> — 6.2% of wages up to the annual wage base.</li>
-            <li><strong>Medicare</strong> — 1.45% of all wages, plus 0.9% above the high-earner threshold.</li>
+            <li><strong>Federal income tax</strong>: based on your W-4, filing status, and the 2026 brackets.</li>
+            <li><strong>Social Security</strong>: 6.2% of wages up to the annual wage base.</li>
+            <li><strong>Medicare</strong>: 1.45% of all wages, plus 0.9% above the high-earner threshold.</li>
             <li>
               <strong>{state.name} state income tax</strong> —{' '}
               {hasIncomeTax
                 ? `withheld from each paycheck, estimated here at about ${(state.rate * 100).toFixed(2)}% of taxable wages.`
                 : `none. ${state.name} does not levy a state income tax on wages.`}
             </li>
-            <li><strong>Pre-tax deductions</strong> — health insurance and traditional 401(k) contributions reduce taxable pay.</li>
+            <li><strong>Pre-tax deductions</strong>: health insurance and traditional 401(k) contributions reduce taxable pay.</li>
           </ul>
           {minWage != null && (
             <p className="leading-relaxed mt-3">
@@ -355,7 +355,7 @@ export default function StatePaycheckCalculator() {
         <RelatedTools current="/paycheck-calculator" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ Estimates for planning only — not tax, legal, or payroll advice. State income tax is
+          ⚠️ Estimates for planning only, not tax, legal, or payroll advice. State income tax is
           modelled as an approximate flat rate and does not reflect brackets, local or city taxes,
           state disability or paid-leave contributions, or your specific W-4 elections. Your actual
           paycheck will differ. Verify with your payroll department or a qualified tax professional.

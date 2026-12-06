@@ -59,13 +59,13 @@ export default function InvoiceGenerator() {
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Any",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "Free online invoice generator for freelancers, contractors and small businesses. Create professional invoices with line items and tax, then download as PDF — no sign-up, no watermark."
+        "description": "Free online invoice generator for freelancers, contractors and small businesses. Create professional invoices with line items and tax, then download as PDF: no sign-up, no watermark."
       })}} />
 
       <div className="mb-6 print:hidden">
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">Free Invoice Generator</h1>
         <p className="text-sm text-gray-500">
-          Create a professional invoice in minutes — add line items, tax, and notes, then download as PDF.
+          Create a professional invoice in minutes: add line items, tax, and notes, then download as PDF.
           Free, unlimited, no sign-up, no watermark.
         </p>
       </div>
@@ -239,9 +239,9 @@ export default function InvoiceGenerator() {
             {[
               'Enter your business details and your client\'s billing information',
               'Add an invoice number, issue date, and due date',
-              'List your products or services with quantity and rate — totals calculate automatically',
+              'List your products or services with quantity and rate, totals calculate automatically',
               'Add a tax rate and any notes or payment terms',
-              'Click "Print / Save PDF" to download — completely free, no watermark',
+              'Click "Print / Save PDF" to download, completely free, no watermark',
             ].map((s, i) => <li key={i}>{s}</li>)}
           </ol>
         </div>

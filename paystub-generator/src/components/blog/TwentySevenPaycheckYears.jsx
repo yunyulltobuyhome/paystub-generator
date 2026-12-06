@@ -61,7 +61,7 @@ export default function TwentySevenPaycheckYears() {
 
   const FAQ = [
     { q: 'Which years have 27 pay periods?', a: `It depends entirely on which weekday your payday falls on, which is why a single answer circulating online is usually wrong. On a bi-weekly schedule between ${FIRST_YEAR} and ${LAST_YEAR}, Thursday paydays hit 27 in 2026 and Friday paydays in 2027, while ${noneYears.slice(0, 4).join(', ')} give 27 to no weekday at all. The table on this page lists every combination.` },
-    { q: 'Why does a 27th paycheck happen?', a: 'A bi-weekly schedule pays every 14 days, which is 364 days across 26 payments — one day short of a common year and two short of a leap year. That shortfall accumulates, and roughly every eleven years it pushes an extra payday into the calendar year.' },
+    { q: 'Why does a 27th paycheck happen?', a: 'A bi-weekly schedule pays every 14 days, which is 364 days across 26 payments: one day short of a common year and two short of a leap year. That shortfall accumulates, and roughly every eleven years it pushes an extra payday into the calendar year.' },
     { q: 'Do salaried employees get paid extra in a 27-paycheck year?', a: `Only if the employer keeps the per-period amount the same. On a ${fmt0(SAMPLE_SALARY)} salary that means paying ${fmt0(extraRun)} more for the year. The alternative is dividing the annual salary by 27 instead of 26, which pays the same total but reduces every paycheck by about ${fmt0(perPeriodDrop)}.` },
     { q: 'Does this affect hourly employees?', a: 'Not in the same way. Hourly staff are paid for hours worked, so an extra pay date is simply another period, not extra money. The impact is on salaried staff paid a fixed amount per period, and on any deduction that is taken per paycheck rather than per month.' },
     { q: 'What about semi-monthly and monthly payroll?', a: 'Neither is ever affected. Semi-monthly is always exactly 24 pay periods and monthly always 12, because both are tied to calendar months rather than a fixed number of days. Only weekly and bi-weekly schedules drift.' },
@@ -121,10 +121,10 @@ export default function TwentySevenPaycheckYears() {
 
       <div className="space-y-6 text-sm text-gray-600">
         <p className="leading-relaxed text-base">
-          Search this question and you will get a single year as the answer. That answer is usually
-          wrong for you, because <strong>whether a year has 27 paychecks depends on which weekday
-          your payday falls on</strong> — and the same year can be a 26-paycheck year for one
-          employer and a 27-paycheck year for the company next door.
+          Whether a bi-weekly payroll runs 26 or 27 times in a year depends on the weekday payday
+          falls on. In 2026 it is <strong>Thursday</strong> paydays that get 27; in 2027 it is
+          Friday. The tables below cover every weekday from {FIRST_YEAR} to {LAST_YEAR}, computed
+          with the same date code as our payroll calendar.
         </p>
         <p className="leading-relaxed">
           So instead of publishing one date, we ran every payday weekday against every year from{' '}
@@ -153,7 +153,7 @@ export default function TwentySevenPaycheckYears() {
           <Table rows={biweekly} extra={27} normal={26} label="Paydays per calendar year by payday weekday. Highlighted rows contain an extra pay period." />
           <p className="leading-relaxed mt-3">
             Two things in this table surprise most people. <strong>{noneYears.join(', ')} affect no
-            weekday at all</strong> — if you read somewhere that one of those is a 27-paycheck year,
+            weekday at all</strong>: if you read somewhere that one of those is a 27-paycheck year,
             it was wrong. And <strong>{doubleYears.join(' and ')} hit two weekdays each</strong>, so
             in those years neighbouring employers on different paydays are both affected.
           </p>
@@ -200,7 +200,7 @@ export default function TwentySevenPaycheckYears() {
         </section>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">The two ways employers handle it — and which we would pick</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">Two ways employers handle it</h2>
           <p className="leading-relaxed mb-3">
             Both are legitimate. They differ in who absorbs the cost and how visible it is to staff.
           </p>
@@ -232,14 +232,14 @@ export default function TwentySevenPaycheckYears() {
         </section>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Where this actually goes wrong</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">Deductions and limits that break on the 27th run</h2>
           <p className="leading-relaxed mb-3">
             The extra payroll run is the part everyone plans for. These are the parts that catch
             people out:
           </p>
           <ul className="space-y-2 leading-relaxed">
             <li><strong>Switching to ÷27 partway through the year.</strong> If some paychecks were already issued at the ÷26 rate, dividing the remainder by 27 overpays for the year. The remaining periods have to absorb the difference, not the original figure.</li>
-            <li><strong>Per-paycheck benefit deductions.</strong> A premium deducted every pay period is taken 27 times instead of 26 — employees over-contribute for the year unless the deduction is recalculated or skipped on one run.</li>
+            <li><strong>Per-paycheck benefit deductions.</strong> A premium deducted every pay period is taken 27 times instead of 26: employees over-contribute for the year unless the deduction is recalculated or skipped on one run.</li>
             <li><strong>Annual contribution limits.</strong> Retirement deferrals set as a flat dollar amount per paycheck can overshoot the annual cap on the 27th run.</li>
             <li><strong>Accrual assumptions.</strong> PTO accrued per pay period grants an extra allocation. Our <Link to="/pto-accrual-calculator" className="text-blue-600 hover:underline">accrual calculator</Link> lets you check the per-period figure against your policy.</li>
             <li><strong>Believing a single published year.</strong> As the table shows, the answer is different for a Monday payroll and a Thursday one.</li>
@@ -254,8 +254,7 @@ export default function TwentySevenPaycheckYears() {
         />
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">How we produced this table</h2>
-          <p className="leading-relaxed">
+          <p className="text-xs text-gray-400 leading-relaxed border-t border-gray-200/80 pt-4">
             For each year and each weekday, we find the first occurrence of that weekday in January,
             then step forward in 14-day (or 7-day) intervals to the end of the year and count the
             dates that land inside it. The table on this page is generated by that function at build
@@ -273,9 +272,9 @@ export default function TwentySevenPaycheckYears() {
         </section>
 
         <RelatedGuides items={[
-          { to: '/payroll-calendar', label: 'Payroll Calendar Generator — every pay date for your year' },
-          { to: '/pto-accrual-calculator', label: 'PTO Accrual Calculator — per-period accrual' },
-          { to: '/paycheck-calculator', label: 'Paycheck Calculator — take-home per period' },
+          { to: '/payroll-calendar', label: 'Payroll Calendar Generator: every pay date for your year' },
+          { to: '/pto-accrual-calculator', label: 'PTO Accrual Calculator: per-period accrual' },
+          { to: '/paycheck-calculator', label: 'Paycheck Calculator: take-home per period' },
           { to: '/guides/how-to-read-your-pay-stub', label: 'How to Read Your Pay Stub' },
         ]} />
 

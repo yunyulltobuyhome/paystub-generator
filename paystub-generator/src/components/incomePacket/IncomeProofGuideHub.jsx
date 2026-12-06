@@ -47,7 +47,7 @@ export default function IncomeProofGuideHub() {
       <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-8">
         <p className="font-bold text-blue-800 mb-1">Ready to build your packet?</p>
         <p className="text-blue-700 text-xs mb-3">
-          Organize your income into a professional PDF in minutes — free, no sign-up.
+          Organize your income into a professional PDF in minutes, free, no sign-up.
         </p>
         <Link to="/income-verification-packet"
           className="inline-block bg-blue-600 text-white text-sm font-bold px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">

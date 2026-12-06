@@ -89,7 +89,7 @@ export default function TaxRefundCalc() {
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">Tax Refund Calculator 2026</h1>
         <p className="text-sm text-gray-500">
-          Estimate your federal refund — or what you'll owe — from your income, the tax already
+          Estimate your federal refund (or what you'll owe) from your income, the tax already
           withheld, and your dependents. Free, and nothing you type leaves your browser.
         </p>
       </div>
@@ -204,7 +204,7 @@ export default function TaxRefundCalc() {
           </div>
 
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-            ℹ️ Getting a large refund or a surprise bill? Your withholding may be off — check it with our{' '}
+            ℹ️ Getting a large refund or a surprise bill? Your withholding may be off: check it with our{' '}
             <a href="/w4-withholding-calculator" className="underline font-semibold">W-4 Withholding Calculator</a>,
             or see your per-paycheck numbers in the{' '}
             <a href="/paycheck-calculator" className="underline font-semibold">Paycheck Calculator</a>.
@@ -219,7 +219,7 @@ export default function TaxRefundCalc() {
         <div className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">How a Federal Refund Actually Works</h2>
           <p className="leading-relaxed">
-            A refund is not a bonus from the government — it is your own money coming back. Throughout
+            A refund is not a bonus from the government: it is your own money coming back. Throughout
             the year your employer withholds federal income tax from each paycheck based on the W-4 you
             filled in. That withholding is only an estimate of what you will owe.
           </p>
@@ -234,7 +234,7 @@ export default function TaxRefundCalc() {
         <AdSlot slot={AD_SLOTS.article} />
 
         <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">What This Estimator Includes — and What It Doesn't</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">What This Estimator Includes and What It Doesn't</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <p className="font-semibold text-gray-700 mb-2">✅ Included</p>
@@ -275,7 +275,7 @@ export default function TaxRefundCalc() {
         <RelatedTools current="/tax-refund-calculator" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ This is a simplified estimate for planning only — it is not tax advice, not a tax return,
+          ⚠️ This is a simplified estimate for planning only: it is not tax advice, not a tax return,
           and not affiliated with or endorsed by the IRS. Credit amounts, phase-out thresholds, and
           deduction figures are set by law and change between tax years. Verify current figures at{' '}
           <a href="https://www.irs.gov" target="_blank" rel="noopener noreferrer" className="underline">IRS.gov</a>{' '}

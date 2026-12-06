@@ -257,7 +257,7 @@ export default function RealHourlyWageCalc() {
             💡 <strong>Try this:</strong> divide the price of something you're considering by{' '}
             {fmt2(result.realHourly)}. A $1,200 purchase costs{' '}
             <strong>{Math.round(1200 / Math.max(result.realHourly, 0.01))} hours</strong> of your life at
-            your real wage. Comparing a job offer? Run it again — a lower salary with no commute often wins.
+            your real wage. Comparing a job offer? Run it again: a lower salary with no commute often wins.
           </div>
           <AdSlot slot={AD_SLOTS.result} />
         </div>
@@ -276,7 +276,7 @@ export default function RealHourlyWageCalc() {
             you have this job.
           </p>
           <p className="leading-relaxed mt-3">
-            Counting all of it gives a number you can actually reason with — and it is usually
+            Counting all of it gives a number you can actually reason with, and it is usually
             <strong> 25% to 40% below</strong> the figure on your offer letter.
           </p>
         </div>
@@ -319,7 +319,7 @@ export default function RealHourlyWageCalc() {
 
         {[
           { q: 'Should I include childcare as a job cost?', a: 'Include it if you pay for it because you work. It is one of the largest job-related costs there is, and leaving it out can make a second household income look far more worthwhile than it is. If you would pay for the same care regardless, leave it out.' },
-          { q: 'How do I use this number?', a: 'As a comparison tool. Run it for your current job and again for an offer — a role paying less with a short commute and no unpaid overtime often wins on real wage. It is also useful for purchasing decisions: dividing a price by your real hourly wage shows how many hours of your life it actually costs.' },
+          { q: 'How do I use this number?', a: 'As a comparison tool. Run it for your current job and again for an offer: a role paying less with a short commute and no unpaid overtime often wins on real wage. It is also useful for purchasing decisions: dividing a price by your real hourly wage shows how many hours of your life it actually costs.' },
         ].map((item) => (
         <div key={item.q} className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
@@ -342,7 +342,7 @@ export default function RealHourlyWageCalc() {
         <RelatedTools current="/real-hourly-wage-calculator" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ Estimates for personal planning only — not tax or financial advice. Take-home pay assumes a
+          ⚠️ Estimates for personal planning only, not tax or financial advice. Take-home pay assumes a
           single filer with the standard deduction and an approximate flat state rate, and ignores
           pre-tax benefits, credits, and local taxes. Which costs count as job-related is a judgement
           call; the result is a comparison aid, not an accounting of your finances.
