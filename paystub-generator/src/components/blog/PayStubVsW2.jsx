@@ -36,7 +36,6 @@ export default function PayStubVsW2() {
         headline="Pay Stub vs W-2: Why the Numbers Never Match"
         description="What each document is for, and a worked reconciliation showing why W-2 Box 1, Box 3 and your final pay stub all show different figures."
         slug="/guides/pay-stub-vs-w2"
-        faq={FAQ}
       />
 
       <ArticleByline slug="/guides/pay-stub-vs-w2" />

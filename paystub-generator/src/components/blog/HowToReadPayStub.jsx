@@ -19,7 +19,6 @@ export default function HowToReadPayStub() {
         headline="How to Read Your Pay Stub: A Complete Guide (2026)"
         description="Understand every line on your pay stub — gross pay, federal & state tax, FICA, deductions, net pay, and YTD totals."
         slug="/guides/how-to-read-your-pay-stub"
-        faq={FAQ}
       />
 
       <ArticleByline slug="/guides/how-to-read-your-pay-stub" />

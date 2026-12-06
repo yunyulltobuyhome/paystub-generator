@@ -39,7 +39,6 @@ export default function WhatIsYtd() {
         headline="What Is YTD on a Paycheck? And the Refund Job-Changers Miss"
         description="What year-to-date figures mean, how to verify and project from them, and the excess Social Security withholding a mid-year job change creates."
         slug="/guides/what-is-ytd-on-a-paycheck"
-        faq={FAQ}
       />
 
       <ArticleByline slug="/guides/what-is-ytd-on-a-paycheck" />

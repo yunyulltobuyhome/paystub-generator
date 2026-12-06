@@ -3,9 +3,9 @@ import { guideMeta, formatDate } from '../../data/guideMeta'
 
 const SITE = 'https://myfreepaystub.com'
 
-// Injects Article + (optional) FAQPage structured data so Google can index
+// Injects Article + breadcrumb structured data so Google can index
 // the guide as rich content. Call once near the top of each article.
-export function ArticleJsonLd({ headline, description, slug, datePublished, dateModified, faq }) {
+export function ArticleJsonLd({ headline, description, slug, datePublished, dateModified }) {
   // Dates come from the shared guide register unless a caller overrides them,
   // so the structured data always matches the byline rendered on the page.
   const meta = guideMeta(slug)
@@ -46,17 +46,6 @@ export function ArticleJsonLd({ headline, description, slug, datePublished, date
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      {faq && faq.length > 0 && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: faq.map(f => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        }) }} />
-      )}
     </>
   )
 }

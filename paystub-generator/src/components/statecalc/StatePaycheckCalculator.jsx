@@ -89,17 +89,6 @@ export default function StatePaycheckCalculator() {
 
   const ladder = SALARY_AMOUNTS.filter((a) => a <= 150000).map((a) => ({ amount: a, ...takeHomeForState(a, state.code) }))
 
-  const FAQ = [
-    { q: `How do I calculate my paycheck in ${state.name}?`, a: `Start with your gross pay for the period, then subtract federal income tax, Social Security (6.2%), Medicare (1.45%)${hasIncomeTax ? `, and ${state.name} state income tax` : ''}. The calculator above does this for you — enter your salary or hourly rate and pay frequency.` },
-    { q: `Does ${state.name} have a state income tax?`, a: hasIncomeTax
-        ? `Yes. ${state.name} levies a state income tax, estimated here at about ${(state.rate * 100).toFixed(2)}% of taxable wages. That is withheld from each paycheck on top of federal tax and FICA.`
-        : `No. ${state.name} is one of the states with no state income tax, so only federal income tax and FICA come out of your paycheck. That typically leaves noticeably more take-home pay than a high-tax state.` },
-    { q: `How much is $${DEFAULT_SALARY.toLocaleString('en-US')} after taxes in ${state.name}?`, a: `A $${DEFAULT_SALARY.toLocaleString('en-US')} salary in ${state.name} leaves roughly ${fmt0(takeHomeForState(DEFAULT_SALARY, state.code).net)} a year after federal tax, FICA${hasIncomeTax ? ', and state tax' : ''} — about ${fmt0(takeHomeForState(DEFAULT_SALARY, state.code).net / 26)} per bi-weekly paycheck for a single filer.` },
-    { q: `What is the minimum wage in ${state.name}?`, a: minWage != null
-        ? `${state.name}'s minimum wage is approximately ${fmt2(minWage)} an hour, or about ${fmt0(minWage * 2080)} a year full time. See our ${state.name} minimum wage page for the full breakdown.`
-        : `Check your state labor department for the current minimum wage.` },
-  ]
-
   const inputClass = 'w-full px-3 py-3 border border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-300 text-sm'
   const labelClass = 'block text-sm font-semibold text-gray-700 mb-1'
 
@@ -114,11 +103,6 @@ export default function StatePaycheckCalculator() {
         'operatingSystem': 'Any',
         'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD' },
         'description': `Free ${state.name} paycheck calculator with take-home pay after federal, state, and FICA taxes.`,
-      }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        'mainEntity': FAQ.map((f) => ({ '@type': 'Question', 'name': f.q, 'acceptedAnswer': { '@type': 'Answer', 'text': f.a } })),
       }) }} />
 
       <div className="mb-6">
@@ -345,18 +329,6 @@ export default function StatePaycheckCalculator() {
               is about {fmt2(minWage)} an hour ({fmt0(minWage * 2080)} a year full time).
             </p>
           )}
-        </section>
-
-        <section className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
         </section>
 
         <section className="bg-white rounded-xl border border-gray-200/80 p-6">

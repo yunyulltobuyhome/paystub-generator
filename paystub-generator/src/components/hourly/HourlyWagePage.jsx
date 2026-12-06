@@ -48,14 +48,8 @@ export default function HourlyWagePage() {
     ['Weekly (40 hrs)', fmt2(c.weekly)],
     ['Bi-Weekly (80 hrs)', fmt2(c.biweekly)],
     ['Monthly', fmt0(c.monthly)],
+    ['Monthly after federal tax & FICA', fmt0(fed.net / 12)],
     ['Annual (2,080 hrs)', fmt0(c.annual)],
-  ]
-
-  const FAQ = [
-    { q: `How much is $${rate} an hour a year?`, a: `$${rate} an hour is ${fmt0(annual)} per year working full time — 40 hours a week for 52 weeks (2,080 hours). At 30 hours a week it's about ${fmt0(hourlyToAnnual(rate, 30))}, and at 20 hours a week about ${fmt0(hourlyToAnnual(rate, 20))}.` },
-    { q: `How much is $${rate} an hour after taxes?`, a: `It depends on your state. After federal income tax and FICA alone, take-home is about ${fmt0(fed.net)} a year. With state income tax, 2026 take-home ranges from about ${fmt0(worst.net)} (in ${worst.name}) to ${fmt0(best.net)} (in no-income-tax states like ${best.name}).` },
-    { q: `How much is $${rate} an hour a month?`, a: `$${rate} an hour is about ${fmt0(c.monthly)} a month before taxes, working full time. After federal tax and FICA, roughly ${fmt0(fed.net / 12)} a month — before state tax.` },
-    { q: `Is $${rate} an hour a good wage?`, a: `Whether ${fmt2(rate)} an hour is enough depends on where you live and your hours. Full time it works out to ${fmt0(annual)} a year before tax; a common rule of thumb is that rent should be under 30% of your take-home pay. Use the calculator below to check your exact number for your state.` },
   ]
 
   const relatedRates = HOURLY_WAGES
@@ -69,7 +63,6 @@ export default function HourlyWagePage() {
         headline={`$${rate} an Hour Is How Much a Year? (After Taxes, 2026)`}
         description={`What $${rate} an hour is per year and take-home after taxes in every US state for 2026.`}
         slug={`/hourly/${hourlyWageSlug(rate)}`}
-        faq={FAQ}
       />
 
       <div className="mb-6">
@@ -183,18 +176,6 @@ export default function HourlyWagePage() {
           desc={`See your precise paycheck at $${rate}/hour with your state, hours, filing status, and deductions.`}
           label="Open Paycheck Calculator →"
         />
-
-        <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </section>
 
         <RelatedGuides items={[
           ...relatedRates.map((r) => ({ to: `/hourly/${hourlyWageSlug(r)}`, label: `$${r} an Hour a Year` })),

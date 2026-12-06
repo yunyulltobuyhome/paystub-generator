@@ -102,27 +102,6 @@ export default function SelfEmploymentTaxCalc() {
         "description": "Free self-employment tax calculator for 1099 contractors, freelancers and gig workers. Estimates SE tax, federal and state income tax, and quarterly estimated tax payments for 2026."
       })}} />
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How much is self-employment tax in 2026?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Self-employment tax is 15.3% of your net self-employment earnings — 12.4% for Social Security (up to the annual wage base) plus 2.9% for Medicare. It is calculated on 92.35% of your net profit." }
-          },
-          {
-            "@type": "Question",
-            "name": "Do 1099 contractors have to pay quarterly taxes?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Generally, if you expect to owe $1,000 or more in tax for the year, the IRS requires you to make quarterly estimated tax payments. The 2026 due dates are April 15, June 15, September 15, and January 15, 2027." }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I deduct part of my self-employment tax?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can deduct one-half of your self-employment tax as an above-the-line deduction when calculating your federal income tax." }
-          }
-        ]
-      })}} />
 
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">

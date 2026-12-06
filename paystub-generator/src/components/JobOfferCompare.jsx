@@ -102,11 +102,6 @@ export default function JobOfferCompare() {
         'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD' },
         'description': 'Compare job offers on take-home pay after state taxes, 401(k) match, health premiums, PTO, and commute.',
       }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        'mainEntity': FAQ.map((x) => ({ '@type': 'Question', 'name': x.q, 'acceptedAnswer': { '@type': 'Answer', 'text': x.a } })),
-      }) }} />
 
       <div className="mb-6">
         <span className="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full font-semibold">Decision tool</span>

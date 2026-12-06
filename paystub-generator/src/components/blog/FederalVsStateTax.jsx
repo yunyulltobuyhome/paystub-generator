@@ -18,7 +18,6 @@ export default function FederalVsStateTax() {
         headline="Federal vs State Income Tax: What's the Difference? (2026)"
         description="2026 federal tax brackets, state rates for all 50 states, and a no-tax vs high-tax state comparison."
         slug="/guides/federal-vs-state-income-tax"
-        faq={FAQ}
       />
 
       <ArticleByline slug="/guides/federal-vs-state-income-tax" />

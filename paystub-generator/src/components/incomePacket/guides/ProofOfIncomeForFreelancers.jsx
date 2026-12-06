@@ -20,7 +20,6 @@ export default function ProofOfIncomeForFreelancers() {
         headline="Proof of Income for Freelancers: A Complete Guide"
         description="How freelancers can document income for rental applications, loans, and other requests without traditional pay stubs."
         slug="/how-to-prove-income/proof-of-income-for-freelancers"
-        faq={FAQ}
       />
 
       <div className="mb-6">

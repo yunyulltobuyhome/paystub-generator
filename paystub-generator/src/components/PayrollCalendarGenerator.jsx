@@ -78,11 +78,6 @@ export default function PayrollCalendarGenerator() {
         'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD' },
         'description': 'Generate a full-year payroll calendar with pay periods, bank holiday warnings, and 27-pay-period detection.',
       }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        'mainEntity': FAQ.map((f) => ({ '@type': 'Question', 'name': f.q, 'acceptedAnswer': { '@type': 'Answer', 'text': f.a } })),
-      }) }} />
 
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">{year} Payroll Calendar Generator</h1>

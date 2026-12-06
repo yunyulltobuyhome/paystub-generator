@@ -47,15 +47,6 @@ export default function IncomeVerificationPacketBuilder() {
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "description": "Free tool that organizes self-reported income into a professional income verification packet PDF for freelancers and gig workers."
       })}} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What is an income verification packet?", "acceptedAnswer": { "@type": "Answer", "text": "It's a document that organizes your self-reported income — monthly totals, a profit and loss summary, and your income sources — into a single readable PDF, commonly used for rental applications, loans, or other income requests." } },
-          { "@type": "Question", "name": "Is this an official or certified document?", "acceptedAnswer": { "@type": "Answer", "text": "No. This tool organizes the numbers you provide into a readable format. It is not issued or verified by any government agency, employer, or financial institution, and does not guarantee acceptance by any landlord or lender." } },
-          { "@type": "Question", "name": "Is my income data saved anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. Everything is processed in your browser and is never transmitted to or stored on a server. Your data is not saved to local storage either — closing or refreshing the page clears it." } }
-        ]
-      })}} />
 
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">Income Verification Packet Builder</h1>

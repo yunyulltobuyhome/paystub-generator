@@ -42,15 +42,6 @@ export default function EmploymentVerificationLetter() {
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "description": "Free tool to create an employment verification letter template for rental, loan, or general verification purposes."
       })}} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What is an employment verification letter?", "acceptedAnswer": { "@type": "Answer", "text": "An employment verification letter is a document from an employer confirming a person's employment status, job title, and sometimes salary. It is commonly requested for rental applications, loans, and background checks." } },
-          { "@type": "Question", "name": "Who should sign an employment verification letter?", "acceptedAnswer": { "@type": "Answer", "text": "It must be completed and signed by an authorized representative of the actual employer, such as HR, a manager, or a company officer. A self-issued letter that misrepresents employment is fraud." } },
-          { "@type": "Question", "name": "Is this employment verification letter official?", "acceptedAnswer": { "@type": "Answer", "text": "No. This tool produces a template only. To be valid it must be reviewed, completed, and signed by an authorized representative of the employer on the employer's behalf." } }
-        ]
-      })}} />
 
       <div className="mb-6 print:hidden">
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">Employment Verification Letter Generator</h1>

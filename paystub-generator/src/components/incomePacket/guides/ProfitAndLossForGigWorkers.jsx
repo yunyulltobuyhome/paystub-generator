@@ -20,7 +20,6 @@ export default function ProfitAndLossForGigWorkers() {
         headline="Profit and Loss Statement for Gig Workers: What It Is and How to Prepare One"
         description="What a P&L statement is, why gig workers use one, and how to prepare one for income verification."
         slug="/how-to-prove-income/profit-and-loss-statement-for-gig-workers"
-        faq={FAQ}
       />
 
       <div className="mb-6">

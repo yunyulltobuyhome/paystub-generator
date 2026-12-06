@@ -39,7 +39,6 @@ export default function NicheLanding() {
         headline={`Proof of Income for ${data.label}`}
         description={`How ${data.label.toLowerCase()} can document income for rental applications and loans.`}
         slug={`/for/${niche}`}
-        faq={faq}
       />
 
       <div className="mb-6">
@@ -54,14 +53,14 @@ export default function NicheLanding() {
         <p className="leading-relaxed text-base">{data.intro}</p>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Where to Find Your Income Records</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">Where to Find Your {data.platforms.split(/,| and /)[0]} Earnings</h2>
           <ul className="space-y-2 list-disc list-inside">
             {data.records.map((r, i) => <li key={i}>{r}</li>)}
           </ul>
         </section>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Why an Income Packet Helps</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">When You Will Be Asked for Proof</h2>
           <p className="leading-relaxed">{data.scenario}</p>
         </section>
 
@@ -72,17 +71,14 @@ export default function NicheLanding() {
           label="Build My Packet →"
         />
 
-        <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {data.faq.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* Each niche's questions are specific to that platform, so they read as
+            ordinary sections — and give every niche page its own outline. */}
+        {data.faq.map((item, i) => (
+          <section key={i}>
+            <h2 className="text-base font-bold text-gray-800 mb-3">{item.q}</h2>
+            <p className="leading-relaxed">{item.a}</p>
+          </section>
+        ))}
 
         <RelatedGuides items={[
           { to: '/how-to-prove-income', label: 'All Proof of Income Guides' },

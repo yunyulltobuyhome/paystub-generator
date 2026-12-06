@@ -60,20 +60,12 @@ export default function MinimumWagePage() {
     .sort((a, b) => Math.abs(STATE_MIN_WAGE[a.code] - wage) - Math.abs(STATE_MIN_WAGE[b.code] - wage))
     .slice(0, 4)
 
-  const FAQ = [
-    { q: `What is the minimum wage in ${state.name} in 2026?`, a: `${state.name}'s minimum wage is approximately ${fmt2(wage)} per hour. ${atFederal ? `That matches the federal minimum wage of ${fmt2(FEDERAL_MIN_WAGE)}, which applies because the state has not set a higher rate.` : `That is ${fmt2(Math.abs(diff))} ${aboveFederal ? 'above' : 'below'} the federal minimum of ${fmt2(FEDERAL_MIN_WAGE)}.`} Cities and counties may set higher local rates, and states adjust their rates periodically.` },
-    { q: `How much is ${state.name}'s minimum wage per year?`, a: `Working full time — 40 hours a week for 52 weeks — ${fmt2(wage)} an hour is about ${fmt0(annual)} a year before taxes, or roughly ${fmt0(annual / 12)} a month.` },
-    { q: `What is minimum wage after taxes in ${state.name}?`, a: `A full-time minimum wage worker in ${state.name} takes home roughly ${fmt0(th.net)} a year after estimated federal income tax, Social Security, Medicare${th.state > 0 ? ', and state income tax' : ''}. Actual withholding depends on your W-4 and personal circumstances.` },
-    { q: 'Can a city have a higher minimum wage than the state?', a: 'Yes. Many cities and counties set local minimum wages above their state rate. Where federal, state, and local minimums differ, employers generally must pay whichever is highest.' },
-  ]
-
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <ArticleJsonLd
         headline={`${state.name} Minimum Wage 2026`}
         description={`${state.name} minimum wage rate for 2026 with weekly, monthly, yearly, and after-tax breakdowns.`}
         slug={`/minimum-wage/${state.slug}`}
-        faq={FAQ}
       />
 
       <div className="mb-6">
@@ -163,18 +155,6 @@ export default function MinimumWagePage() {
           desc="Enter your real hours, rate, and deductions to see precise take-home pay."
           label="Open Paycheck Calculator →"
         />
-
-        <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </section>
 
         <RelatedGuides items={[
           ...others.map((s) => ({ to: `/minimum-wage/${s.slug}`, label: `${s.name} Minimum Wage (${fmt2(STATE_MIN_WAGE[s.code])})` })),

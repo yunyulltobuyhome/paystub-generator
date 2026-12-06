@@ -45,7 +45,6 @@ export default function PayStubsForApartment() {
         headline="How Many Pay Stubs to Rent an Apartment — And Why 3x Rent Is Not Affordable"
         description="What landlords ask for, and the computed gap between qualifying under the 3x gross rule and affording the rent out of take-home pay."
         slug="/guides/how-many-pay-stubs-for-apartment"
-        faq={FAQ}
       />
 
       <ArticleByline slug="/guides/how-many-pay-stubs-for-apartment" />

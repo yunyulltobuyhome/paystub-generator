@@ -96,11 +96,6 @@ export default function PaycheckChecker() {
         'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD' },
         'description': 'Check whether the numbers on your pay stub add up — FICA rates, overtime multiples, and net pay.',
       }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        'mainEntity': FAQ.map((x) => ({ '@type': 'Question', 'name': x.q, 'acceptedAnswer': { '@type': 'Answer', 'text': x.a } })),
-      }) }} />
 
       <div className="mb-6">
         <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full font-semibold">Free · Nothing leaves your browser</span>

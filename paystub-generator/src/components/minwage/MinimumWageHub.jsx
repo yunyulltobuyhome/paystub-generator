@@ -24,23 +24,8 @@ export default function MinimumWageHub() {
   const atFederal = ranked.filter((s) => s.wage <= FEDERAL_MIN_WAGE).length
   const highest = ranked[0]
 
-  const FAQ = [
-    { q: 'What is the federal minimum wage in 2026?', a: `The federal minimum wage is ${fmt2(FEDERAL_MIN_WAGE)} per hour and has been unchanged since 2009. States may set higher rates, and where they do, the higher rate generally applies.` },
-    { q: 'Which state has the highest minimum wage?', a: `Among the states and DC listed here, ${highest.name} has the highest at ${fmt2(highest.wage)} an hour — about ${fmt0(highest.wage * 2080)} a year working full time. Some cities set even higher local rates.` },
-    { q: 'What happens if state and federal minimum wage differ?', a: 'Covered employers must pay whichever rate is highest — federal, state, or local. A state rate below the federal minimum does not lower what a covered employer must pay.' },
-    { q: 'How much is minimum wage a year?', a: `Multiply the hourly rate by 2,080 hours (40 hours a week for 52 weeks). At the federal minimum of ${fmt2(FEDERAL_MIN_WAGE)} that is about ${fmt0(FEDERAL_MIN_WAGE * 2080)} a year before taxes.` },
-  ]
-
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        'mainEntity': FAQ.map((f) => ({
-          '@type': 'Question', 'name': f.q,
-          'acceptedAnswer': { '@type': 'Answer', 'text': f.a },
-        })),
-      }) }} />
 
       <h1 className="text-2xl font-extrabold text-gray-800 mb-2">Minimum Wage by State (2026)</h1>
       <p className="text-sm text-gray-400 mb-6">
@@ -99,17 +84,21 @@ export default function MinimumWageHub() {
       </div>
 
       <div className="mt-8 space-y-6 text-sm text-gray-600">
-        <div className="bg-white rounded-xl border border-gray-200/80 p-6">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <section>
+          <h2 className="text-base font-bold text-gray-800 mb-3">When the federal, state and city rates disagree</h2>
+          <p className="leading-relaxed">
+            The federal minimum of {fmt2(FEDERAL_MIN_WAGE)} an hour has not changed since July 2009,
+            so in most of the country it is a floor nobody is actually paid at. Where rates differ, a
+            covered employer owes whichever is highest of the federal, state, and local figure. A state
+            rate set below the federal one does not lower what that employer has to pay.
+          </p>
+          <p className="leading-relaxed mt-3">
+            The local layer is the one this table cannot show. Cities and counties such as Seattle,
+            Denver, and much of the San Francisco Bay Area set their own minimums above the state rate,
+            so if you work inside a city limit, check the city's own figure before relying on the
+            state number here.
+          </p>
+        </section>
 
         <RelatedTools current="/minimum-wage" />
 

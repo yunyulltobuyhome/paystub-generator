@@ -60,14 +60,6 @@ export default function BonusTaxCalc() {
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "description": "Estimate the federal, state, and FICA tax on a bonus using the IRS 22% supplemental wage method, and see your take-home amount."
       })}} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "How much tax is taken out of a bonus in 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Under the IRS percentage (supplemental) method, employers withhold a flat 22% federal tax on bonuses up to $1 million, plus 6.2% Social Security and 1.45% Medicare, and any state tax. Amounts over $1 million are withheld at 37%." } },
-          { "@type": "Question", "name": "Why was my bonus taxed so high?", "acceptedAnswer": { "@type": "Answer", "text": "Bonuses are 'supplemental wages.' Many employers withhold a flat 22% for federal tax, which can be more or less than your normal rate. Any over-withholding is refunded when you file your tax return." } }
-        ]
-      })}} />
 
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">Bonus Tax Calculator 2026</h1>

@@ -52,12 +52,6 @@ export default function SalaryAfterTax() {
     ['Annual', fmt0(c.annual)],
   ]
 
-  const FAQ = [
-    { q: `How much is $${amountStr} a year per hour?`, a: `$${amountStr} per year is about ${fmt2(c.hourly)} per hour, based on a standard 40-hour week and 52 weeks (2,080 hours per year).` },
-    { q: `How much is $${amountStr} a year after taxes?`, a: `It depends on your state. After federal income tax and FICA alone, take-home is about ${fmt0(fed.net)}. With state income tax, 2026 take-home ranges from about ${fmt0(worst.net)} (in ${worst.name}) to ${fmt0(best.net)} (in no-income-tax states like ${best.name}).` },
-    { q: `How much is $${amountStr} a year per month after taxes?`, a: `Before state tax, roughly ${fmt0(fed.net / 12)} per month take-home. Your exact monthly amount depends on your state, filing status, and any pre-tax deductions.` },
-  ]
-
   const relatedAmounts = SALARY_AMOUNTS
     .filter((a) => a !== amount)
     .sort((a, b) => Math.abs(a - amount) - Math.abs(b - amount))
@@ -69,7 +63,6 @@ export default function SalaryAfterTax() {
         headline={`$${amountStr} a Year After Taxes and Per Hour (2026)`}
         description={`What $${amountStr} a year is per hour and take-home after taxes in every US state for 2026.`}
         slug={`/salary/${salarySlug(amount)}`}
-        faq={FAQ}
       />
 
       <div className="mb-6">
@@ -137,7 +130,7 @@ export default function SalaryAfterTax() {
                 <span>{fmt0(fed.net)}</span>
               </div>
             </div>
-            <p className="text-xs text-gray-400 mt-3">Single filer, 2026 standard deduction. Nine states add no income tax on top of this.</p>
+            <p className="text-xs text-gray-400 mt-3">About {fmt0(fed.net / 12)} a month. Single filer, 2026 standard deduction. Nine states add no income tax on top of this.</p>
           </div>
         </section>
 
@@ -179,18 +172,6 @@ export default function SalaryAfterTax() {
           desc={`See your precise paycheck for a $${amountStr} salary with your state, filing status, and deductions.`}
           label="Open Paycheck Calculator →"
         />
-
-        <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Frequently Asked Questions</h2>
-          <div className="space-y-3">
-            {FAQ.map((item, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4">
-                <p className="font-semibold text-gray-700 mb-1">{item.q}</p>
-                <p className="text-gray-600 leading-relaxed text-xs">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </section>
 
         <RelatedGuides items={[
           ...relatedAmounts.map((a) => ({ to: `/salary/${salarySlug(a)}`, label: `$${a.toLocaleString('en-US')} a Year After Taxes` })),

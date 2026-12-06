@@ -105,7 +105,6 @@ export default function TwentySevenPaycheckYears() {
         headline="Which Years Have 27 Paychecks? Every Year Through 2040, By Payday"
         description="Computed 27-paycheck and 53-paycheck years for every payday weekday from 2026 to 2040, with the cost of the extra payroll run."
         slug="/guides/27-paycheck-years"
-        faq={FAQ}
       />
 
       <ArticleByline slug="/guides/27-paycheck-years" />

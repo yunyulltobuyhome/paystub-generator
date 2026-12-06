@@ -53,27 +53,6 @@ export default function StatePayStub() {
   const minWage = STATE_MIN_WAGE[state.code] || FEDERAL_MIN_WAGE
   const aboveFederal = minWage > FEDERAL_MIN_WAGE
 
-  const FAQ = [
-    {
-      q: `Does ${state.name} have a state income tax?`,
-      a: hasTax
-        ? `Yes. ${state.name} levies a state income tax, applied here at an estimated effective rate of ${pct(state.rate)} for 2026. Your exact rate depends on your income and filing status.`
-        : `No. ${state.name} is one of the US states with no state income tax, so your paycheck only has federal income tax and FICA (Social Security and Medicare) withheld.`,
-    },
-    {
-      q: `How much is take-home pay on $60,000 in ${state.name}?`,
-      a: `On a $60,000 salary (single filer, 2026), the estimated take-home pay in ${state.name} is about ${fmt(s.net)} per year after federal tax, Social Security, Medicare${hasTax ? `, and ${state.name} state tax` : ''}.`,
-    },
-    {
-      q: `What is the minimum wage in ${state.name} in 2026?`,
-      a: `${state.name}'s minimum wage is approximately $${minWage.toFixed(2)} per hour in 2026${aboveFederal ? ', above the $7.25 federal minimum' : ', the same as the federal minimum'}. Some cities set higher local rates — verify with the state labor department.`,
-    },
-    {
-      q: `Are employers in ${state.name} required to provide pay stubs?`,
-      a: `Most US states require employers to give employees an itemized statement of wages and deductions, though the exact rules vary. Check the ${state.name} Department of Labor for the specific requirements that apply to you.`,
-    },
-  ]
-
   const otherStates = STATE_LIST.filter((x) => x.code !== state.code).slice(0, 5)
 
   return (
@@ -82,7 +61,6 @@ export default function StatePayStub() {
         headline={`${state.name} Pay Stub & Paycheck Taxes (2026)`}
         description={`${state.name} state income tax, federal & FICA withholding, a sample take-home breakdown, and pay stub requirements for 2026.`}
         slug={`/pay-stub/${state.slug}`}
-        faq={FAQ}
       />
 
       <div className="mb-6">

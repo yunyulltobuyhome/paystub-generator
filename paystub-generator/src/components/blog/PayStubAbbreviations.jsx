@@ -39,7 +39,6 @@ export default function PayStubAbbreviations() {
         headline="Pay Stub Abbreviations Explained (Cheat Sheet)"
         description="A plain-English cheat sheet for every common pay stub abbreviation — YTD, FICA, OASDI, FED, SIT, 401(k) and more."
         slug="/guides/pay-stub-abbreviations"
-        faq={FAQ}
       />
 
       <ArticleByline slug="/guides/pay-stub-abbreviations" />

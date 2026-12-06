@@ -42,7 +42,6 @@ export default function WhatIsFICA() {
         headline="What Is FICA Tax? Why It Is Not 7.65% For Everyone (2026)"
         description="What Social Security and Medicare taxes fund, the 2026 rates and wage base, and the computed effective rate across the income range."
         slug="/guides/what-is-fica-tax"
-        faq={FAQ}
       />
 
       <ArticleByline slug="/guides/what-is-fica-tax" />

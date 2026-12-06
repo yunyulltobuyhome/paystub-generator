@@ -48,7 +48,6 @@ export default function GrossVsNetPay() {
         headline="Gross Pay vs Net Pay: How Much You Actually Keep (2026)"
         description="The difference between gross and net pay, with the share of each salary that survives taxes computed across the income range and every state."
         slug="/guides/gross-vs-net-pay"
-        faq={FAQ}
       />
 
       <ArticleByline slug="/guides/gross-vs-net-pay" />

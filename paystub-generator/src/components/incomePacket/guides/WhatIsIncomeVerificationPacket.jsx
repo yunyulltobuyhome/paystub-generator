@@ -20,7 +20,6 @@ export default function WhatIsIncomeVerificationPacket() {
         headline="What Is an Income Verification Packet?"
         description="What an income verification packet includes, and who typically needs one."
         slug="/how-to-prove-income/what-is-an-income-verification-packet"
-        faq={FAQ}
       />
 
       <div className="mb-6">

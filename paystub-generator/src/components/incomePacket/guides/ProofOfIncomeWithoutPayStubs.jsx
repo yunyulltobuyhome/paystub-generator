@@ -20,7 +20,6 @@ export default function ProofOfIncomeWithoutPayStubs() {
         headline="How to Show Proof of Income Without Pay Stubs"
         description="How to document income for rental applications and loans without traditional pay stubs."
         slug="/how-to-prove-income/proof-of-income-without-pay-stubs"
-        faq={FAQ}
       />
 
       <div className="mb-6">

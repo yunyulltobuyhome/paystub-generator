@@ -41,7 +41,6 @@ export default function HowToCalculateOvertime() {
         headline="How to Calculate Overtime Pay — Including the Bonus Rule Most People Miss"
         description="How overtime is actually computed under the FLSA, including the regular-rate rule for non-discretionary bonuses, with worked examples."
         slug="/guides/how-to-calculate-overtime"
-        faq={FAQ}
       />
 
       <ArticleByline slug="/guides/how-to-calculate-overtime" />

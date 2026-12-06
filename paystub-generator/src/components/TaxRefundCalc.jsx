@@ -92,14 +92,6 @@ export default function TaxRefundCalc() {
         'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD' },
         'description': 'Free federal tax refund estimator based on income, withholding, filing status, and dependents.',
       }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        'mainEntity': FAQ.map((f) => ({
-          '@type': 'Question', 'name': f.q,
-          'acceptedAnswer': { '@type': 'Answer', 'text': f.a },
-        })),
-      }) }} />
 
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">Tax Refund Calculator 2026</h1>
