@@ -1,11 +1,6 @@
 import { usePageMeta } from '../../../hooks/usePageMeta'
 import { ArticleJsonLd, ToolCTA, RelatedGuides, ArticleDisclaimer } from '../../blog/blogShared'
 
-const FAQ = [
-  { q: 'What is a profit and loss statement?', a: 'A profit and loss (P&L) statement summarizes your income and expenses over a period, showing your net income after costs. For gig workers, it typically covers categories like mileage, supplies, and software.' },
-  { q: 'Do I need a P&L statement to prove income?', a: 'It\'s not always required, but it can help, especially if you have significant business expenses. It shows a reviewer your realistic take-home income, not just gross earnings.' },
-  { q: 'What expense categories should gig workers track?', a: 'Common categories include car and mileage, supplies, software and subscriptions, phone and internet, home office, and insurance: similar to IRS Schedule C categories.' },
-]
 
 export default function ProfitAndLossForGigWorkers() {
   usePageMeta({

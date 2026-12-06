@@ -15,15 +15,15 @@
 //
 // Dates are taken from git history for the file backing each guide.
 export const GUIDE_META = {
-  'how-to-read-your-pay-stub':      { published: '2026-06-27', modified: '2026-06-27', readTime: 5 },
+  'how-to-read-your-pay-stub':      { published: '2026-06-27', modified: '2026-12-06', readTime: 6 },
   'what-is-fica-tax':               { published: '2026-06-27', modified: '2026-08-19', readTime: 7 },
-  'federal-vs-state-income-tax':    { published: '2026-06-27', modified: '2026-06-27', readTime: 4 },
+  'federal-vs-state-income-tax':    { published: '2026-06-27', modified: '2026-12-06', readTime: 6 },
   'pay-stub-vs-w2':                 { published: '2026-06-27', modified: '2026-08-19', readTime: 6 },
   'how-to-calculate-overtime':      { published: '2026-06-27', modified: '2026-08-19', readTime: 6 },
   'what-is-ytd-on-a-paycheck':      { published: '2026-06-30', modified: '2026-08-19', readTime: 5 },
   'how-many-pay-stubs-for-apartment': { published: '2026-06-30', modified: '2026-08-19', readTime: 6 },
   'gross-vs-net-pay':               { published: '2026-06-30', modified: '2026-08-19', readTime: 6 },
-  'pay-stub-abbreviations':         { published: '2026-06-30', modified: '2026-06-30', readTime: 3 },
+  'pay-stub-abbreviations':         { published: '2026-06-30', modified: '2026-12-06', readTime: 5 },
   '27-paycheck-years':              { published: '2026-08-19', modified: '2026-08-19', readTime: 6 },
 }
 

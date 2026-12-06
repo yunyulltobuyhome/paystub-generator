@@ -59,13 +59,6 @@ export default function TwentySevenPaycheckYears() {
   const perPeriod27 = SAMPLE_SALARY / 27
   const perPeriodDrop = extraRun - perPeriod27
 
-  const FAQ = [
-    { q: 'Which years have 27 pay periods?', a: `It depends entirely on which weekday your payday falls on, which is why a single answer circulating online is usually wrong. On a bi-weekly schedule between ${FIRST_YEAR} and ${LAST_YEAR}, Thursday paydays hit 27 in 2026 and Friday paydays in 2027, while ${noneYears.slice(0, 4).join(', ')} give 27 to no weekday at all. The table on this page lists every combination.` },
-    { q: 'Why does a 27th paycheck happen?', a: 'A bi-weekly schedule pays every 14 days, which is 364 days across 26 payments: one day short of a common year and two short of a leap year. That shortfall accumulates, and roughly every eleven years it pushes an extra payday into the calendar year.' },
-    { q: 'Do salaried employees get paid extra in a 27-paycheck year?', a: `Only if the employer keeps the per-period amount the same. On a ${fmt0(SAMPLE_SALARY)} salary that means paying ${fmt0(extraRun)} more for the year. The alternative is dividing the annual salary by 27 instead of 26, which pays the same total but reduces every paycheck by about ${fmt0(perPeriodDrop)}.` },
-    { q: 'Does this affect hourly employees?', a: 'Not in the same way. Hourly staff are paid for hours worked, so an extra pay date is simply another period, not extra money. The impact is on salaried staff paid a fixed amount per period, and on any deduction that is taken per paycheck rather than per month.' },
-    { q: 'What about semi-monthly and monthly payroll?', a: 'Neither is ever affected. Semi-monthly is always exactly 24 pay periods and monthly always 12, because both are tied to calendar months rather than a fixed number of days. Only weekly and bi-weekly schedules drift.' },
-  ]
 
   const Table = ({ rows, extra, normal, label }) => (
     <div className="overflow-x-auto">

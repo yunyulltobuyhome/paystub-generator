@@ -1,138 +1,99 @@
+import { Link } from 'react-router-dom'
 import { usePageMeta } from '../../hooks/usePageMeta'
+import { FEDERAL_BRACKETS_SINGLE, FEDERAL_BRACKETS_MFJ, STANDARD_DEDUCTIONS, STATE_TAXES } from '../../data/stateTaxRates'
+import { calcFederalTax } from '../../utils/taxCalculator'
 import { ArticleJsonLd, ArticleByline, ToolCTA, RelatedGuides, ArticleDisclaimer } from './blogShared'
+import AdSlot from '../AdSlot'
+import { AD_SLOTS } from '../../config/ads'
 
-const FAQ = [
-  { q: 'What is the difference between federal and state income tax?', a: 'Federal income tax is set by the IRS and applies nationwide using progressive brackets (10%–37%). State income tax is set by each state: some have no income tax, others use flat or progressive rates up to about 13.3%.' },
-  { q: 'Which states have no income tax?', a: 'Nine states have no state income tax: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming.' },
-]
+const usd = (n) => '$' + Math.round(Number(n)).toLocaleString('en-US')
+const pc = (n, d = 1) => (n * 100).toFixed(d) + '%'
+
+// Federal figures come straight from the bracket tables the calculators use.
+const STD = STANDARD_DEDUCTIONS.single
+const EXAMPLE = 75000
+const exTaxable = EXAMPLE - STD
+const slices = FEDERAL_BRACKETS_SINGLE
+  .filter((b) => exTaxable > b.min)
+  .map((b) => {
+    const amount = Math.min(exTaxable, b.max) - b.min
+    return { rate: b.rate, amount, tax: amount * b.rate }
+  })
+const exTax = calcFederalTax(EXAMPLE, 'single')
+const exMarginal = slices[slices.length - 1].rate
+
+const LADDER = [30000, 50000, 75000, 100000, 150000, 250000]
+const ladder = LADDER.map((salary) => {
+  const tax = calcFederalTax(salary, 'single')
+  const taxable = Math.max(0, salary - STD)
+  const bracket = FEDERAL_BRACKETS_SINGLE.find((b) => taxable > b.min && taxable <= b.max) || FEDERAL_BRACKETS_SINGLE[0]
+  return { salary, tax, effective: tax / salary, marginal: bracket.rate }
+})
+
+const NO_TAX = Object.values(STATE_TAXES).filter((s) => s.rate === 0).map((s) => s.name)
+
+const range = (b) => (b.max === Infinity ? `Over ${usd(b.min)}` : b.min === 0 ? `Up to ${usd(b.max)}` : `${usd(b.min)} to ${usd(b.max)}`)
 
 export default function FederalVsStateTax() {
   usePageMeta({
-    title: 'Federal vs State Income Tax: What\'s the Difference? (2026) | MyFreePayStub',
-    description: '2026 federal tax brackets, state income tax rates for all 50 states, and a side-by-side comparison of living in a no-tax vs high-tax state.',
+    title: 'Federal vs State Income Tax on Your Paycheck (2026)',
+    description: `A single filer earning ${usd(EXAMPLE)} owes about ${usd(exTax)} in 2026 federal income tax, an effective ${pc(exTax / EXAMPLE)} despite sitting in the ${pc(exMarginal, 0)} bracket. How the two taxes are calculated, which state taxes you when you live and work in different places, and the 2026 brackets.`,
     canonicalPath: '/guides/federal-vs-state-income-tax',
   })
+
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8">
+    <div className="max-w-2xl mx-auto px-4 py-8">
       <ArticleJsonLd
-        headline="Federal vs State Income Tax: What's the Difference? (2026)"
-        description="2026 federal tax brackets, state rates for all 50 states, and a no-tax vs high-tax state comparison."
+        headline="Federal vs State Income Tax on Your Paycheck (2026)"
+        description="How federal and state income tax withholding differ, the 2026 federal brackets with worked effective rates, and which state taxes you when you live and work in different states."
         slug="/guides/federal-vs-state-income-tax"
       />
 
       <ArticleByline slug="/guides/federal-vs-state-income-tax" />
+
       <div className="mb-6">
-        <span className="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full font-semibold">Guide</span>
+        <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full font-semibold">Guide</span>
         <h1 className="text-2xl font-extrabold text-gray-800 mt-3 mb-2">
-          Federal vs State Income Tax: What's the Difference? (2026)
+          Federal vs State Income Tax on Your Paycheck
         </h1>
-        <p className="text-sm text-gray-400">4 min read</p>
+        <p className="text-sm text-gray-400">2026 brackets · Federal figures computed from our tax engine</p>
       </div>
 
       <div className="space-y-6 text-sm text-gray-600">
         <p className="leading-relaxed text-base">
-          When you look at your pay stub, you'll typically see two separate income tax withholdings:
-          federal income tax and state income tax. While both reduce your take-home pay,
-          they work differently, fund different programs, and vary significantly in amount.
+          A single filer earning {usd(EXAMPLE)} in 2026 owes about <strong>{usd(exTax)}</strong> in
+          federal income tax. That is {pc(exTax / EXAMPLE)} of salary, even though the top slice of
+          that income is taxed at {pc(exMarginal, 0)}. State income tax is a second, separate
+          calculation with its own rules, and in {NO_TAX.length} states it does not apply to wages at all.
+          Your stub shows the two as different lines because two different governments compute them.
         </p>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Federal Income Tax</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">Two calculations on the same paycheck</h2>
           <p className="leading-relaxed mb-3">
-            Federal income tax is collected by the IRS and funds federal government programs
-            including national defense, Social Security, Medicare, federal highways, and more.
-            It uses a <strong>progressive tax bracket system</strong>, meaning higher income
-            is taxed at higher rates, but only the portion within each bracket.
+            Payroll runs your wages through the federal calculation and the state calculation
+            independently. They start from similar numbers but differ at almost every step after that:
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-xs border-collapse">
               <thead>
                 <tr className="bg-gray-50">
-                  <th className="text-left p-2 border border-gray-200 font-semibold">2026 Bracket</th>
-                  <th className="text-left p-2 border border-gray-200 font-semibold">Single</th>
-                  <th className="text-left p-2 border border-gray-200 font-semibold">Married Filing Jointly</th>
+                  <th className="text-left p-2 border border-gray-200 font-semibold"></th>
+                  <th className="text-left p-2 border border-gray-200 font-semibold">Federal</th>
+                  <th className="text-left p-2 border border-gray-200 font-semibold">State</th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  ['10%', 'Up to $11,925', 'Up to $23,850'],
-                  ['12%', '$11,925 – $48,475', '$23,850 – $96,950'],
-                  ['22%', '$48,475 – $103,350', '$96,950 – $206,700'],
-                  ['24%', '$103,350 – $197,300', '$206,700 – $394,600'],
-                  ['32%', '$197,300 – $250,525', '$394,600 – $501,050'],
-                  ['35%', '$250,525 – $626,350', '$501,050 – $751,600'],
-                  ['37%', 'Over $626,350', 'Over $751,600'],
-                ].map(([rate, single, mfj], i) => (
-                  <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                    <td className="p-2 border border-gray-200 font-bold text-blue-600">{rate}</td>
-                    <td className="p-2 border border-gray-200">{single}</td>
-                    <td className="p-2 border border-gray-200">{mfj}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-xs text-gray-400 mt-2">
-            Source: IRS Rev. Proc. 2025-xx. Standard deduction: $16,100 (single) / $32,200 (MFJ) in 2026.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">State Income Tax</h2>
-          <p className="leading-relaxed mb-3">
-            State income tax is collected by your state government and funds state programs
-            including schools, roads, police, and public services. State tax rates vary enormously
-           : from zero in nine states to over 13% in California.
-          </p>
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs border-collapse">
-              <thead>
-                <tr className="bg-gray-50">
-                  <th className="text-left p-2 border border-gray-200 font-semibold">Category</th>
-                  <th className="text-left p-2 border border-gray-200 font-semibold">States</th>
-                  <th className="text-left p-2 border border-gray-200 font-semibold">Rate</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ['No state income tax', 'TX, FL, NV, WA, WY, SD, TN, AK, NH', '0%'],
-                  ['Low rate (flat)', 'IN (3%), PA (3.07%), CO (4.4%)', '3–4.4%'],
-                  ['Medium rate', 'GA (5.5%), MA (5%), AZ (2.5%)', '2.5–5.5%'],
-                  ['High rate', 'CA (up to 13.3%), HI (8%), MN (9.85%)', '8–13.3%'],
-                ].map(([cat, states, rate], i) => (
-                  <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                    <td className="p-2 border border-gray-200 font-medium">{cat}</td>
-                    <td className="p-2 border border-gray-200 text-gray-500">{states}</td>
-                    <td className="p-2 border border-gray-200 font-semibold text-orange-600">{rate}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Key Differences at a Glance</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs border-collapse">
-              <thead>
-                <tr className="bg-gray-50">
-                  <th className="text-left p-2 border border-gray-200 font-semibold">Feature</th>
-                  <th className="text-left p-2 border border-gray-200 font-semibold">Federal Tax</th>
-                  <th className="text-left p-2 border border-gray-200 font-semibold">State Tax</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ['Who collects it', 'IRS (federal government)', 'State revenue department'],
-                  ['Rate structure', 'Progressive (10%–37%)', 'Varies: flat or progressive'],
-                  ['Applies everywhere', 'Yes, all 50 states', 'No, 9 states have $0'],
-                  ['Standard deduction', '$16,100 (single, 2026)', 'Varies by state'],
-                  ['Filed with', 'Form 1040 (April 15)', 'State return (varies)'],
-                  ['What it funds', 'Federal programs', 'State programs'],
-                ].map(([feat, fed, state], i) => (
-                  <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                    <td className="p-2 border border-gray-200 font-medium">{feat}</td>
+                  ['Form that sets withholding', 'Form W-4', 'Federal W-4 in some states; many have their own (California DE 4, Illinois IL-W-4, and others)'],
+                  ['Rate structure', `Seven brackets, 10% to 37%`, 'None, one flat rate, or a set of brackets, depending on the state'],
+                  ['Deduction before tax', `${usd(STD)} standard deduction (single)`, 'Each state sets its own, and some have none'],
+                  ['Pre-tax deductions', '401(k), health premiums and HSA all reduce it', 'Usually the same, with exceptions (Pennsylvania taxes 401(k) contributions; California and New Jersey tax HSA contributions)'],
+                  ['Bonus withholding', '22% flat on supplemental pay up to $1 million', 'Varies; some states use a flat supplemental rate, others treat bonuses like regular pay'],
+                  ['Annual return', 'Form 1040', 'A state return, plus one for each other state you earned money in'],
+                ].map(([label, fed, state], i) => (
+                  <tr key={label} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                    <td className="p-2 border border-gray-200 font-medium text-gray-700">{label}</td>
                     <td className="p-2 border border-gray-200">{fed}</td>
                     <td className="p-2 border border-gray-200">{state}</td>
                   </tr>
@@ -140,66 +101,170 @@ export default function FederalVsStateTax() {
               </tbody>
             </table>
           </div>
+          <p className="leading-relaxed mt-3">
+            Because the inputs differ, a change that moves one line can leave the other untouched.
+            Updating your W-4 changes federal withholding only; if your state uses its own certificate,
+            you need to file that separately.
+          </p>
         </section>
 
         <section>
-          <h2 className="text-base font-bold text-gray-800 mb-3">Example: $75,000 Salary in California vs Texas</h2>
-          <div className="grid grid-cols-2 gap-3">
-            {[
-              {
-                state: '🌵 Texas (no state tax)',
-                items: [
-                  ['Gross pay', '$75,000'],
-                  ['Federal tax (est.)', '~$9,500'],
-                  ['Social Security', '$4,650'],
-                  ['Medicare', '$1,088'],
-                  ['State tax', '$0'],
-                  ['Estimated take-home', '~$59,762'],
-                ],
-                color: 'bg-green-50 border-green-200',
-                titleColor: 'text-green-700',
-              },
-              {
-                state: '🌊 California (9.3% rate)',
-                items: [
-                  ['Gross pay', '$75,000'],
-                  ['Federal tax (est.)', '~$9,500'],
-                  ['Social Security', '$4,650'],
-                  ['Medicare', '$1,088'],
-                  ['State tax (est.)', '~$3,750'],
-                  ['Estimated take-home', '~$56,012'],
-                ],
-                color: 'bg-orange-50 border-orange-200',
-                titleColor: 'text-orange-700',
-              },
-            ].map(({ state, items, color, titleColor }) => (
-              <div key={state} className={`rounded-xl border p-4 ${color}`}>
-                <p className={`font-bold mb-3 text-sm ${titleColor}`}>{state}</p>
-                {items.map(([label, val], i) => (
-                  <div key={i} className={`flex justify-between text-xs py-1 ${i === items.length - 1 ? 'border-t border-gray-200 pt-2 font-bold' : ''}`}>
-                    <span className="text-gray-600">{label}</span>
-                    <span>{val}</span>
-                  </div>
+          <h2 className="text-base font-bold text-gray-800 mb-3">How {usd(EXAMPLE)} is taxed, bracket by bracket</h2>
+          <p className="leading-relaxed mb-3">
+            Federal tax starts from taxable income: {usd(EXAMPLE)} minus the {usd(STD)} standard
+            deduction leaves {usd(exTaxable)}. Each slice of that is taxed at its own rate:
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs border-collapse">
+              <thead>
+                <tr className="bg-gray-50">
+                  <th className="text-left p-2 border border-gray-200 font-semibold">Rate</th>
+                  <th className="text-right p-2 border border-gray-200 font-semibold">Income in this slice</th>
+                  <th className="text-right p-2 border border-gray-200 font-semibold">Tax on it</th>
+                </tr>
+              </thead>
+              <tbody>
+                {slices.map((s, i) => (
+                  <tr key={s.rate} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                    <td className="p-2 border border-gray-200 font-semibold text-blue-600">{pc(s.rate, 0)}</td>
+                    <td className="p-2 border border-gray-200 text-right">{usd(s.amount)}</td>
+                    <td className="p-2 border border-gray-200 text-right">{usd(s.tax)}</td>
+                  </tr>
                 ))}
-              </div>
-            ))}
+                <tr className="bg-blue-50 font-bold">
+                  <td className="p-2 border border-gray-200">Total</td>
+                  <td className="p-2 border border-gray-200 text-right">{usd(exTaxable)}</td>
+                  <td className="p-2 border border-gray-200 text-right">{usd(exTax)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="leading-relaxed mt-3">
+            A raise that pushes you into a higher bracket only taxes the new dollars at the higher rate.
+            Nothing already earned gets re-taxed. The gap between the bracket you are in and the share of
+            salary you actually pay widens as income rises:
+          </p>
+          <div className="overflow-x-auto mt-3">
+            <table className="w-full text-xs border-collapse">
+              <thead>
+                <tr className="bg-gray-50">
+                  <th className="text-left p-2 border border-gray-200 font-semibold">Salary (single)</th>
+                  <th className="text-right p-2 border border-gray-200 font-semibold">Federal income tax</th>
+                  <th className="text-right p-2 border border-gray-200 font-semibold">Effective rate</th>
+                  <th className="text-right p-2 border border-gray-200 font-semibold">Top bracket</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ladder.map((r, i) => (
+                  <tr key={r.salary} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                    <td className="p-2 border border-gray-200 font-medium">{usd(r.salary)}</td>
+                    <td className="p-2 border border-gray-200 text-right">{usd(r.tax)}</td>
+                    <td className="p-2 border border-gray-200 text-right font-semibold">{pc(r.effective)}</td>
+                    <td className="p-2 border border-gray-200 text-right">{pc(r.marginal, 0)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <AdSlot slot={AD_SLOTS.article} />
+
+        <section>
+          <h2 className="text-base font-bold text-gray-800 mb-3">Which state taxes you when you live and work in different places</h2>
+          <p className="leading-relaxed mb-3">
+            Federal tax does not care where you are. State tax does, and the rules for people who
+            commute across a state line or work remotely are where most withholding mistakes happen.
+          </p>
+          <ul className="space-y-2 list-disc pl-5">
+            <li>
+              <strong>The work state usually withholds first.</strong> Wages are generally taxable where
+              the work is physically done. Your home state also taxes your whole income, then gives a
+              credit for tax paid to the work state, so you are not taxed twice on the same dollars,
+              but you may file two returns.
+            </li>
+            <li>
+              <strong>Reciprocity agreements skip that step.</strong> Some neighbouring states agree that
+              only the home state taxes wages. Pennsylvania and New Jersey have one, as do Illinois and
+              several of its neighbours. You normally have to give your employer a nonresidency form
+              for it to apply.
+            </li>
+            <li>
+              <strong>Remote work can be taxed where the office is.</strong> A few states, New York being
+              the best known, can tax a remote employee as if they worked at the office unless the
+              employer required the remote arrangement.
+            </li>
+            <li>
+              <strong>Moving mid-year splits the year.</strong> You file part-year returns in both states,
+              and your stubs should show the state line changing on the pay date after your move. If
+              it does not, tell payroll; the old state will keep withholding.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-base font-bold text-gray-800 mb-3">The {NO_TAX.length} states with no tax on wages</h2>
+          <p className="leading-relaxed mb-3">
+            {NO_TAX.join(', ')}. Washington taxes some capital gains and New Hampshire used to tax interest
+            and dividends, but neither touches a paycheck. In these states the state income tax line is
+            absent or reads zero.
+          </p>
+          <p className="leading-relaxed">
+            Zero state income tax does not mean nothing else comes out. Some states and cities charge
+            payroll items that are not income tax: state disability or paid family leave contributions
+            (California, New Jersey, New York, Washington and others), and local income taxes in places
+            like New York City, Philadelphia, many Ohio cities and Maryland counties. They appear on
+            their own lines and are easy to mistake for a second state tax.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-base font-bold text-gray-800 mb-3">2026 federal brackets</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs border-collapse">
+              <thead>
+                <tr className="bg-gray-50">
+                  <th className="text-left p-2 border border-gray-200 font-semibold">Rate</th>
+                  <th className="text-left p-2 border border-gray-200 font-semibold">Single (taxable income)</th>
+                  <th className="text-left p-2 border border-gray-200 font-semibold">Married filing jointly</th>
+                </tr>
+              </thead>
+              <tbody>
+                {FEDERAL_BRACKETS_SINGLE.map((b, i) => (
+                  <tr key={b.rate} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                    <td className="p-2 border border-gray-200 font-bold text-blue-600">{pc(b.rate, 0)}</td>
+                    <td className="p-2 border border-gray-200">{range(b)}</td>
+                    <td className="p-2 border border-gray-200">{range(FEDERAL_BRACKETS_MFJ[i])}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
           <p className="text-xs text-gray-400 mt-2">
-            Illustrative estimates only. Actual tax depends on deductions, credits, and individual circumstances.
+            Source: IRS Revenue Procedure 2025-32. Standard deduction {usd(STD)} single,{' '}
+            {usd(STANDARD_DEDUCTIONS.married)} married filing jointly, {usd(STANDARD_DEDUCTIONS.head)} head of household.
           </p>
         </section>
 
         <ToolCTA
           to="/paycheck-calculator"
-          title="Calculate Your Exact Withholding"
-          desc="Use our free paycheck calculator to see federal and state tax withholding calculated automatically for your salary and state."
+          title="See Both Lines for Your Salary"
+          desc="Enter your pay and state to see federal and state withholding per paycheck."
           label="Open Paycheck Calculator →"
         />
+
+        <p className="text-xs text-gray-400 leading-relaxed border-t border-gray-200/80 pt-4">
+          Federal figures assume a single filer taking the standard deduction with wages as the only
+          income and no credits. State rules above are general patterns; each state publishes its own
+          withholding tables, and reciprocity and remote-work rules have conditions this page does not
+          cover. Our <Link to="/methodology" className="text-blue-600 hover:underline">methodology page</Link>{' '}
+          lists the rates we use and what we simplify.
+        </p>
 
         <RelatedGuides items={[
           { to: '/guides/what-is-fica-tax', label: 'What Is FICA Tax? Social Security & Medicare' },
           { to: '/guides/how-to-read-your-pay-stub', label: 'How to Read Your Pay Stub' },
-          { to: '/paycheck-calculator', label: 'Paycheck Calculator: all 50 states' },
+          { to: '/w4-withholding-calculator', label: 'W-4 Withholding Calculator' },
         ]} />
 
         <ArticleDisclaimer />
