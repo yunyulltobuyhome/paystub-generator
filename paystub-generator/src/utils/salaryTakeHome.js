@@ -1,5 +1,5 @@
-import { calcFederalTax, calcFICA, calcStateTax } from './taxCalculator'
-import { STATE_LIST } from './states'
+import { calcFederalTax, calcFICA, calcStateTax } from './taxCalculator.js'
+import { STATE_LIST } from './states.js'
 
 // Annual take-home for a single filer in one state (federal + FICA + state brackets
 // estimate). Mirrors the site's existing calculator methodology.

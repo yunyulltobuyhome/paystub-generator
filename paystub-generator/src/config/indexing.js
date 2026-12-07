@@ -22,9 +22,10 @@ export const INDEX_CLUSTERS = {
   // carries the full ranked comparison table and is indexed instead.
   minimumWageStates: false,
 
-  // 51 pages that overlap heavily with /pay-stub/:state in purpose and wording.
-  // The all-state calculator at /paycheck-calculator is indexed instead.
-  statePaycheckCalculators: false,
+  // Re-enabled per state (see isStatePaycheckIndexed below) once each page
+  // carried its own 2026 bracket table, take-home and marginal-rate ladder,
+  // neighbouring-state comparison and state payroll rules.
+  statePaycheckCalculators: true,
 
   // Each page's numbers differ throughout (a full 51-row take-home table
   // computed for that amount), so these read as distinct documents.
@@ -42,3 +43,11 @@ export const ROBOTS_NOINDEX = 'noindex, follow'
 
 // `follow` is intentional: link equity still flows to the indexed hubs.
 export const robotsFor = (indexed) => (indexed ? undefined : ROBOTS_NOINDEX)
+
+// State paycheck calculator pages that still read too much like each other
+// stay out of the index. Filled from a measured word-overlap check, not by
+// guess (see commit history for the numbers).
+export const STATE_PAYCHECK_NOINDEX = []
+
+export const isStatePaycheckIndexed = (code) =>
+  INDEX_CLUSTERS.statePaycheckCalculators && !STATE_PAYCHECK_NOINDEX.includes(code)

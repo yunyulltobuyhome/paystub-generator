@@ -155,7 +155,7 @@ export default function SalaryAfterTax() {
                 {byState.map((s, i) => (
                   <tr key={s.code} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
                     <td className="p-2 border border-gray-200">
-                      <Link to={`/pay-stub/${s.slug}`} className="text-blue-600 hover:underline font-medium">{s.name}</Link>
+                      <Link to={`/paycheck-calculator/${s.slug}`} className="text-blue-600 hover:underline font-medium">{s.name}</Link>
                     </td>
                     <td className="p-2 border border-gray-200 text-right text-gray-500">{s.state > 0 ? fmt0(s.state) : '—'}</td>
                     <td className="p-2 border border-gray-200 text-right font-semibold text-gray-800">{fmt0(s.net)}</td>

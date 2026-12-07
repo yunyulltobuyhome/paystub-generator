@@ -29,7 +29,7 @@ async function buildRoutes() {
   const { SALARY_AMOUNTS, salarySlug } = await import(pathToFileURL(path.join(ROOT, 'src/data/salaryAmounts.js')))
   const { HOURLY_WAGES, hourlyWageSlug } = await import(pathToFileURL(path.join(ROOT, 'src/data/hourlyWages.js')))
   const { STATE_MIN_WAGE } = await import(pathToFileURL(path.join(ROOT, 'src/data/minimumWage.js')))
-  const { INDEX_CLUSTERS, ROBOTS_NOINDEX } = await import(pathToFileURL(path.join(ROOT, 'src/config/indexing.js')))
+  const { INDEX_CLUSTERS, ROBOTS_NOINDEX, isStatePaycheckIndexed } = await import(pathToFileURL(path.join(ROOT, 'src/config/indexing.js')))
 
   // route -> { title, desc, canonical? } — titles/descriptions mirror what each
   // component sets via usePageMeta so hydration doesn't change anything visible.
@@ -148,8 +148,8 @@ async function buildRoutes() {
       desc: 'See what common hourly wages add up to per year — before and after taxes in every US state for 2026 — from $10 to $100 an hour, with weekly, biweekly, and monthly breakdowns.',
     },
     '/states': {
-      title: 'Pay Stub & Paycheck Tax Guides for All 50 States (2026) | MyFreePayStub',
-      desc: "State-by-state paycheck tax guides for 2026 — find your state's income tax rate, take-home pay examples, and pay stub requirements, then create a free pay stub.",
+      title: 'Paycheck Calculator by State (2026): All 50 States + DC | MyFreePayStub',
+      desc: "Pick your state for a 2026 paycheck calculator with that state's income tax brackets, take-home pay at every salary, neighboring-state comparison and local payroll rules.",
     },
     '/guides': {
       title: 'Payroll & Tax Guides (2026) | MyFreePayStub',
@@ -264,12 +264,14 @@ async function buildRoutes() {
     }
   }
 
-  for (const [, st] of Object.entries(STATE_TAXES)) {
+  const { statePaycheckMeta } = await import(pathToFileURL(path.join(ROOT, 'src/utils/statePageMeta.js')))
+  for (const [code, st] of Object.entries(STATE_TAXES)) {
     const slug = slugify(st.name)
+    const meta = statePaycheckMeta({ code, name: st.name })
     routes[`/paycheck-calculator/${slug}`] = {
-      title: `${st.name} Paycheck Calculator 2026 — Take-Home Pay After Taxes | MyFreePayStub`,
-      desc: `Free ${st.name} paycheck calculator for 2026. See your take-home pay after federal, ${st.name} state, Social Security, and Medicare taxes — and compare what the same salary would leave you in other states.`,
-      ...(INDEX_CLUSTERS.statePaycheckCalculators ? {} : { robots: ROBOTS_NOINDEX }),
+      title: meta.title,
+      desc: meta.description,
+      ...(isStatePaycheckIndexed(code) ? {} : { robots: ROBOTS_NOINDEX }),
     }
   }
 
@@ -337,6 +339,7 @@ async function main() {
 
   const routes = await buildRoutes()
   let count = 0
+  const indexable = []
 
   for (const [route, meta] of Object.entries(routes)) {
     const appHtml = await render(route)
@@ -350,7 +353,31 @@ async function main() {
     await fs.mkdir(path.dirname(outFile), { recursive: true })
     await fs.writeFile(outFile, html)
     count++
+    const head = html.slice(0, html.indexOf('</head>'))
+    if (!route.startsWith('/embed') && !/name="robots" content="[^"]*noindex/.test(head)
+        && (meta?.canonical ?? route) === route) {
+      indexable.push(route)
+    }
   }
+
+  // Sitemap: generated from what was actually rendered as indexable, so a
+  // noindex page can never be listed and a newly indexed one is never missed.
+  const { PAGE_LASTMOD, FAMILY_LASTMOD } = await import(pathToFileURL(path.join(ROOT, 'src/config/sitemapDates.js')))
+  const { guideMeta } = await import(pathToFileURL(path.join(ROOT, 'src/data/guideMeta.js')))
+  const lastmodFor = (route) => {
+    if (route.startsWith('/guides/')) return guideMeta(route).modified
+    const dates = [PAGE_LASTMOD[route]]
+    for (const [prefix, d] of FAMILY_LASTMOD) {
+      if (route === prefix || route.startsWith(prefix + '/')) dates.push(d)
+    }
+    return dates.filter(Boolean).sort().pop()
+  }
+  const urls = indexable.sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b))).map((r) => {
+    const lm = lastmodFor(r)
+    return `  <url><loc>${SITE}${r === '/' ? '/' : r}</loc>${lm ? `<lastmod>${lm}</lastmod>` : ''}</url>`
+  })
+  await fs.writeFile(path.join(DIST, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
 
   // 2. Real 404 page: render the catch-all NotFound route. With 404.html
   // present and no /* redirect, Cloudflare Pages serves unknown URLs with a
@@ -367,7 +394,7 @@ async function main() {
   rmSync(path.join(DIST, '_redirects'), { force: true })
   rmSync(path.join(DIST, 'server'), { recursive: true, force: true })
 
-  console.log(`[ssg] rendered ${count} routes + 404.html; removed SPA fallback.`)
+  console.log(`[ssg] rendered ${count} routes + 404.html; sitemap lists ${indexable.length}; removed SPA fallback.`)
 }
 
 main().catch((e) => {

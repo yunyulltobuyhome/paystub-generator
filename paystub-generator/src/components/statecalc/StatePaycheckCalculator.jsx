@@ -5,10 +5,14 @@ import { calcPayStub, getPayPeriods, calcStateTax } from '../../utils/taxCalcula
 import { takeHomeForState } from '../../utils/salaryTakeHome'
 import { STATE_LIST, getStateBySlug, NO_INCOME_TAX_CODES, STATE_MIN_WAGE } from '../../utils/states'
 import { SALARY_AMOUNTS, salarySlug } from '../../data/salaryAmounts'
+import { STATE_INCOME_TAX, STATE_INCOME_TAX_SOURCE } from '../../data/stateIncomeTax2026'
+import { NEIGHBORS, RECIPROCITY, WITHHOLDING_FORM, STATE_NOTES } from '../../data/statePayrollFacts'
+import { marginalStateRate } from '../../utils/stateIncomeTax'
+import { statePaycheckMeta } from '../../utils/statePageMeta'
 import RelatedTools from '../RelatedTools'
 import AdSlot from '../AdSlot'
 import { AD_SLOTS } from '../../config/ads'
-import { INDEX_CLUSTERS, robotsFor } from '../../config/indexing'
+import { isStatePaycheckIndexed, robotsFor } from '../../config/indexing'
 
 const fmt0 = (n) => '$' + Math.round(Number(n || 0)).toLocaleString('en-US')
 const fmt2 = (n) => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -29,15 +33,12 @@ export default function StatePaycheckCalculator() {
   const [filingStatus, setFilingStatus] = useState('single')
   const [result, setResult] = useState(null)
 
+  const meta = state ? statePaycheckMeta(state) : null
   usePageMeta({
-    title: state
-      ? `${state.name} Paycheck Calculator 2026: Take-Home Pay After Taxes | MyFreePayStub`
-      : 'Paycheck Calculator by State | MyFreePayStub',
-    description: state
-      ? `Free ${state.name} paycheck calculator for 2026. See your take-home pay after federal, ${state.name} state, Social Security, and Medicare taxes, and compare what the same salary would leave you in other states.`
-      : 'Paycheck calculators for every US state.',
+    title: meta ? meta.title : 'Paycheck Calculator by State | MyFreePayStub',
+    description: meta ? meta.description : 'Paycheck calculators for every US state.',
     canonicalPath: state ? `/paycheck-calculator/${state.slug}` : '/paycheck-calculator',
-    robots: robotsFor(INDEX_CLUSTERS.statePaycheckCalculators),
+    robots: robotsFor(state ? isStatePaycheckIndexed(state.code) : false),
   })
 
   if (!state) {
@@ -86,13 +87,37 @@ export default function StatePaycheckCalculator() {
     .filter((s) => s.code !== state.code)
     .map((s) => ({ ...s, ...takeHomeForState(compareSalary, s.code) }))
     .sort((a, b) => b.net - a.net)
-  const bestElsewhere = comparison.slice(0, 5)
+  const neighborCodes = NEIGHBORS[state.code] || []
+  const hasNeighbors = neighborCodes.length > 0
+  const bestElsewhere = hasNeighbors
+    ? comparison.filter((s) => neighborCodes.includes(s.code))
+    : comparison.slice(0, 5)
   const noTaxStates = comparison.filter((s) => NO_INCOME_TAX_CODES.includes(s.code)).slice(0, 3)
-  const rankAmongAll = [...comparison, { code: state.code, net: here.net }]
-    .sort((a, b) => b.net - a.net)
-    .findIndex((s) => s.code === state.code) + 1
+  // Ties share a rank: the nine no-income-tax states all leave the same amount.
+  const rankAmongAll = 1 + comparison.filter((s) => s.net > here.net + 0.5).length
 
-  const ladder = SALARY_AMOUNTS.filter((a) => a <= 150000).map((a) => ({ amount: a, ...takeHomeForState(a, state.code) }))
+  const ladder = SALARY_AMOUNTS.filter((a) => a <= 150000).map((a) => ({
+    amount: a,
+    ...takeHomeForState(a, state.code),
+    marginal: marginalStateRate(a, state.code),
+  }))
+
+  const taxRules = STATE_INCOME_TAX[state.code]
+  const notes = STATE_NOTES[state.code] || {}
+  const form = WITHHOLDING_FORM[state.code]
+  const reciprocity = (RECIPROCITY[state.code] || []).map((c) => STATE_LIST.find((x) => x.code === c)).filter(Boolean)
+  const pctRate = (r) => (r * 100).toFixed(2).replace(/\.?0+$/, '') + '%'
+  const bracketRows = taxRules.single.brackets.map(([min, rate], i) => ({
+    rate,
+    single: min,
+    married: taxRules.married.brackets[i]?.[0],
+  }))
+  const allowances = (r) => [
+    r.std ? `${fmt0(r.std)} standard deduction` : null,
+    r.exemption ? `${fmt0(r.exemption)} personal exemption` : null,
+    r.stdCredit ? `${fmt0(r.stdCredit)} standard credit` : null,
+    r.credit ? `${fmt0(r.credit)} personal credit` : null,
+  ].filter(Boolean).join(', ') || 'none'
 
   const inputClass = 'w-full px-3 py-3 border border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-300 text-sm'
   const labelClass = 'block text-sm font-semibold text-gray-700 mb-1'
@@ -226,7 +251,7 @@ export default function StatePaycheckCalculator() {
         {/* The advantage other calculators don't offer: instant relocation comparison. */}
         <section className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-1">
-            The Same Salary in Other States
+            {hasNeighbors ? `${state.name} vs Neighboring States` : 'The Same Salary in Other States'}
           </h2>
           <p className="text-xs text-gray-500 mb-4">
             On {fmt0(compareSalary)} a year, {state.name} leaves you about{' '}
@@ -282,6 +307,40 @@ export default function StatePaycheckCalculator() {
 
         <AdSlot slot={AD_SLOTS.article} />
 
+        {hasIncomeTax && (
+          <section className="bg-white rounded-xl border border-gray-200/80 p-6">
+            <h2 className="text-base font-bold text-gray-800 mb-3">{state.name} Income Tax Brackets for 2026</h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs border-collapse">
+                <thead>
+                  <tr className="bg-gray-50">
+                    <th className="text-left p-2 border border-gray-200 font-semibold">Rate</th>
+                    <th className="text-right p-2 border border-gray-200 font-semibold">Single: taxable income over</th>
+                    <th className="text-right p-2 border border-gray-200 font-semibold">Married jointly: over</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {bracketRows.map((r, i) => (
+                    <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                      <td className="p-2 border border-gray-200 font-semibold text-blue-600">{pctRate(r.rate)}</td>
+                      <td className="p-2 border border-gray-200 text-right">{fmt0(r.single)}</td>
+                      <td className="p-2 border border-gray-200 text-right">{r.married != null ? fmt0(r.married) : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs leading-relaxed mt-3">
+              <strong>Before the brackets:</strong> single filers get {allowances(taxRules.single)};
+              joint filers get {allowances(taxRules.married)}.
+              {notes.note ? ` ${notes.note}` : ''}
+            </p>
+            <p className="text-xs text-gray-400 mt-2">
+              Source: <a href={STATE_INCOME_TAX_SOURCE.url} target="_blank" rel="noopener noreferrer" className="hover:underline">Tax Foundation 2026 state tax table</a>, compiled from state statutes and forms.
+            </p>
+          </section>
+        )}
+
         <section className="bg-white rounded-xl border border-gray-200/80 p-6">
           <h2 className="text-base font-bold text-gray-800 mb-3">{state.name} Take-Home Pay by Salary</h2>
           <div className="overflow-x-auto">
@@ -289,8 +348,10 @@ export default function StatePaycheckCalculator() {
               <thead>
                 <tr className="bg-gray-50">
                   <th className="text-left p-2 border border-gray-200 font-semibold">Salary</th>
-                  <th className="text-right p-2 border border-gray-200 font-semibold">Annual Take-Home</th>
-                  <th className="text-right p-2 border border-gray-200 font-semibold">Bi-Weekly</th>
+                  {hasIncomeTax && <th className="text-right p-2 border border-gray-200 font-semibold">State tax</th>}
+                  {hasIncomeTax && <th className="text-right p-2 border border-gray-200 font-semibold">Next $1,000 taxed at</th>}
+                  <th className="text-right p-2 border border-gray-200 font-semibold">Annual take-home</th>
+                  <th className="text-right p-2 border border-gray-200 font-semibold">Bi-weekly</th>
                 </tr>
               </thead>
               <tbody>
@@ -301,6 +362,12 @@ export default function StatePaycheckCalculator() {
                         ${r.amount.toLocaleString('en-US')}
                       </Link>
                     </td>
+                    {hasIncomeTax && (
+                      <td className="p-2 border border-gray-200 text-right">
+                        {fmt0(r.state)} <span className="text-gray-400">({(r.state / r.amount * 100).toFixed(1)}%)</span>
+                      </td>
+                    )}
+                    {hasIncomeTax && <td className="p-2 border border-gray-200 text-right">{(r.marginal * 100).toFixed(1)}%</td>}
                     <td className="p-2 border border-gray-200 text-right font-semibold text-gray-800">{fmt0(r.net)}</td>
                     <td className="p-2 border border-gray-200 text-right text-gray-500">{fmt0(r.net / 26)}</td>
                   </tr>
@@ -308,7 +375,38 @@ export default function StatePaycheckCalculator() {
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-gray-400 mt-2">Single filer estimate, standard deduction, no pre-tax benefits.</p>
+          <p className="text-xs text-gray-400 mt-2">
+            Single filer, standard deduction, no pre-tax benefits.{hasIncomeTax ? ' "Next $1,000 taxed at" is the state rate on a raise, after deductions and phase-outs.' : ''}
+          </p>
+        </section>
+
+        <section className="bg-white rounded-xl border border-gray-200/80 p-6">
+          <h2 className="text-base font-bold text-gray-800 mb-3">Payroll Rules Specific to {state.name}</h2>
+          <ul className="space-y-2 leading-relaxed list-disc pl-5">
+            <li>
+              <strong>Withholding form:</strong>{' '}
+              {!hasIncomeTax
+                ? 'none for state income tax; only the federal W-4 applies.'
+                : form
+                  ? `${state.name} uses its own certificate, ${form}. Updating your federal W-4 does not change it.`
+                  : `${state.name} works from your federal W-4 rather than a separate state form.`}
+            </li>
+            {reciprocity.length > 0 && (
+              <li>
+                <strong>Reciprocity:</strong> {state.name} residents working in{' '}
+                {reciprocity.map((r, i) => (
+                  <span key={r.code}>
+                    {i > 0 && (i === reciprocity.length - 1 ? ' or ' : ', ')}
+                    <Link to={`/paycheck-calculator/${r.slug}`} className="text-blue-600 hover:underline">{r.name}</Link>
+                  </span>
+                ))}{' '}
+                can be taxed by {state.name} only, once they give the employer that state's nonresidence form.
+              </li>
+            )}
+            {notes.local && <li><strong>Local tax:</strong> {notes.local}</li>}
+            {notes.payroll && <li><strong>Other payroll deductions:</strong> {notes.payroll}</li>}
+            {!hasIncomeTax && notes.note && <li><strong>State tax:</strong> {notes.note}</li>}
+          </ul>
         </section>
 
         <section className="bg-white rounded-xl border border-gray-200/80 p-6">
@@ -360,9 +458,9 @@ export default function StatePaycheckCalculator() {
         <RelatedTools current="/paycheck-calculator" />
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-          ⚠️ Estimates for planning only, not tax, legal, or payroll advice. State income tax is
-          modelled as an approximate flat rate and does not reflect brackets, local or city taxes,
-          state disability or paid-leave contributions, or your specific W-4 elections. Your actual
+          ⚠️ Estimates for planning only, not tax, legal, or payroll advice. State income tax uses
+          {' '}{state.name}'s 2026 brackets and deductions but not local or city taxes, state
+          disability or paid-leave contributions, or your specific W-4 elections. Your actual
           paycheck will differ. Verify with your payroll department or a qualified tax professional.
         </div>
       </div>

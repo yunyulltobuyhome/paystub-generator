@@ -1,4 +1,4 @@
-import { STATE_TAXES } from '../data/stateTaxRates'
+import { STATE_TAXES } from '../data/stateTaxRates.js'
 
 // Build SEO-friendly slugs from state names: "Washington D.C." -> "washington-dc"
 export const slugify = (name) =>

@@ -4,8 +4,8 @@ import {
   FICA,
   STANDARD_DEDUCTIONS,
   STATE_TAXES,
-} from '../data/stateTaxRates'
-import { stateIncomeTax } from './stateIncomeTax'
+} from '../data/stateTaxRates.js'
+import { stateIncomeTax } from './stateIncomeTax.js'
 
 export function calcFederalTax(annualGross, filingStatus) {
   const deduction = filingStatus === 'married'
