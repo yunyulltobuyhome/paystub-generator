@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { STATE_TAXES, FICA } from '../data/stateTaxRates'
+import { calcStateTax } from '../utils/taxCalculator'
 import { usePageMeta } from '../hooks/usePageMeta'
 import AdSlot from './AdSlot'
 import EmbedSnippet from './EmbedSnippet'
@@ -10,6 +11,10 @@ import RelatedTools from './RelatedTools'
 const FED_SUPPLEMENTAL = 0.22       // up to $1,000,000
 const FED_SUPPLEMENTAL_HIGH = 0.37  // portion over $1,000,000
 const MILLION = 1_000_000
+// States differ in how they withhold on bonuses (some use a flat supplemental
+// rate, others treat the bonus as regular pay). We estimate the extra state
+// tax the bonus adds on top of a typical salary.
+const BASE_SALARY = 60000
 
 export default function BonusTaxCalc() {
   usePageMeta({
@@ -34,7 +39,7 @@ export default function BonusTaxCalc() {
     const ss = amt * FICA.socialSecurityRate
     const medicare = amt * FICA.medicareRate
     const stateRate = STATE_TAXES[stateCode]?.rate || 0
-    const state = amt * stateRate
+    const state = Math.max(0, calcStateTax(BASE_SALARY + amt, stateCode) - calcStateTax(BASE_SALARY, stateCode))
     const totalTax = federal + ss + medicare + state
     const takeHome = amt - totalTax
     setResult({
@@ -123,8 +128,9 @@ export default function BonusTaxCalc() {
             </div>
           </div>
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800 leading-relaxed">
-            ℹ️ This uses the IRS flat 22% supplemental withholding method (37% over $1M) plus FICA and an
-            estimated state rate. It shows <strong>withholding</strong>, not your final tax: over- or
+            ℹ️ This uses the IRS flat 22% supplemental withholding method (37% over $1M) plus FICA. State tax
+            is estimated as the extra tax the bonus adds on top of a $60,000 salary; your state may
+            instead withhold at its own flat supplemental rate. It shows <strong>withholding</strong>, not your final tax: over- or
             under-withholding is settled when you file. Social Security applies only up to the annual
             wage base. Not tax advice; consult a CPA for your situation.
           </div>

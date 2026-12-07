@@ -343,7 +343,7 @@ export default function RealHourlyWageCalc() {
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
           ⚠️ Estimates for personal planning only, not tax or financial advice. Take-home pay assumes a
-          single filer with the standard deduction and an approximate flat state rate, and ignores
+          single filer with the standard deduction and the state's 2026 income tax brackets, and ignores
           pre-tax benefits, credits, and local taxes. Which costs count as job-related is a judgement
           call; the result is a comparison aid, not an accounting of your finances.
         </div>

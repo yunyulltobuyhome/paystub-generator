@@ -344,7 +344,7 @@ export default function JobOfferCompare() {
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
           ⚠️ Estimates for personal decision-making only, not tax, legal, financial, or career advice.
-          Take-home figures assume the standard deduction and an approximate flat state rate, and do
+          Take-home figures assume the standard deduction and each state's 2026 income tax brackets, and do
           not model local or city taxes, pre-tax elections, equity or stock compensation, relocation
           packages, or differences in cost of living between locations. Confirm every figure against
           the written offer before deciding.

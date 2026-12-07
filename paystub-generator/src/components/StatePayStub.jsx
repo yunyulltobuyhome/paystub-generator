@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom'
 import { INDEX_CLUSTERS, robotsFor } from '../config/indexing'
 import { usePageMeta } from '../hooks/usePageMeta'
-import { calcFederalTax } from '../utils/taxCalculator'
+import { calcFederalTax, calcStateTax } from '../utils/taxCalculator'
 import { FICA } from '../data/stateTaxRates'
 import { getStateBySlug, STATE_LIST, STATE_MIN_WAGE, FEDERAL_MIN_WAGE } from '../utils/states'
 import { ArticleJsonLd, ToolCTA, RelatedGuides, ArticleDisclaimer } from './blog/blogShared'
@@ -12,11 +12,11 @@ const fmt = (n) => '$' + Math.round(Number(n || 0)).toLocaleString('en-US')
 const pct = (r) => (r * 100).toFixed(2).replace(/\.?0+$/, '') + '%'
 
 // Simple annual take-home estimate for a representative salary, consistent with the rest of the site.
-function sampleTakeHome(rate) {
+function sampleTakeHome(code) {
   const federal = calcFederalTax(SAMPLE_SALARY, 'single')
   const ss = Math.min(SAMPLE_SALARY, FICA.socialSecurityWageBase) * FICA.socialSecurityRate
   const medicare = SAMPLE_SALARY * FICA.medicareRate
-  const state = SAMPLE_SALARY * rate
+  const state = calcStateTax(SAMPLE_SALARY, code)
   const net = SAMPLE_SALARY - federal - ss - medicare - state
   return { federal, ss, medicare, state, net }
 }
@@ -49,7 +49,7 @@ export default function StatePayStub() {
   }
 
   const hasTax = state.rate > 0
-  const s = sampleTakeHome(state.rate)
+  const s = sampleTakeHome(state.code)
   const minWage = STATE_MIN_WAGE[state.code] || FEDERAL_MIN_WAGE
   const aboveFederal = minWage > FEDERAL_MIN_WAGE
 
@@ -82,7 +82,7 @@ export default function StatePayStub() {
           <h2 className="text-base font-bold text-gray-800 mb-3">Does {state.name} Have a State Income Tax?</h2>
           <div className={`rounded-xl border p-4 ${hasTax ? 'bg-blue-50 border-blue-200' : 'bg-green-50 border-green-200'}`}>
             <p className={`font-bold ${hasTax ? 'text-blue-800' : 'text-green-800'}`}>
-              {hasTax ? `Yes: estimated ${pct(state.rate)} (2026)` : 'No state income tax 🎉'}
+              {hasTax ? `Yes: top rate ${pct(state.rate)} (2026)` : 'No state income tax 🎉'}
             </p>
             <p className={`text-xs mt-1 ${hasTax ? 'text-blue-700' : 'text-green-700'}`}>
               {hasTax
@@ -108,7 +108,7 @@ export default function StatePayStub() {
                   ['Federal Income Tax', '10% – 37%', 'Progressive, based on filing status'],
                   ['Social Security', '6.2%', 'On wages up to $184,500 (2026)'],
                   ['Medicare', '1.45%', 'All wages (+0.9% over $200k)'],
-                  [`${state.name} State Tax`, hasTax ? `~${pct(state.rate)}` : '0%', hasTax ? 'Estimated 2026 effective rate' : 'No state income tax'],
+                  [`${state.name} State Tax`, hasTax ? `~${pct(s.state / SAMPLE_SALARY)}` : '0%', hasTax ? `Effective rate on ${'$' + SAMPLE_SALARY.toLocaleString('en-US')}` : 'No state income tax'],
                 ].map(([tax, rate, note], i) => (
                   <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
                     <td className="p-2 border border-gray-200 font-medium">{tax}</td>

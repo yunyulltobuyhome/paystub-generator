@@ -1,11 +1,6 @@
 import { usePageMeta } from '../../../hooks/usePageMeta'
 import { ArticleJsonLd, ToolCTA, RelatedGuides, ArticleDisclaimer } from '../../blog/blogShared'
 
-const FAQ = [
-  { q: 'What counts as proof of income for a freelancer?', a: 'Bank statements, tax returns (Schedule C, 1099s), invoices, client contracts, and a self-prepared income summary are all commonly accepted forms of proof of income for freelancers.' },
-  { q: 'How many months of income should I show?', a: 'Most landlords and lenders want to see 3-6 months of recent, consistent income. Longer periods (up to 12 months) can help smooth out seasonal or inconsistent freelance income.' },
-  { q: 'Do I need an accountant to prepare proof of income?', a: 'No. You can organize your own income and expense records into a clear document. An accountant is useful for tax filing, but not required for personal income documentation.' },
-]
 
 export default function ProofOfIncomeForFreelancers() {
   usePageMeta({

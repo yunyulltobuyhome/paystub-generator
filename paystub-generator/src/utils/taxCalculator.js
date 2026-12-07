@@ -5,6 +5,7 @@ import {
   STANDARD_DEDUCTIONS,
   STATE_TAXES,
 } from '../data/stateTaxRates'
+import { stateIncomeTax } from './stateIncomeTax'
 
 export function calcFederalTax(annualGross, filingStatus) {
   const deduction = filingStatus === 'married'
@@ -37,10 +38,12 @@ export function calcFICA(annualGross) {
   return { ss, medicare: medicare + additionalMedicare }
 }
 
-export function calcStateTax(annualGross, stateCode) {
-  const state = STATE_TAXES[stateCode]
-  if (!state) return 0
-  return annualGross * state.rate
+// Annual state income tax using the state's own brackets, deductions and
+// exemptions (see utils/stateIncomeTax.js). Alabama lets filers deduct federal
+// income tax, so that state needs the federal figure passed through.
+export function calcStateTax(annualIncome, stateCode, filingStatus = 'single') {
+  const federalTax = stateCode === 'AL' ? calcFederalTax(annualIncome, filingStatus) : 0
+  return stateIncomeTax(annualIncome, stateCode, filingStatus, { federalTax })
 }
 
 export function getPayPeriods(frequency) {
@@ -78,7 +81,7 @@ export function calcPayStub({
   const periodMedicare = grossPay * FICA.medicareRate
 
   // State
-  const annualState = calcStateTax(annualTaxableGross, stateCode)
+  const annualState = calcStateTax(annualTaxableGross, stateCode, filingStatus)
   const periodState = annualState / periods
 
   const totalDeductions = periodFederal + periodSS + periodMedicare + periodState + preDeductions

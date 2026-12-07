@@ -313,9 +313,9 @@ function HomePage() {
                 { path: '/guides/what-is-ytd-on-a-paycheck', title: 'What is YTD on a Paycheck? Year-to-Date Explained' },
                 { path: '/guides/how-many-pay-stubs-for-apartment', title: 'How Many Pay Stubs Do You Need to Rent an Apartment?' },
                 { path: '/guides/gross-vs-net-pay', title: 'Gross Pay vs Net Pay: What\'s the Difference?' },
-                { path: '/guides/pay-stub-abbreviations', title: 'Pay Stub Abbreviations Explained (Cheat Sheet)' },
+                { path: '/guides/pay-stub-abbreviations', title: 'Pay Stub Abbreviations and Codes, Decoded' },
                 { path: '/guides/what-is-fica-tax', title: 'What is FICA Tax? Social Security & Medicare Explained' },
-                { path: '/guides/federal-vs-state-income-tax', title: 'Federal vs State Income Tax: What\'s the Difference?' },
+                { path: '/guides/federal-vs-state-income-tax', title: 'Federal vs State Income Tax on Your Paycheck' },
                 { path: '/guides/pay-stub-vs-w2', title: 'Pay Stub vs W-2: What\'s the Difference?' },
                 { path: '/guides/how-to-calculate-overtime', title: 'How to Calculate Overtime Pay (2026 FLSA Rules)' },
               ].map(({ path, title }) => (

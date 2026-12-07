@@ -294,7 +294,7 @@ export default function PayStubForm() {
                   className={inputClass}>
                   {Object.entries(STATE_TAXES).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([code, state]) => (
                     <option key={code} value={code}>
-                      {state.name} {state.rate === 0 ? '(No Income Tax)' : `(${(state.rate * 100).toFixed(2)}%)`}
+                      {state.name} {state.rate === 0 ? '(No Income Tax)' : `(up to ${(state.rate * 100).toFixed(2)}%)`}
                     </option>
                   ))}
                 </select>

@@ -1,11 +1,6 @@
 import { usePageMeta } from '../../../hooks/usePageMeta'
 import { ArticleJsonLd, ToolCTA, RelatedGuides, ArticleDisclaimer } from '../../blog/blogShared'
 
-const FAQ = [
-  { q: 'How do I prove income if I don\'t get pay stubs?', a: 'Common alternatives include bank statements, tax returns (1099s, Schedule C), signed client invoices, and a self-prepared income summary organizing your monthly totals.' },
-  { q: 'Will landlords accept self-employment income without pay stubs?', a: 'Many will, especially with supporting documentation like bank statements or tax returns. Requirements vary by landlord: an organized income summary can make self-employment income easier to evaluate.' },
-  { q: 'What if my income varies a lot month to month?', a: 'Show several months (3-12) so a reviewer can see your average income rather than a single unusually high or low month.' },
-]
 
 export default function ProofOfIncomeWithoutPayStubs() {
   usePageMeta({

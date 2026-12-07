@@ -22,7 +22,7 @@ export default function StatesIndex() {
           <Link key={s.code} to={`/pay-stub/${s.slug}`}
             className="flex items-center justify-between bg-white border border-gray-200 rounded-xl px-3 py-2.5 hover:border-blue-300 hover:bg-blue-50 transition-all group">
             <span className="text-sm font-medium text-gray-700 group-hover:text-blue-600">{s.name}</span>
-            <span className="text-xs text-gray-400">{s.rate > 0 ? `${(s.rate * 100).toFixed(1)}%` : 'No tax'}</span>
+            <span className="text-xs text-gray-400">{s.rate > 0 ? `up to ${(s.rate * 100).toFixed(1)}%` : 'No tax'}</span>
           </Link>
         ))}
       </div>

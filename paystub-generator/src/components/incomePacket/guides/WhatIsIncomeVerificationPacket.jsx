@@ -1,11 +1,6 @@
 import { usePageMeta } from '../../../hooks/usePageMeta'
 import { ArticleJsonLd, ToolCTA, RelatedGuides, ArticleDisclaimer } from '../../blog/blogShared'
 
-const FAQ = [
-  { q: 'What is an income verification packet?', a: 'A document that organizes self-reported income into a single readable PDF, typically a cover summary, monthly income totals, an optional profit and loss statement, and a list of income sources.' },
-  { q: 'Is an income verification packet an official document?', a: 'No. It organizes the numbers you provide into a readable format. It is not issued or verified by any government agency, employer, or financial institution, and does not guarantee acceptance by any landlord or lender.' },
-  { q: 'Who typically needs one?', a: 'Freelancers, rideshare and delivery drivers, online sellers, and other self-employed workers who don\'t receive traditional pay stubs and need to document income for a rental application, loan, or similar request.' },
-]
 
 export default function WhatIsIncomeVerificationPacket() {
   usePageMeta({

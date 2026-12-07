@@ -265,7 +265,7 @@ export default function PayRaiseCalc() {
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
           ⚠️ Estimates for planning only, not tax or financial advice. Take-home figures assume a
-          single filer, standard deduction, and an approximate flat state rate; your actual result
+          single filer, standard deduction, and the state's 2026 income tax brackets; your actual result
           depends on your W-4, benefits, and local taxes.
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { usePageMeta } from '../../hooks/usePageMeta'
-import { calcPayStub, getPayPeriods } from '../../utils/taxCalculator'
+import { calcPayStub, getPayPeriods, calcStateTax } from '../../utils/taxCalculator'
 import { takeHomeForState } from '../../utils/salaryTakeHome'
 import { STATE_LIST, getStateBySlug, NO_INCOME_TAX_CODES, STATE_MIN_WAGE } from '../../utils/states'
 import { SALARY_AMOUNTS, salarySlug } from '../../data/salaryAmounts'
@@ -53,6 +53,11 @@ export default function StatePaycheckCalculator() {
   }
 
   const hasIncomeTax = state.rate > 0
+  // Share of a typical salary that goes to state income tax, from the
+  // state's own brackets and deductions (single filer).
+  const SAMPLE = 60000
+  const sampleRate = calcStateTax(SAMPLE, state.code) / SAMPLE
+  const rateNote = `top rate ${(state.rate * 100).toFixed(2)}%, about ${(sampleRate * 100).toFixed(1)}% of a ${fmt0(SAMPLE)} salary`
   const minWage = STATE_MIN_WAGE[state.code]
 
   const calculate = () => {
@@ -116,7 +121,7 @@ export default function StatePaycheckCalculator() {
       <div className="bg-white rounded-xl border border-gray-200/80 p-6 space-y-4">
         <div className="flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-xs text-blue-800">
           <span>📍</span>
-          <span>Pre-set to <strong>{state.name}</strong>{hasIncomeTax ? ` (state income tax applied at about ${(state.rate * 100).toFixed(2)}%)` : ', no state income tax'}.</span>
+          <span>Pre-set to <strong>{state.name}</strong>{hasIncomeTax ? ` (state income tax: ${rateNote})` : ', no state income tax'}.</span>
         </div>
 
         <div>
@@ -313,9 +318,9 @@ export default function StatePaycheckCalculator() {
             <li><strong>Social Security</strong>: 6.2% of wages up to the annual wage base.</li>
             <li><strong>Medicare</strong>: 1.45% of all wages, plus 0.9% above the high-earner threshold.</li>
             <li>
-              <strong>{state.name} state income tax</strong> —{' '}
+              <strong>{state.name} state income tax</strong>:{' '}
               {hasIncomeTax
-                ? `withheld from each paycheck, estimated here at about ${(state.rate * 100).toFixed(2)}% of taxable wages.`
+                ? `withheld from each paycheck using the state's own brackets and deductions (${rateNote}).`
                 : `none. ${state.name} does not levy a state income tax on wages.`}
             </li>
             <li><strong>Pre-tax deductions</strong>: health insurance and traditional 401(k) contributions reduce taxable pay.</li>

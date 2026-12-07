@@ -1,7 +1,7 @@
 import { calcFederalTax, calcFICA, calcStateTax } from './taxCalculator'
 import { STATE_LIST } from './states'
 
-// Annual take-home for a single filer in one state (federal + FICA + flat state
+// Annual take-home for a single filer in one state (federal + FICA + state brackets
 // estimate). Mirrors the site's existing calculator methodology.
 export function takeHomeForState(annualGross, stateCode) {
   const federal = calcFederalTax(annualGross, 'single')

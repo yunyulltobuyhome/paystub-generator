@@ -43,7 +43,7 @@ export function valueOffer(offer, opts = {}) {
   const taxOn = (gross) => {
     const federal = calcFederalTax(gross, filingStatus)
     const { ss, medicare } = calcFICA(gross)
-    const state = calcStateTax(gross, stateCode)
+    const state = calcStateTax(gross, stateCode, filingStatus)
     return { federal, ss, medicare, state, total: federal + ss + medicare + state }
   }
 

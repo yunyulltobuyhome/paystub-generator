@@ -54,8 +54,10 @@ export default function SelfEmploymentTaxCalc() {
     const fedW2Only = calcFederalTax(w2, filingStatus)
     const federalIncomeTax = Math.max(0, fedTotal - fedW2Only)
 
-    // --- State income tax (flat-rate approximation, consistent with the rest of the site) ---
-    const stateTax = calcStateTax(netProfit, stateCode)
+    // --- State income tax attributable to the SE income (stacked on top of W-2, like federal) ---
+    const stateTax = Math.max(0,
+      calcStateTax(Math.max(0, w2 + netProfit - halfSEDeduction), stateCode, filingStatus)
+      - calcStateTax(w2, stateCode, filingStatus))
 
     const totalTax = seTax + federalIncomeTax + stateTax
     const afterTax = netProfit - totalTax

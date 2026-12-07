@@ -3,10 +3,13 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import {
   FEDERAL_BRACKETS_SINGLE, FEDERAL_BRACKETS_MFJ, FICA, STANDARD_DEDUCTIONS,
 } from '../data/stateTaxRates'
+import { STATE_INCOME_TAX_SOURCE } from '../data/stateIncomeTax2026'
+import { calcStateTax } from '../utils/taxCalculator'
 import { STATE_LIST, NO_INCOME_TAX_CODES } from '../utils/states'
 import { FEDERAL_MIN_WAGE } from '../data/minimumWage'
 
 const usd = (n) => '$' + Number(n).toLocaleString('en-US')
+const STATE_SAMPLE = 60000
 const pct = (n) => (n * 100).toFixed(2).replace(/\.00$/, '') + '%'
 
 // Rendered from the same constants the calculators use, so this page cannot
@@ -48,6 +51,9 @@ export default function Methodology() {
 
   const taxedStates = STATE_LIST.filter((s) => s.rate > 0)
   const highest = [...taxedStates].sort((a, b) => b.rate - a.rate)[0]
+  const stateSample = STATE_LIST
+    .map((st) => ({ ...st, tax: calcStateTax(STATE_SAMPLE, st.code) }))
+    .sort((a, b) => b.tax - a.tax || a.name.localeCompare(b.name))
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
@@ -142,16 +148,23 @@ export default function Methodology() {
         </section>
 
         <section>
-          <h2 className="text-lg font-bold text-gray-800 mb-3">3. State income tax: our biggest approximation</h2>
+          <h2 className="text-lg font-bold text-gray-800 mb-3">3. State income tax: each state's own brackets</h2>
           <p className="leading-relaxed">
-            This is the part we are least precise about, and we would rather tell you plainly than
-            imply more accuracy than we have.
+            For each state we apply its 2026 brackets, standard deduction, personal exemption and
+            personal credits, separately for single and married-filing-jointly filers. The figures are
+            transcribed from the{' '}
+            <a href={STATE_INCOME_TAX_SOURCE.url} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Tax Foundation's 2026 table</a>{' '}
+            of state rates and brackets (rates as of January 1, 2026), which is compiled from state
+            statutes, forms and instructions. Where that table notes a state had not yet published its
+            2026 inflation adjustment, it shows the 2025 amount, and so do we.
           </p>
           <p className="leading-relaxed mt-3">
-            We model each state as a <strong>single flat effective rate</strong> applied to taxable
-            wages. Real state systems are more varied: many use progressive brackets, several have
-            their own standard deductions, personal exemptions, or credits, and some cities levy
-            their own income tax on top.
+            We also apply the rules the table only describes in its footnotes: Alabama's deduction for
+            federal income tax and its sliding standard deduction, Arkansas's separate low-income
+            table, Connecticut's exemption phase-out and benefit recapture, the income-based
+            exemptions in Illinois, Maryland and Ohio, Oregon's credit limit, Utah's taxpayer credit
+            phase-out, Wisconsin's sliding standard deduction and Vermont's 3% minimum for high
+            earners.
           </p>
           <div className="bg-white border border-gray-200 rounded-xl p-4 mt-4">
             <div className="grid grid-cols-3 gap-3 text-center">
@@ -161,19 +174,48 @@ export default function Methodology() {
               </div>
               <div>
                 <p className="text-2xl font-extrabold text-gray-800">{taxedStates.length}</p>
-                <p className="text-xs text-gray-500">jurisdictions we apply a rate to</p>
+                <p className="text-xs text-gray-500">jurisdictions with brackets modelled</p>
               </div>
               <div>
                 <p className="text-2xl font-extrabold text-gray-800">{pct(highest.rate)}</p>
-                <p className="text-xs text-gray-500">highest rate we model ({highest.name})</p>
+                <p className="text-xs text-gray-500">highest top rate ({highest.name})</p>
               </div>
             </div>
           </div>
+          <p className="leading-relaxed mt-4 mb-2">
+            What that produces on a {usd(STATE_SAMPLE)} salary, single filer, wages only:
+          </p>
+          <div className="overflow-x-auto max-h-96 overflow-y-auto border border-gray-200 rounded-xl">
+            <table className="w-full text-xs border-collapse">
+              <thead className="sticky top-0">
+                <tr className="bg-gray-50">
+                  <th className="text-left p-2 border-b border-gray-200 font-semibold">State</th>
+                  <th className="text-right p-2 border-b border-gray-200 font-semibold">Top rate</th>
+                  <th className="text-right p-2 border-b border-gray-200 font-semibold">State tax</th>
+                  <th className="text-right p-2 border-b border-gray-200 font-semibold">Share of salary</th>
+                </tr>
+              </thead>
+              <tbody>
+                {stateSample.map((s, i) => (
+                  <tr key={s.code} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                    <td className="p-2 border-b border-gray-100">{s.name}</td>
+                    <td className="p-2 border-b border-gray-100 text-right">{s.rate > 0 ? pct(s.rate) : 'None'}</td>
+                    <td className="p-2 border-b border-gray-100 text-right font-semibold">{usd(Math.round(s.tax))}</td>
+                    <td className="p-2 border-b border-gray-100 text-right">{(s.tax / STATE_SAMPLE * 100).toFixed(1)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="leading-relaxed mt-3">
-            <strong>What this means for you:</strong> our state figures are reliable for comparing
-            states against each other: the direction and rough size of the gap are right. They are
-            not a substitute for your state's own withholding tables. We do not model local or city
-            income taxes, state disability insurance, or paid family leave contributions at all.
+            <strong>What we leave out:</strong> local and county income taxes (significant in Maryland,
+            New York City, Pennsylvania, Ohio cities and parts of Kentucky, Indiana and Michigan), state
+            disability and paid-leave payroll contributions, New York's high-income benefit recapture,
+            Connecticut's personal tax credit, the partial federal tax subtraction in Missouri and
+            Oregon, high-income deduction phase-outs in Maine, Minnesota and Rhode Island, and
+            itemized deductions. Head of household is computed with single-filer figures. Payroll
+            withholding uses each state's withholding tables, which approximate the annual tax shown
+            here but rarely match it to the dollar.
           </p>
         </section>
 
@@ -206,14 +248,15 @@ export default function Methodology() {
         <section>
           <h2 className="text-lg font-bold text-gray-800 mb-3">6. Where our figures come from</h2>
           <p className="leading-relaxed mb-3">
-            We work from primary government sources rather than second-hand summaries:
+            We work from primary government sources, and for state income tax from a published compilation of state statutes that we cite by name:
           </p>
           <ul className="space-y-2">
             {[
               ['Internal Revenue Service', 'Federal brackets, standard deductions, supplemental withholding rate, standard mileage rates', 'https://www.irs.gov'],
               ['Social Security Administration', 'Social Security wage base and contribution rates', 'https://www.ssa.gov'],
               ['US Department of Labor, Wage and Hour Division', 'FLSA overtime rules, federal and state minimum wage', 'https://www.dol.gov/agencies/whd'],
-              ['State revenue and labor departments', 'State income tax rates and state-specific pay rules', null],
+              ['Tax Foundation, State Individual Income Tax Rates and Brackets, 2026', 'State brackets, standard deductions, exemptions and credits, compiled from state statutes and forms', STATE_INCOME_TAX_SOURCE.url],
+              ['State revenue and labor departments', 'State-specific pay rules and checks on individual state figures', null],
             ].map(([name, what, url]) => (
               <li key={name} className="bg-white border border-gray-200 rounded-xl p-3">
                 <p className="font-semibold text-gray-800 text-sm">
@@ -238,7 +281,7 @@ export default function Methodology() {
             Stated once, plainly, so you know when to stop trusting the number and ask a professional:
           </p>
           <ul className="space-y-2 leading-relaxed">
-            <li>State income tax is a flat approximation, not bracket-accurate.</li>
+            <li>State income tax uses each state's brackets and deductions but not every credit or local tax (see section 3).</li>
             <li>Local and city income taxes are not modelled.</li>
             <li>State disability and paid-family-leave contributions are not modelled.</li>
             <li>Equity compensation, capital gains, and self-employment income beyond our dedicated 1099 tools are out of scope.</li>

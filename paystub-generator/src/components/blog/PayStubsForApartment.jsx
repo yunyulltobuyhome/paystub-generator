@@ -13,7 +13,7 @@ const pc = (n) => (n * 100).toFixed(1) + '%'
 const LADDER = [40000, 50000, 60000, 75000, 100000]
 const rows = LADDER.map((salary) => {
   const qualifiesFor = salary / 40          // max monthly rent under the 3x rule
-  const netMonthly = takeHomeForState(salary, 'CA').net / 12
+  const netMonthly = takeHomeForState(salary, 'OR').net / 12
   const affordable = netMonthly * 0.30      // the 30%-of-take-home guideline
   return {
     salary, qualifiesFor, netMonthly, affordable,
@@ -186,8 +186,8 @@ export default function PayStubsForApartment() {
         <section>
           <p className="text-xs text-gray-400 leading-relaxed border-t border-gray-200/80 pt-4">
             Take-home is computed with the 2026 federal brackets, the single-filer standard
-            deduction, Social Security and Medicare at statutory rates, and California state tax as a
-            representative high-tax state: the same functions our calculators use. No benefit
+            deduction, Social Security and Medicare at statutory rates, and Oregon state tax, the
+            heaviest state income tax at these salaries: the same functions our calculators use. No benefit
             deductions are included, so real take-home is typically lower still and the gap in the
             table is, if anything, understated. Screening practices vary by landlord and by state;
             this is a description of a common convention, not a legal standard. Full detail is on our{' '}

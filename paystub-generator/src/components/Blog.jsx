@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom'
 const POSTS = [
   {
     slug: 'how-to-read-your-pay-stub',
-    title: 'How to Read Your Pay Stub: A Complete Guide (2026)',
-    desc: 'Understand every line on your pay stub — gross pay, FICA, federal tax, state tax, deductions, and net pay explained.',
-    readTime: '5 min read',
+    title: 'How to Read Your Pay Stub, Line by Line (2026)',
+    desc: 'A sample bi-weekly stub worked through line by line, with the arithmetic to check each tax and why a 401(k) and health premiums lower different taxes.',
+    readTime: '6 min read',
     category: 'Guide',
   },
   {
@@ -38,9 +38,9 @@ const POSTS = [
   },
   {
     slug: 'pay-stub-abbreviations',
-    title: 'Pay Stub Abbreviations Explained (Cheat Sheet)',
-    desc: 'A plain-English cheat sheet for YTD, FICA, OASDI, FED, SIT, 401(k) and every common pay stub code.',
-    readTime: '3 min read',
+    title: 'Pay Stub Abbreviations and Codes, Decoded',
+    desc: 'Earnings, tax and deduction codes grouped as they appear on a stub, codes with two meanings, and where each deduction lands on your W-2.',
+    readTime: '5 min read',
     category: 'Guide',
   },
   {
@@ -52,9 +52,9 @@ const POSTS = [
   },
   {
     slug: 'federal-vs-state-income-tax',
-    title: 'Federal vs State Income Tax: What\'s the Difference? (2026)',
-    desc: '2026 federal tax brackets, state rates for all 50 states, and a side-by-side comparison of living in a no-tax vs high-tax state.',
-    readTime: '4 min read',
+    title: 'Federal vs State Income Tax on Your Paycheck (2026)',
+    desc: 'How $75,000 is taxed bracket by bracket, what state tax adds in each state, and which state taxes you when you live and work in different places.',
+    readTime: '6 min read',
     category: 'Guide',
   },
   {

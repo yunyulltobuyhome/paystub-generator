@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { FEDERAL_BRACKETS_SINGLE, FEDERAL_BRACKETS_MFJ, STANDARD_DEDUCTIONS, STATE_TAXES } from '../../data/stateTaxRates'
-import { calcFederalTax } from '../../utils/taxCalculator'
+import { calcFederalTax, calcStateTax } from '../../utils/taxCalculator'
+import { STATE_LIST } from '../../utils/states'
 import { ArticleJsonLd, ArticleByline, ToolCTA, RelatedGuides, ArticleDisclaimer } from './blogShared'
 import AdSlot from '../AdSlot'
 import { AD_SLOTS } from '../../config/ads'
@@ -30,6 +31,12 @@ const ladder = LADDER.map((salary) => {
   return { salary, tax, effective: tax / salary, marginal: bracket.rate }
 })
 
+const byState = STATE_LIST
+  .map((st) => ({ ...st, tax: calcStateTax(EXAMPLE, st.code) }))
+  .sort((a, b) => b.tax - a.tax)
+const highestState = byState[0]
+const medianState = byState.filter((st) => st.tax > 0)[Math.floor(byState.filter((st) => st.tax > 0).length / 2)]
+
 const NO_TAX = Object.values(STATE_TAXES).filter((s) => s.rate === 0).map((s) => s.name)
 
 const range = (b) => (b.max === Infinity ? `Over ${usd(b.min)}` : b.min === 0 ? `Up to ${usd(b.max)}` : `${usd(b.min)} to ${usd(b.max)}`)
@@ -56,7 +63,7 @@ export default function FederalVsStateTax() {
         <h1 className="text-2xl font-extrabold text-gray-800 mt-3 mb-2">
           Federal vs State Income Tax on Your Paycheck
         </h1>
-        <p className="text-sm text-gray-400">2026 brackets · Federal figures computed from our tax engine</p>
+        <p className="text-sm text-gray-400">2026 brackets · Figures computed from our tax engine</p>
       </div>
 
       <div className="space-y-6 text-sm text-gray-600">
@@ -64,8 +71,10 @@ export default function FederalVsStateTax() {
           A single filer earning {usd(EXAMPLE)} in 2026 owes about <strong>{usd(exTax)}</strong> in
           federal income tax. That is {pc(exTax / EXAMPLE)} of salary, even though the top slice of
           that income is taxed at {pc(exMarginal, 0)}. State income tax is a second, separate
-          calculation with its own rules, and in {NO_TAX.length} states it does not apply to wages at all.
-          Your stub shows the two as different lines because two different governments compute them.
+          calculation with its own rules. On the same salary it runs from nothing in {NO_TAX.length} states
+          to about <strong>{usd(highestState.tax)}</strong> in {highestState.name}, with a typical taxing
+          state ({medianState.name}) taking around {usd(medianState.tax)}. Your stub shows the two as
+          different lines because two different governments compute them.
         </p>
 
         <section>
@@ -254,8 +263,9 @@ export default function FederalVsStateTax() {
         />
 
         <p className="text-xs text-gray-400 leading-relaxed border-t border-gray-200/80 pt-4">
-          Federal figures assume a single filer taking the standard deduction with wages as the only
-          income and no credits. State rules above are general patterns; each state publishes its own
+          Federal and state figures assume a single filer taking the standard deduction with wages as
+          the only income and no credits; state amounts use each state's 2026 brackets and exclude
+          local income taxes. State rules above are general patterns; each state publishes its own
           withholding tables, and reciprocity and remote-work rules have conditions this page does not
           cover. Our <Link to="/methodology" className="text-blue-600 hover:underline">methodology page</Link>{' '}
           lists the rates we use and what we simplify.

@@ -12,7 +12,7 @@ const PERIODS = { annual: 1, monthly: 12, semimonthly: 24, biweekly: 26, weekly:
 function annualNetFor(annualGross, filingStatus, stateCode) {
   const federal = calcFederalTax(annualGross, filingStatus)
   const { ss, medicare } = calcFICA(annualGross)
-  const state = calcStateTax(annualGross, stateCode)
+  const state = calcStateTax(annualGross, stateCode, filingStatus)
   return { net: annualGross - federal - ss - medicare - state, federal, ss, medicare, state }
 }
 
@@ -179,7 +179,7 @@ export default function NetToGrossCalc() {
           </div>
 
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
-            ℹ️ Estimate based on standard deductions and a flat state rate. Pre-tax benefits (health
+            ℹ️ Estimate based on standard deductions and each state's 2026 brackets and deductions. Pre-tax benefits (health
             insurance, 401k) reduce the gross you'd need. Check the exact paycheck with our{' '}
             <a href="/paycheck-calculator" className="underline font-semibold">Paycheck Calculator</a>.
           </div>
@@ -229,7 +229,7 @@ export default function NetToGrossCalc() {
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
           ⚠️ This calculator provides estimates for planning only and is not tax, legal, or financial
-          advice. It uses standard deductions and an approximate flat state rate; your actual
+          advice. It uses standard deductions and each state's 2026 income tax brackets; your actual
           withholding depends on your W-4, local taxes, and benefits. Consult a qualified tax
           professional for advice specific to your situation.
         </div>
