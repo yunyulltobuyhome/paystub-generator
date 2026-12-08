@@ -1,6 +1,14 @@
 import { Link } from 'react-router-dom'
+import { ARTICLES } from '../content/articles/index.js'
 
 const POSTS = [
+  ...ARTICLES.map((a) => ({
+    slug: a.slug,
+    title: a.h1,
+    desc: a.description,
+    readTime: `${a.readMins} min read`,
+    category: a.category,
+  })),
   {
     slug: 'how-to-read-your-pay-stub',
     title: 'How to Read Your Pay Stub, Line by Line (2026)',

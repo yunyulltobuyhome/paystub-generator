@@ -27,6 +27,11 @@ export const GUIDE_META = {
   '27-paycheck-years':              { published: '2026-08-19', modified: '2026-08-19', readTime: 6 },
 }
 
+import { ARTICLES } from '../content/articles/index.js'
+for (const a of ARTICLES) {
+  GUIDE_META[a.slug] = { published: a.published, modified: a.modified, readTime: a.readMins }
+}
+
 const FALLBACK = { published: '2026-06-30', modified: '2026-06-30', readTime: 5 }
 
 // Accepts either a bare slug or a full path like '/guides/what-is-fica-tax'.

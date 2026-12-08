@@ -292,6 +292,11 @@ async function buildRoutes() {
     }
   }
 
+  const { ARTICLES } = await import(pathToFileURL(path.join(ROOT, 'src/content/articles/index.js')))
+  for (const a of ARTICLES) {
+    routes[`/guides/${a.slug}`] = { title: a.title, desc: a.description }
+  }
+
   // Embed pages must resolve as static files once the SPA fallback is removed.
   // They are noindex + robots-disallowed, so no meta overrides needed.
   for (const t of ['paycheck-calculator', 'hourly-to-salary-calculator', 'overtime-calculator',

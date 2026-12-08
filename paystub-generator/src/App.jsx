@@ -21,6 +21,8 @@ import PayStubsForApartment from './components/blog/PayStubsForApartment'
 import GrossVsNetPay from './components/blog/GrossVsNetPay'
 import PayStubAbbreviations from './components/blog/PayStubAbbreviations'
 import TwentySevenPaycheckYears from './components/blog/TwentySevenPaycheckYears'
+import ArticlePage from './components/blog/ArticlePage'
+import { ARTICLES } from './content/articles/index.js'
 import MultiPayStub from './components/MultiPayStub'
 import EmbedFrame from './components/EmbedFrame'
 import EmploymentVerificationLetter from './components/EmploymentVerificationLetter'
@@ -309,6 +311,7 @@ function HomePage() {
             <h2 className="text-base font-bold text-gray-800 mb-3">Payroll & Tax Guides</h2>
             <div className="space-y-2">
               {[
+                ...ARTICLES.slice(0, 3).map((a) => ({ path: `/guides/${a.slug}`, title: a.h1 })),
                 { path: '/guides/how-to-read-your-pay-stub', title: 'How to Read Your Pay Stub' },
                 { path: '/guides/what-is-ytd-on-a-paycheck', title: 'What is YTD on a Paycheck? Year-to-Date Explained' },
                 { path: '/guides/how-many-pay-stubs-for-apartment', title: 'How Many Pay Stubs Do You Need to Rent an Apartment?' },
@@ -614,6 +617,7 @@ function MainApp() {
           <Route path="/guides/gross-vs-net-pay" element={<SubPage backTo="/guides" backLabel="← Back to Guides"><GrossVsNetPay /></SubPage>} />
           <Route path="/guides/pay-stub-abbreviations" element={<SubPage backTo="/guides" backLabel="← Back to Guides"><PayStubAbbreviations /></SubPage>} />
           <Route path="/guides/27-paycheck-years" element={<SubPage backTo="/guides" backLabel="← Back to Guides"><TwentySevenPaycheckYears /></SubPage>} />
+          <Route path="/guides/:slug" element={<SubPage backTo="/guides" backLabel="← Back to Guides"><ArticlePage /></SubPage>} />
           <Route path="/privacy" element={<SubPage backTo="/" backLabel="← Back to Pay Stub Generator"><PrivacyPolicy /></SubPage>} />
           <Route path="/terms" element={<SubPage backTo="/" backLabel="← Back to Pay Stub Generator"><TermsOfService /></SubPage>} />
           <Route path="/multiple-paystubs" element={<MultiPayStub />} />

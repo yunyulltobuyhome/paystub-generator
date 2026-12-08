@@ -181,6 +181,7 @@ export default function HowToCalculateOvertime() {
 
         <RelatedGuides items={[
           { to: '/overtime-calculator', label: 'Overtime Pay Calculator' },
+          { to: '/guides/no-tax-on-overtime', label: 'No tax on overtime in 2026: what the deduction saves you' },
           { to: '/time-card-calculator', label: 'Time Card Calculator: total your workweek' },
           { to: '/paycheck-checker', label: 'Paycheck Checker: is your overtime right?' },
           { to: '/guides/how-to-read-your-pay-stub', label: 'How to Read Your Pay Stub' },

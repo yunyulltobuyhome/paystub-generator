@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { usePageMeta } from '../hooks/usePageMeta'
 import AdSlot from './AdSlot'
 import EmbedSnippet from './EmbedSnippet'
@@ -182,6 +183,11 @@ export default function OvertimeCalc() {
           <p className="leading-relaxed">{item.a}</p>
         </div>
         ))}
+
+        <p className="text-sm text-gray-600 bg-white border border-gray-200 rounded-xl p-4">
+          From 2025 to 2028, one third of your time-and-a-half pay can be deducted on your federal return.{' '}
+          <Link to="/guides/no-tax-on-overtime" className="text-blue-600 hover:underline">See what no tax on overtime saves you</Link>.
+        </p>
 
         <RelatedTools current="/overtime-calculator" />
 

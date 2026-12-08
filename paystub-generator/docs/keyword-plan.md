@@ -1,0 +1,72 @@
+# Keyword plan: MyFreePayStub guides
+
+MyFreePayStub is the **US paycheck and payroll** site. Every article stays inside that topic:
+what lands on a pay stub, what comes out of a paycheck, and the payroll paperwork around it.
+UK and general personal-finance topics belong to JoinCalc, not here.
+
+## Evidence
+
+- 8,092 Google autocomplete suggestions collected on 2026-12-07 from 954 paycheck, payroll
+  and tax seed queries (suggestqueries.google.com). Autocomplete shows what people type, not
+  how many. Confirm volumes in Google Keyword Planner and Search Console before re-ordering.
+- Suggestion counts per cluster: withholding 503, overtime 445, bonus 442, W-4 421,
+  direct deposit / paycheck timing 418, 401(k) 192, tax refund 183, commission 176,
+  severance 168, proof of income 165, PTO 161, tips 140, pay periods 130, final paycheck 107,
+  W-2 vs 1099 / W-9 72, employer payroll tax 67, NYC 39.
+
+## Rules for every article
+
+1. **Sources.** Every rule and figure comes from an official source (irs.gov, ssa.gov,
+   dol.gov, a state revenue or labor department, taxfoundation.org for state brackets) or
+   from our own engine (`src/utils/taxCalculator.js`, `src/utils/stateIncomeTax.js`).
+   List the sources at the end of the article. If a fact cannot be sourced, leave it out.
+2. **Original angle.** Each article needs something a reader cannot get from the IRS page:
+   worked examples computed by the engine, a table across incomes or states, or a step
+   through a real form. No rewording of an existing page.
+3. **Format.** Data file in `src/content/articles/<slug>.js`, registered in
+   `src/content/articles/index.js`. Fields: slug, category, published, modified, readMins,
+   title (under 65 chars where possible, main query first), h1, description (150-160 chars,
+   a concrete number), sources, tool, intro, sections, related.
+4. **Style.** No FAQ blocks or FAQ schema. Vary section structure between articles. Avoid
+   em dashes, filler openers and summary closers. Plain American English.
+5. **Links.** Link to at least two of our tools or guides inline, and add a link to the new
+   article from the most related existing page.
+6. **Legal.** No advice phrased as a guarantee. The renderer adds the standard disclaimer.
+   No claims about specific employers, products or people.
+7. **Checks before pushing.** `npm run build` passes, `npx oxlint src` has no new errors,
+   the page renders at `dist/guides/<slug>.html` with title, description and canonical,
+   the sitemap lists it, and the body contains no em dashes.
+
+## Queue (highest demand first)
+
+Mark an item done with its publish date. Skip an item (note why) if no official source is
+available for its core facts.
+
+| # | Slug | Cluster and target queries | Status |
+|---|------|---------------------------|--------|
+| 1 | no-tax-on-overtime | no tax on overtime calculator / income limit / how to claim / is overtime taxed in 2026 | done 2026-12-08 |
+| 2 | no-tax-on-tips | no tax on tips 2026 / income limit / which jobs qualify / code TP | |
+| 3 | w4-2026 | how to fill out W-4 2026 / W-4 step 4 / claim exempt / single vs married | |
+| 4 | bonus-tax-rate-2026 | bonus tax rate 2026 / why is my bonus taxed so high / 22% vs aggregate | |
+| 5 | why-is-federal-withholding-so-low | why is no federal tax withheld from my paycheck / federal withholding too low | |
+| 6 | pay-periods-2026 | how many pay periods in 2026 / biweekly pay periods 2026 / 27 pay periods | |
+| 7 | direct-deposit-timing | when does direct deposit hit / paycheck not deposited / payday on a holiday | |
+| 8 | w2-vs-1099 | W-2 vs 1099 take-home / W-4 vs W-2 / W-2 vs W-9 | |
+| 9 | employer-payroll-taxes | how much does an employer pay in payroll taxes / employer FICA / FUTA | |
+| 10 | final-paycheck-rules | final paycheck by state / when is a final paycheck due (state labor departments) | |
+| 11 | commission-tax | how is commission taxed / commission paycheck withholding | |
+| 12 | severance-pay-tax | how is severance taxed / severance withholding | |
+| 13 | 401k-paycheck | how much does 401(k) lower my paycheck / 2026 401(k) limit | |
+| 14 | pto-payout-tax | is PTO payout taxed / vacation payout withholding | |
+| 15 | senior-deduction-paycheck | new $6,000 senior deduction / working seniors and withholding | |
+| 16 | nyc-paycheck | NYC take-home pay / New York City income tax on a paycheck | |
+| 17 | proof-of-income-car-loan | pay stubs for a car loan / proof of income for a mortgage | |
+| 18 | supplemental-wages | supplemental wages explained / flat 22% and 37% rates | |
+| 19 | tax-refund-from-paycheck | how big will my refund be / refund from W-2 withholding | |
+| 20 | additional-medicare-tax | additional Medicare tax 0.9% on a paycheck | |
+
+## Cadence
+
+One article a day was requested. JoinCalc's plan capped itself at two a week to keep every
+article sourced and original; the daily schedule keeps the same bar and skips a day rather
+than publish something thin.
