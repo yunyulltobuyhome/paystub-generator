@@ -10,7 +10,7 @@ export default function PrivacyPolicy() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
       <h1 className="text-2xl font-extrabold text-gray-800 mb-2">Privacy Policy</h1>
-      <p className="text-sm text-gray-400 mb-8">Last updated: June 30, 2026</p>
+      <p className="text-sm text-gray-400 mb-8">Last updated: December 9, 2026</p>
 
       <div className="space-y-8 text-sm text-gray-600">
         <section className="bg-blue-50 border border-blue-200 rounded-xl p-5">
@@ -67,6 +67,15 @@ export default function PrivacyPolicy() {
             <li><strong>Analytics cookies:</strong> anonymised, aggregated measurement (e.g. how many people visit and which pages are popular). This does not identify you and never includes what you type into the tools.</li>
           </ul>
           <p className="leading-relaxed mt-3">
+            <strong>Cloudflare Web Analytics.</strong> Our host, Cloudflare, adds a small measurement
+            script to each page. It does not set cookies or use local storage, and Cloudflare states
+            it does not fingerprint visitors. It records page views with technical details such as the
+            page address, referring site, browser and device type, country and page load times, which
+            we see only as aggregated totals. It never sees what you type into our tools. Because it
+            stores nothing on your device, it runs regardless of your cookie choice. See{' '}
+            <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">Cloudflare's privacy policy</a>.
+          </p>
+          <p className="leading-relaxed mt-3">
             When you first visit, a cookie banner lets you <strong>Accept</strong> or <strong>Reject</strong>
             non-essential (advertising/analytics) cookies. You can change your choice at any time via
             <strong> “Cookie settings”</strong> in the footer.
@@ -122,7 +131,7 @@ export default function PrivacyPolicy() {
           </p>
           <ul className="space-y-2 ml-4 list-disc text-gray-600">
             <li><strong>Consent</strong> (Art. 6(1)(a)): for advertising and analytics cookies. You may withdraw consent at any time via “Cookie settings”.</li>
-            <li><strong>Legitimate interests</strong> (Art. 6(1)(f)): to keep the site secure, prevent abuse, and run essential measurement, balanced against your rights.</li>
+            <li><strong>Legitimate interests</strong> (Art. 6(1)(f)): to keep the site secure, prevent abuse, and run essential, cookieless measurement (Cloudflare Web Analytics), balanced against your rights.</li>
             <li><strong>Legal obligation</strong> (Art. 6(1)(c)): where we must retain or disclose information to comply with the law.</li>
           </ul>
         </section>
