@@ -2,9 +2,11 @@
 // Each renders through components/blog/ArticlePage.jsx at /guides/<slug>.
 // Rules for new articles: docs/keyword-plan.md.
 import noTaxOnOvertime from './no-tax-on-overtime.js'
+import noTaxOnTips from './no-tax-on-tips.js'
 
 export const ARTICLES = [
   noTaxOnOvertime,
+  noTaxOnTips,
 ].sort((a, b) => b.published.localeCompare(a.published))
 
 export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug)

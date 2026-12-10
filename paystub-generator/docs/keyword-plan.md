@@ -46,7 +46,7 @@ available for its core facts.
 | # | Slug | Cluster and target queries | Status |
 |---|------|---------------------------|--------|
 | 1 | no-tax-on-overtime | no tax on overtime calculator / income limit / how to claim / is overtime taxed in 2026 | done 2026-12-08 |
-| 2 | no-tax-on-tips | no tax on tips 2026 / income limit / which jobs qualify / code TP | |
+| 2 | no-tax-on-tips | no tax on tips 2026 / income limit / which jobs qualify / code TP | done 2026-12-10 |
 | 3 | w4-2026 | how to fill out W-4 2026 / W-4 step 4 / claim exempt / single vs married | |
 | 4 | bonus-tax-rate-2026 | bonus tax rate 2026 / why is my bonus taxed so high / 22% vs aggregate | |
 | 5 | why-is-federal-withholding-so-low | why is no federal tax withheld from my paycheck / federal withholding too low | |

@@ -120,6 +120,7 @@ export default {
         '**Your paycheck.** Overtime is still withheld at your normal rate, so each stub looks the same as before.',
         '**State income tax.** The deduction is taken after adjusted gross income, so states that start from federal AGI do not pick it up automatically. Each state decides whether to offer its own version; check your state revenue department. Our [state paycheck calculators](/states) show what each state takes from your wages.',
         '**The years.** It runs for tax years 2025 through 2028 unless Congress extends it.',
+        '**Tips.** Tipped workers get a separate deduction of up to $25,000 that can be claimed alongside this one. See [no tax on tips](/guides/no-tax-on-tips).',
       ],
     },
   ],
