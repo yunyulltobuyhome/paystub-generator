@@ -3,7 +3,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 export default function About() {
   usePageMeta({
     title: 'About MyFreePayStub — Free Pay Stub & Tax Tools',
-    description: 'MyFreePayStub offers free pay stub, invoice, and tax tools for US employees, freelancers, contractors, and small businesses — no sign-up, no watermark. Learn who we are and how the site is funded.',
+    description: 'MyFreePayStub offers free pay stub, invoice, and tax tools for US employees, freelancers, contractors, and small businesses with no sign-up. Learn who we are and how the site is funded.',
     canonicalPath: '/about',
   })
   return (
@@ -18,7 +18,7 @@ export default function About() {
             MyFreePayStub is a free online pay stub generator built for US employees, freelancers,
             contractors, and small business owners. We provide accurate pay stub estimates using
             official 2026 IRS tax tables and state tax rates for all 50 states, completely free,
-            with no sign-up, no watermark, and no hidden fees.
+            with no sign-up and no hidden fees.
           </p>
         </section>
 

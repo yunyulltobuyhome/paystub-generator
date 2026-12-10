@@ -137,7 +137,7 @@ async function buildRoutes() {
     },
     '/multiple-paystubs': {
       title: 'Free Paystub Generator with YTD — Create Multiple Pay Stubs at Once (2026)',
-      desc: 'Generate multiple pay stubs at once with automatic year-to-date (YTD) totals. Free, no sign-up, no watermark. Weekly, bi-weekly, semi-monthly & monthly pay periods.',
+      desc: 'Generate multiple pay stubs at once with automatic year-to-date (YTD) totals. Free, no sign-up. Weekly, bi-weekly, semi-monthly & monthly pay periods.',
     },
     '/salary': {
       title: 'Salary After Tax & Hourly Conversions (2026) | MyFreePayStub',
@@ -225,7 +225,7 @@ async function buildRoutes() {
     },
     '/about': {
       title: 'About MyFreePayStub — Free Pay Stub & Tax Tools',
-      desc: 'MyFreePayStub offers free pay stub, invoice, and tax tools for US employees, freelancers, contractors, and small businesses — no sign-up, no watermark. Learn who we are and how the site is funded.',
+      desc: 'MyFreePayStub offers free pay stub, invoice, and tax tools for US employees, freelancers, contractors, and small businesses with no sign-up. Learn who we are and how the site is funded.',
     },
     '/contact': {
       title: 'Contact Us — MyFreePayStub',
@@ -261,6 +261,7 @@ async function buildRoutes() {
     routes[`/salary/${salarySlug(amount)}`] = {
       title: `$${amountStr} a Year After Taxes & Per Hour (2026) | MyFreePayStub`,
       desc: `$${amountStr} a year is $${(amount / 2080).toFixed(2)}/hour. See your 2026 take-home pay after federal, state, and FICA taxes in all 50 states, plus monthly, biweekly, and weekly breakdowns.`,
+      ...(INDEX_CLUSTERS.salaryAmounts ? {} : { robots: ROBOTS_NOINDEX }),
     }
   }
 
@@ -289,6 +290,7 @@ async function buildRoutes() {
     routes[`/hourly/${hourlyWageSlug(rate)}`] = {
       title: `$${rate} an Hour Is How Much a Year? (After Taxes, 2026) | MyFreePayStub`,
       desc: `$${rate} an hour is $${(rate * 2080).toLocaleString('en-US')} a year full-time. See your 2026 take-home pay after federal, state, and FICA taxes in all 50 states, plus monthly, weekly, and part-time breakdowns.`,
+      ...(INDEX_CLUSTERS.hourlyWages ? {} : { robots: ROBOTS_NOINDEX }),
     }
   }
 

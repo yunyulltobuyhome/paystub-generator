@@ -58,7 +58,18 @@ export function ArticleJsonLd({ headline, description, slug, datePublished, date
 export function ArticleByline({ slug }) {
   const meta = guideMeta(slug)
   const revised = meta.modified !== meta.published
+  const section = slug.startsWith('/guides/') ? ['/guides', 'Guides']
+    : slug.startsWith('/how-to-prove-income/') || slug.startsWith('/for/') ? ['/how-to-prove-income', 'How to Prove Income']
+    : null
   return (
+    <>
+    {section && (
+      <nav aria-label="Breadcrumb" className="text-xs text-gray-400 mb-2">
+        <Link to="/" className="hover:text-blue-600">Home</Link>
+        <span className="mx-1.5">›</span>
+        <Link to={section[0]} className="hover:text-blue-600">{section[1]}</Link>
+      </nav>
+    )}
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-500 border-y border-gray-200/80 py-2.5 my-5">
       <Link to="/editorial-standards" className="font-semibold text-gray-700 hover:text-blue-600 transition-colors">
         MyFreePayStub Editorial Team
@@ -74,6 +85,7 @@ export function ArticleByline({ slug }) {
       <span className="text-gray-300">·</span>
       <span>{meta.readTime} min read</span>
     </div>
+    </>
   )
 }
 

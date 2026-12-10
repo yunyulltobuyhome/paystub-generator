@@ -183,7 +183,7 @@ export default function StatePayStub() {
         <ToolCTA
           to="/"
           title={`Create a ${state.name} Pay Stub`}
-          desc={`Generate a free pay stub with ${state.name} state tax, federal tax, and FICA calculated automatically for 2026: no sign-up, no watermark.`}
+          desc={`Generate a free pay stub with ${state.name} state tax, federal tax, and FICA calculated automatically for 2026: no sign-up needed.`}
           label="Create Free Pay Stub →"
         />
 

@@ -17,6 +17,7 @@ const zeroAt = OT_PHASEOUT_START.single + (OT_CAP.single / 100) * 1000
 export default {
   slug: 'no-tax-on-overtime',
   category: 'Tax change',
+  topic: 'tax',
   published: '2026-12-08',
   modified: '2026-12-08',
   readMins: 7,

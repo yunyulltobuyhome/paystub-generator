@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom'
 import { usePageMeta } from '../../hooks/usePageMeta'
+import { INDEX_CLUSTERS, robotsFor } from '../../config/indexing'
 import { SALARY_AMOUNTS, parseSalarySlug, salarySlug, salaryConversions } from '../../data/salaryAmounts'
 import { takeHomeByState, federalTakeHome } from '../../utils/salaryTakeHome'
 import { ArticleJsonLd, ToolCTA, RelatedGuides, ArticleDisclaimer } from '../blog/blogShared'
@@ -14,6 +15,7 @@ export default function SalaryAfterTax() {
   const amount = parseSalarySlug(slug)
 
   usePageMeta({
+    robots: robotsFor(INDEX_CLUSTERS.salaryAmounts),
     title: amount
       ? `$${amount.toLocaleString('en-US')} a Year After Taxes & Per Hour (2026) | MyFreePayStub`
       : 'Salary After Tax | MyFreePayStub',

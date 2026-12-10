@@ -87,7 +87,7 @@ export default function EditorialStandards() {
         <section>
           <h2 className="text-lg font-bold text-gray-800 mb-3">How the site is funded</h2>
           <p className="leading-relaxed">
-            Every tool is free, with no account, no paywall, no watermark, and no upsell. The site is
+            Every tool is free, with no account, no paywall and no upsell. The site is
             supported by display advertising. Advertisers have no influence over our calculations,
             our guides, or which tools we build, and we do not accept payment for coverage or
             placement. Advertising is labelled where it appears.

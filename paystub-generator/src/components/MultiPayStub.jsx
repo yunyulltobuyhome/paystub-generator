@@ -17,7 +17,7 @@ const MEDICARE_RATE = 0.0145
 export default function MultiPayStub() {
   usePageMeta({
     title: 'Free Paystub Generator with YTD — Create Multiple Pay Stubs at Once (2026)',
-    description: 'Generate multiple pay stubs at once with automatic year-to-date (YTD) totals. Free, no sign-up, no watermark. Weekly, bi-weekly, semi-monthly & monthly pay periods.',
+    description: 'Generate multiple pay stubs at once with automatic year-to-date (YTD) totals. Free, no sign-up. Weekly, bi-weekly, semi-monthly & monthly pay periods.',
   })
 
   const [company, setCompany] = useState('')

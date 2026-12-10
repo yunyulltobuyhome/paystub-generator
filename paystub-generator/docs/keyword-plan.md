@@ -26,7 +26,8 @@ UK and general personal-finance topics belong to JoinCalc, not here.
 3. **Format.** Data file in `src/content/articles/<slug>.js`, registered in
    `src/content/articles/index.js`. Fields: slug, category, published, modified, readMins,
    title (under 65 chars where possible, main query first), h1, description (150-160 chars,
-   a concrete number), sources, tool, intro, sections, related.
+   a concrete number), topic (tax | pay | stub | proof: its group on /guides), sources,
+   tool, intro, sections, related.
 4. **Style.** No FAQ blocks or FAQ schema. Vary section structure between articles. Avoid
    em dashes, filler openers and summary closers. Plain American English.
 5. **Links.** Link to at least two of our tools or guides inline, and add a link to the new

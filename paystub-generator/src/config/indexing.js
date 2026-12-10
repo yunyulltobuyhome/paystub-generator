@@ -27,10 +27,12 @@ export const INDEX_CLUSTERS = {
   // neighbouring-state comparison and state payroll rules.
   statePaycheckCalculators: true,
 
-  // Each page's numbers differ throughout (a full 51-row take-home table
-  // computed for that amount), so these read as distinct documents.
-  salaryAmounts: true,
-  hourlyWages: true,
+  // Re-measured 2026-12-10: 78% median word overlap (max 89-91%). The numbers
+  // differ but the prose around them is one template, which an AdSense
+  // "low value content" review reads as scaled pages. Out of the index until
+  // each page carries its own analysis; the /salary and /hourly hubs stay in.
+  salaryAmounts: false,
+  hourlyWages: false,
 
   // Measured at 94% word overlap with each other — the highest of any family
   // here, despite being the oldest. The per-state variation is a name, a rate

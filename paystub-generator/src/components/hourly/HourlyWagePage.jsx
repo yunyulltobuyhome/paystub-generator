@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom'
 import { usePageMeta } from '../../hooks/usePageMeta'
+import { INDEX_CLUSTERS, robotsFor } from '../../config/indexing'
 import { HOURLY_WAGES, parseHourlyWageSlug, hourlyWageSlug, hourlyConversions, hourlyToAnnual, HOURS_SCHEDULES } from '../../data/hourlyWages'
 import { takeHomeByState, federalTakeHome } from '../../utils/salaryTakeHome'
 import { ArticleJsonLd, ToolCTA, RelatedGuides, ArticleDisclaimer } from '../blog/blogShared'
@@ -14,6 +15,7 @@ export default function HourlyWagePage() {
   const rate = parseHourlyWageSlug(slug)
 
   usePageMeta({
+    robots: robotsFor(INDEX_CLUSTERS.hourlyWages),
     title: rate
       ? `$${rate} an Hour Is How Much a Year? (After Taxes, 2026) | MyFreePayStub`
       : 'Hourly Wage to Salary | MyFreePayStub',

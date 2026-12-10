@@ -103,7 +103,7 @@ function HomePage() {
           <h1 className="text-3xl font-extrabold mb-3">Free Pay Stub Generator 2026</h1>
           <p className="text-blue-200 text-base mb-6">
             Create professional pay stubs in minutes. Auto-calculates federal & state taxes
-            for all 50 states. No sign-up, no watermark, no fees.
+            for all 50 states. No sign-up, no fees.
           </p>
           <div className="flex flex-wrap justify-center gap-3 text-sm">
             {['2026 tax tables', 'All 50 states', 'No sign-up', 'Instant PDF', '4 templates', 'Logo upload'].map(t => (
@@ -383,9 +383,49 @@ function SubPage({ backTo = '/', backLabel = '← Back', children }) {
 // Top-level nav. Kept short deliberately — everything else lives in the Tools
 // dropdown or the footer, because seven competing links is what pushed labels
 // onto two lines before.
+// Footer grouped the way established calculator and payroll sites do it:
+// tools, guides, company and legal pages each in their own column.
+const FOOTER_GROUPS = [
+  { title: 'Calculators', links: [
+    ['/paycheck-calculator', 'Paycheck Calculator'],
+    ['/states', 'Paycheck by State'],
+    ['/overtime-calculator', 'Overtime Calculator'],
+    ['/bonus-tax-calculator', 'Bonus Tax Calculator'],
+    ['/self-employment-tax-calculator', 'Self-Employment Tax'],
+    ['/hourly-to-salary-calculator', 'Hourly to Salary'],
+    ['/w4-withholding-calculator', 'W-4 Withholding'],
+    ['/tax-refund-calculator', 'Tax Refund Estimate'],
+  ] },
+  { title: 'Pay Stubs & Records', links: [
+    ['/', 'Pay Stub Generator'],
+    ['/multiple-paystubs', 'Multiple Pay Stubs'],
+    ['/paycheck-checker', 'Paycheck Checker'],
+    ['/invoice-generator', 'Invoice Generator'],
+    ['/income-verification-packet', 'Income Packet Builder'],
+    ['/payroll-calendar', 'Payroll Calendar'],
+    ['/minimum-wage', 'Minimum Wage by State'],
+  ] },
+  { title: 'Learn', links: [
+    ['/guides', 'All Guides'],
+    ['/guides/how-to-read-your-pay-stub', 'How to Read a Pay Stub'],
+    ['/guides/what-is-fica-tax', 'What Is FICA?'],
+    ['/how-to-prove-income', 'Proving Income'],
+    ['/methodology', 'How We Calculate'],
+  ] },
+  { title: 'Company', links: [
+    ['/about', 'About Us'],
+    ['/editorial-standards', 'Editorial Standards'],
+    ['/contact', 'Contact'],
+  ] },
+  { title: 'Legal', links: [
+    ['/privacy', 'Privacy Policy'],
+    ['/terms', 'Terms of Service'],
+  ] },
+]
+
 const NAV_LINKS = [
+  { path: '/paycheck-calculator', label: 'Paycheck' },
   { path: '/salary', label: 'Salary' },
-  { path: '/minimum-wage', label: 'Min Wage' },
   { path: '/states', label: 'States' },
   { path: '/guides', label: 'Guides' },
   { path: '/how-to-prove-income', label: 'Prove Income' },
@@ -498,41 +538,28 @@ function Layout({ children }) {
               It is NOT a licensed payroll service, tax preparer, or financial advisor, and does not constitute
               official payroll documentation. All pay stubs, tax figures, and calculator results, including
               self-employment, paycheck, and quarterly tax estimates, are approximations based on 2026 IRS tables
-              and simplified state rates, and <strong>do not constitute tax, legal, or financial advice</strong>.
+              and each state's published 2026 brackets, and <strong>do not constitute tax, legal, or financial advice</strong>.
               Actual amounts may vary; always verify with the IRS and a qualified CPA or tax professional.
               <strong> Intentionally falsifying income information is illegal and may constitute fraud under
               federal and state law.</strong> Users are solely responsible for the accuracy of all information entered.
             </p>
           </div>
-          <div className="text-center text-xs text-gray-400 space-y-2">
-            <div className="flex justify-center gap-4 flex-wrap">
-              <Link to="/invoice-generator" className="hover:text-blue-500 transition-colors">Invoice Generator</Link>
-              <Link to="/self-employment-tax-calculator" className="hover:text-blue-500 transition-colors">Self-Employment Tax</Link>
-              <Link to="/paycheck-calculator" className="hover:text-blue-500 transition-colors">Paycheck Calculator</Link>
-              <Link to="/hourly-to-salary-calculator" className="hover:text-blue-500 transition-colors">Hourly to Salary</Link>
-              <Link to="/overtime-calculator" className="hover:text-blue-500 transition-colors">Overtime Calculator</Link>
-              <Link to="/bonus-tax-calculator" className="hover:text-blue-500 transition-colors">Bonus Tax Calculator</Link>
-              <Link to="/multiple-paystubs" className="hover:text-blue-500 transition-colors">Multiple Pay Stubs</Link>
-              <Link to="/employment-verification-letter" className="hover:text-blue-500 transition-colors">Verification Letter</Link>
-              <Link to="/income-verification-packet" className="hover:text-blue-500 transition-colors">Income Packet Builder</Link>
-              <Link to="/states" className="hover:text-blue-500 transition-colors">Pay Stubs by State</Link>
-              <Link to="/salary" className="hover:text-blue-500 transition-colors">Salary After Tax</Link>
-              <Link to="/hourly" className="hover:text-blue-500 transition-colors">$X an Hour a Year</Link>
-              <Link to="/minimum-wage" className="hover:text-blue-500 transition-colors">Minimum Wage by State</Link>
-              <Link to="/payroll-calendar" className="hover:text-blue-500 transition-colors">Payroll Calendar</Link>
-              <Link to="/paycheck-checker" className="hover:text-blue-500 transition-colors">Paycheck Checker</Link>
-              <Link to="/real-hourly-wage-calculator" className="hover:text-blue-500 transition-colors">Real Hourly Wage</Link>
-              <Link to="/job-offer-comparison-calculator" className="hover:text-blue-500 transition-colors">Compare Job Offers</Link>
-              <Link to="/how-to-prove-income" className="hover:text-blue-500 transition-colors">Prove Income</Link>
-              <Link to="/about" className="hover:text-blue-500 transition-colors">About</Link>
-              <Link to="/methodology" className="hover:text-blue-500 transition-colors">How We Calculate</Link>
-              <Link to="/editorial-standards" className="hover:text-blue-500 transition-colors">Editorial Standards</Link>
-              <Link to="/guides" className="hover:text-blue-500 transition-colors">Guides</Link>
-              <Link to="/contact" className="hover:text-blue-500 transition-colors">Contact</Link>
-              <Link to="/privacy" className="hover:text-blue-500 transition-colors">Privacy Policy</Link>
-              <Link to="/terms" className="hover:text-blue-500 transition-colors">Terms of Service</Link>
-              <button onClick={openCookieSettings} className="hover:text-blue-500 transition-colors">Cookie settings</button>
-            </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 text-xs mb-6">
+            {FOOTER_GROUPS.map((g) => (
+              <div key={g.title}>
+                <p className="font-bold text-gray-700 mb-2">{g.title}</p>
+                <ul className="space-y-1.5">
+                  {g.links.map(([to, label]) => (
+                    <li key={to}><Link to={to} className="text-gray-500 hover:text-blue-600 transition-colors">{label}</Link></li>
+                  ))}
+                  {g.title === 'Legal' && (
+                    <li><button onClick={openCookieSettings} className="text-gray-500 hover:text-blue-600 transition-colors">Cookie settings</button></li>
+                  )}
+                </ul>
+              </div>
+            ))}
+          </nav>
+          <div className="text-center text-xs text-gray-400 space-y-2 border-t border-gray-100 pt-4">
             <p>© 2026 MyFreePayStub · Free Pay Stub Generator</p>
             <p>For informational and record-keeping purposes only. Not a licensed payroll service.</p>
           </div>

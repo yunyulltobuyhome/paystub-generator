@@ -47,7 +47,7 @@ export default function EmploymentVerificationLetter() {
         <h1 className="text-2xl font-extrabold text-gray-800 mb-1">Employment Verification Letter Generator</h1>
         <p className="text-sm text-gray-500">
           Create a professional employment verification letter template for rental, loan, or general
-          verification. Free, no sign-up, no watermark.
+          verification. Free, no sign-up.
         </p>
       </div>
 
