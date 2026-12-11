@@ -110,7 +110,7 @@ export default {
         'For 2025 returns, W-2s did not split overtime out. Notice 2025-69 lets you use a pay stub or employer statement, and divide total time-and-a-half pay by 3 if only the total is shown.',
       ],
       after: [
-        'If you expect a large deduction and would rather have the money during the year, the W-4 has a line for deductions beyond the standard deduction (Step 4(b)). Our [W-4 calculator](/w4-withholding-calculator) shows what a change does to each paycheck.',
+        'If you expect a large deduction and would rather have the money during the year, the W-4 has a line for deductions beyond the standard deduction (Step 4(b)); see [how to fill out the 2026 W-4](/guides/w4-2026). Our [W-4 calculator](/w4-withholding-calculator) shows what a change does to each paycheck.',
       ],
     },
     {

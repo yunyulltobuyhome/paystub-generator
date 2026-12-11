@@ -3,10 +3,12 @@
 // Rules for new articles: docs/keyword-plan.md.
 import noTaxOnOvertime from './no-tax-on-overtime.js'
 import noTaxOnTips from './no-tax-on-tips.js'
+import w42026 from './w4-2026.js'
 
 export const ARTICLES = [
   noTaxOnOvertime,
   noTaxOnTips,
+  w42026,
 ].sort((a, b) => b.published.localeCompare(a.published))
 
 export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug)
