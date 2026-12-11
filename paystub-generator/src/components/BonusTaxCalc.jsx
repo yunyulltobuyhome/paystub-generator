@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { STATE_TAXES, FICA } from '../data/stateTaxRates'
 import { calcStateTax } from '../utils/taxCalculator'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -166,6 +167,12 @@ export default function BonusTaxCalc() {
           <p className="leading-relaxed">{item.a}</p>
         </div>
         ))}
+
+        <p className="text-sm text-gray-600 bg-white border border-gray-200 rounded-xl p-4">
+          Withholding is not the final tax. See{' '}
+          <Link to="/guides/bonus-tax-rate-2026" className="text-blue-600 hover:underline">bonus tax rate in 2026: withheld vs. what you owe</Link>{' '}
+          for nine bonuses compared with the tax each one actually adds.
+        </p>
 
         <RelatedTools current="/bonus-tax-calculator" />
 
