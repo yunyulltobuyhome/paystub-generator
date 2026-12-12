@@ -116,7 +116,8 @@ export default function TwentySevenPaycheckYears() {
         <p className="leading-relaxed text-base">
           Whether a bi-weekly payroll runs 26 or 27 times in a year depends on the weekday payday
           falls on. In 2026 it is <strong>Thursday</strong> paydays that get 27; in 2027 it is
-          Friday. The tables below cover every weekday from {FIRST_YEAR} to {LAST_YEAR}, computed
+          Friday (see the <Link to="/guides/pay-periods-2027" className="text-blue-600 hover:underline">2027
+          pay period calendar</Link> for every schedule's three-paycheck months). The tables below cover every weekday from {FIRST_YEAR} to {LAST_YEAR}, computed
           with the same date code as our payroll calendar.
         </p>
         <p className="leading-relaxed">
@@ -266,6 +267,7 @@ export default function TwentySevenPaycheckYears() {
 
         <RelatedGuides items={[
           { to: '/payroll-calendar', label: 'Payroll Calendar Generator: every pay date for your year' },
+          { to: '/guides/pay-periods-2027', label: 'Pay periods in 2027: paydays and three-paycheck months' },
           { to: '/pto-accrual-calculator', label: 'PTO Accrual Calculator: per-period accrual' },
           { to: '/paycheck-calculator', label: 'Paycheck Calculator: take-home per period' },
           { to: '/guides/how-to-read-your-pay-stub', label: 'How to Read Your Pay Stub' },
