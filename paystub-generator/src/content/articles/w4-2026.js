@@ -115,6 +115,7 @@ export default {
       list: [
         'You marry, divorce, or a spouse starts or stops working.',
         'You take a second job or leave one.',
+        'Your stub shows little or no federal tax and you are not sure why. See [why federal withholding can be low or zero](/guides/why-is-federal-withholding-so-low).',
         'A child is born or a dependent ages out of the under-17 credit.',
         'You expect significant tips, overtime or other deductions you have not entered.',
         'Last year ended with a large refund or a balance due. Compare your pay stub\'s year-to-date federal tax against your expected tax with our [paycheck calculator](/paycheck-calculator).',
