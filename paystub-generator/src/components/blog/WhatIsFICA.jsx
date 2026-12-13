@@ -81,7 +81,9 @@ export default function WhatIsFICA() {
             Your employer pays a matching 6.2% and 1.45% on top of your wages. That employer half
             never appears on your pay stub, but it is part of what you cost: our{' '}
             <Link to="/employee-cost-calculator" className="text-blue-600 hover:underline">employee cost calculator</Link>{' '}
-            shows the full picture from the employer side.
+            shows the full picture from the employer side, and our guide to{' '}
+            <Link to="/guides/employer-payroll-taxes" className="text-blue-600 hover:underline">employer payroll taxes in 2026</Link>{' '}
+            adds federal unemployment tax by salary.
           </p>
         </section>
 

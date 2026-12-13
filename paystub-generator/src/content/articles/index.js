@@ -8,6 +8,7 @@ import bonusTaxRate2026 from './bonus-tax-rate-2026.js'
 import lowWithholding from './why-is-federal-withholding-so-low.js'
 import payPeriods2027 from './pay-periods-2027.js'
 import w2vs1099 from './w2-vs-1099.js'
+import employerPayrollTaxes from './employer-payroll-taxes.js'
 
 export const ARTICLES = [
   noTaxOnOvertime,
@@ -17,6 +18,7 @@ export const ARTICLES = [
   lowWithholding,
   payPeriods2027,
   w2vs1099,
+  employerPayrollTaxes,
 ].sort((a, b) => b.published.localeCompare(a.published))
 
 export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug)
