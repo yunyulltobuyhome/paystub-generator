@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { calcFederalTax, calcFICA, calcStateTax } from '../utils/taxCalculator'
 import { STATE_LIST } from '../utils/states'
@@ -288,6 +289,11 @@ export default function ContractorRateCalc() {
             calculator gives you as a floor, not a ceiling.
           </p>
         </div>
+
+        <p className="text-sm text-gray-600 mt-6">
+          For side-by-side 2026 numbers, including the QBI deduction, see our guide to{' '}
+          <Link to="/guides/w2-vs-1099" className="text-blue-600 hover:underline">W-2 vs 1099 take-home pay</Link>.
+        </p>
 
         <RelatedTools current="/1099-vs-w2-calculator" />
 

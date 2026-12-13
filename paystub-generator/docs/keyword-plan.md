@@ -51,8 +51,8 @@ available for its core facts.
 | 4 | bonus-tax-rate-2026 | bonus tax rate 2026 / why is my bonus taxed so high / 22% vs aggregate | done 2026-12-11 |
 | 5 | why-is-federal-withholding-so-low | why is no federal tax withheld from my paycheck / federal withholding too low | done 2026-12-12 |
 | 6 | pay-periods-2027 | how many pay periods in 2027 / biweekly pay periods 2027 / 3 paycheck months 2027 (moved to 2027: 2026 is ending) | done 2026-12-12 |
-| 7 | direct-deposit-timing | when does direct deposit hit / paycheck not deposited / payday on a holiday | |
-| 8 | w2-vs-1099 | W-2 vs 1099 take-home / W-4 vs W-2 / W-2 vs W-9 | |
+| 7 | direct-deposit-timing | when does direct deposit hit / paycheck not deposited / payday on a holiday | skipped 2026-12-13: no allowed official source for deposit timing (Fed/Nacha/state labor sites not accessible) |
+| 8 | w2-vs-1099 | W-2 vs 1099 take-home / W-4 vs W-2 / W-2 vs W-9 | done 2026-12-13 |
 | 9 | employer-payroll-taxes | how much does an employer pay in payroll taxes / employer FICA / FUTA | |
 | 10 | final-paycheck-rules | final paycheck by state / when is a final paycheck due (state labor departments) | |
 | 11 | commission-tax | how is commission taxed / commission paycheck withholding | |
