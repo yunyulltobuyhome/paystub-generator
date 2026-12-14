@@ -10,6 +10,7 @@ import payPeriods2027 from './pay-periods-2027.js'
 import w2vs1099 from './w2-vs-1099.js'
 import employerPayrollTaxes from './employer-payroll-taxes.js'
 import commissionTax from './commission-tax.js'
+import severancePayTax from './severance-pay-tax.js'
 
 export const ARTICLES = [
   noTaxOnOvertime,
@@ -21,6 +22,7 @@ export const ARTICLES = [
   w2vs1099,
   employerPayrollTaxes,
   commissionTax,
+  severancePayTax,
 ].sort((a, b) => b.published.localeCompare(a.published))
 
 export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug)

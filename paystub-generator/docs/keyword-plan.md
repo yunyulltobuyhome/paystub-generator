@@ -56,7 +56,7 @@ available for its core facts.
 | 9 | employer-payroll-taxes | how much does an employer pay in payroll taxes / employer FICA / FUTA | done 2026-12-13 |
 | 10 | final-paycheck-rules | final paycheck by state / when is a final paycheck due (state labor departments) | skipped 2026-12-14: state labor department sites not reachable from the publishing environment |
 | 11 | commission-tax | how is commission taxed / commission paycheck withholding | done 2026-12-14 |
-| 12 | severance-pay-tax | how is severance taxed / severance withholding | |
+| 12 | severance-pay-tax | how is severance taxed / severance withholding | done 2026-12-14 |
 | 13 | 401k-paycheck | how much does 401(k) lower my paycheck / 2026 401(k) limit | |
 | 14 | pto-payout-tax | is PTO payout taxed / vacation payout withholding | |
 | 15 | senior-deduction-paycheck | new $6,000 senior deduction / working seniors and withholding | |

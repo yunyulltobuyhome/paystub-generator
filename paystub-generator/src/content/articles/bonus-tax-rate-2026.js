@@ -86,6 +86,7 @@ export default {
         'If your salary plus bonus crosses $184,500, Social Security stops for the rest of the year, which raises later paychecks.',
         'States tax bonuses as income too, each with its own withholding rules. Our [paycheck calculators by state](/states) show each state\'s 2026 brackets.',
         'Commissions are supplemental wages too and follow the same rules. Our guide to [how commission is taxed](/guides/commission-tax) works through a year of uneven commission checks.',
+        'Severance is a supplemental wage as well; see [how severance pay is taxed](/guides/severance-pay-tax) for the effect of a mid-year layoff.',
       ],
     },
     {
