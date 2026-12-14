@@ -54,8 +54,8 @@ available for its core facts.
 | 7 | direct-deposit-timing | when does direct deposit hit / paycheck not deposited / payday on a holiday | skipped 2026-12-13: no allowed official source for deposit timing (Fed/Nacha/state labor sites not accessible) |
 | 8 | w2-vs-1099 | W-2 vs 1099 take-home / W-4 vs W-2 / W-2 vs W-9 | done 2026-12-13 |
 | 9 | employer-payroll-taxes | how much does an employer pay in payroll taxes / employer FICA / FUTA | done 2026-12-13 |
-| 10 | final-paycheck-rules | final paycheck by state / when is a final paycheck due (state labor departments) | |
-| 11 | commission-tax | how is commission taxed / commission paycheck withholding | |
+| 10 | final-paycheck-rules | final paycheck by state / when is a final paycheck due (state labor departments) | skipped 2026-12-14: state labor department sites not reachable from the publishing environment |
+| 11 | commission-tax | how is commission taxed / commission paycheck withholding | done 2026-12-14 |
 | 12 | severance-pay-tax | how is severance taxed / severance withholding | |
 | 13 | 401k-paycheck | how much does 401(k) lower my paycheck / 2026 401(k) limit | |
 | 14 | pto-payout-tax | is PTO payout taxed / vacation payout withholding | |

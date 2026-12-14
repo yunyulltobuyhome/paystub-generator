@@ -85,6 +85,7 @@ export default {
         'Bonuses are wages for FICA: 6.2% Social Security up to the $184,500 wage base and 1.45% Medicare, plus 0.9% Additional Medicare withheld on wages above $200,000.',
         'If your salary plus bonus crosses $184,500, Social Security stops for the rest of the year, which raises later paychecks.',
         'States tax bonuses as income too, each with its own withholding rules. Our [paycheck calculators by state](/states) show each state\'s 2026 brackets.',
+        'Commissions are supplemental wages too and follow the same rules. Our guide to [how commission is taxed](/guides/commission-tax) works through a year of uneven commission checks.',
       ],
     },
     {
