@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { usePageMeta } from '../hooks/usePageMeta'
 import AdSlot from './AdSlot'
 import EmbedSnippet from './EmbedSnippet'
@@ -246,6 +247,12 @@ export default function PtoAccrualCalc() {
           <p className="leading-relaxed">{item.a}</p>
         </div>
         ))}
+
+        <p className="text-sm text-gray-600 mt-6">
+          If unused hours are paid out when you leave, our guide to{' '}
+          <Link to="/guides/pto-payout-tax" className="text-blue-600 hover:underline">how PTO payouts are taxed</Link>{' '}
+          shows the 2026 withholding on 40 to 160 hours.
+        </p>
 
         <RelatedTools current="/pto-accrual-calculator" />
 

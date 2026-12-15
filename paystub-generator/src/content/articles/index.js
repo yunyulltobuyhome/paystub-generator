@@ -12,6 +12,7 @@ import employerPayrollTaxes from './employer-payroll-taxes.js'
 import commissionTax from './commission-tax.js'
 import severancePayTax from './severance-pay-tax.js'
 import k401Paycheck from './401k-paycheck.js'
+import ptoPayoutTax from './pto-payout-tax.js'
 
 export const ARTICLES = [
   noTaxOnOvertime,
@@ -25,6 +26,7 @@ export const ARTICLES = [
   commissionTax,
   severancePayTax,
   k401Paycheck,
+  ptoPayoutTax,
 ].sort((a, b) => b.published.localeCompare(a.published))
 
 export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug)
