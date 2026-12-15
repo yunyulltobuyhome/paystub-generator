@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { calcFederalTax, calcFICA, calcStateTax, getPayPeriods } from '../utils/taxCalculator'
 import { STATE_LIST } from '../utils/states'
@@ -234,6 +235,11 @@ export default function Contribution401kCalc() {
           <p className="leading-relaxed">{item.a}</p>
         </div>
         ))}
+
+        <p className="text-sm text-gray-600 mt-6">
+          For worked 2026 examples at several salaries, see our guide to{' '}
+          <Link to="/guides/401k-paycheck" className="text-blue-600 hover:underline">how much a 401(k) lowers your paycheck</Link>.
+        </p>
 
         <RelatedTools current="/401k-paycheck-calculator" />
 
