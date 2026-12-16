@@ -59,7 +59,7 @@ available for its core facts.
 | 12 | severance-pay-tax | how is severance taxed / severance withholding | done 2026-12-14 |
 | 13 | 401k-paycheck | how much does 401(k) lower my paycheck / 2026 401(k) limit | done 2026-12-15 |
 | 14 | pto-payout-tax | is PTO payout taxed / vacation payout withholding | done 2026-12-15 |
-| 15 | senior-deduction-paycheck | new $6,000 senior deduction / working seniors and withholding | |
+| 15 | senior-deduction-paycheck | new $6,000 senior deduction / working seniors and withholding | done 2026-12-16 |
 | 16 | nyc-paycheck | NYC take-home pay / New York City income tax on a paycheck | |
 | 17 | proof-of-income-car-loan | pay stubs for a car loan / proof of income for a mortgage | |
 | 18 | supplemental-wages | supplemental wages explained / flat 22% and 37% rates | |

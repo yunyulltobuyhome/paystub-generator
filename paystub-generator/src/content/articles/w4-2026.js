@@ -70,7 +70,7 @@ export default {
         'Qualified tips, up to $25,000, if your total income is under $150,000 ($300,000 joint). See [no tax on tips](/guides/no-tax-on-tips).',
         'The "and-a-half" part of overtime, up to $12,500 ($25,000 joint), with the same income limits. See [no tax on overtime](/guides/no-tax-on-overtime).',
         'Qualified passenger vehicle loan interest, up to $10,000, under $100,000 of income ($200,000 joint).',
-        '$6,000 for each spouse 65 or older, under $75,000 of income ($150,000 joint).',
+        '$6,000 for each spouse 65 or older, under $75,000 of income ($150,000 joint). See [the senior deduction and your paycheck](/guides/senior-deduction-paycheck).',
         'Student loan interest, deductible IRA contributions and itemized deductions above the standard deduction.',
       ],
       after: [
