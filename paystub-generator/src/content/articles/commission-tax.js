@@ -32,7 +32,7 @@ export default {
   },
   intro: [
     'Commission is ordinary wage income. On your tax return it is added to your salary and taxed at the same rates, with the same Social Security and Medicare taxes. There is no separate commission tax rate.',
-    'What differs is **withholding**. IRS Publication 15 lists commissions as supplemental wages, so an employer can withhold on them in a different way from regular pay. Depending on the method and how uneven your months are, the amount taken out during the year can be well above the tax you end up owing.',
+    'What differs is **withholding**. IRS Publication 15 lists commissions as [supplemental wages](/guides/supplemental-wages), so an employer can withhold on them in a different way from regular pay. Depending on the method and how uneven your months are, the amount taken out during the year can be well above the tax you end up owing.',
   ],
   sections: [
     {
