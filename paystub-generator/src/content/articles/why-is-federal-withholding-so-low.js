@@ -80,7 +80,7 @@ export default {
       list: [
         'Federal line at $0 and FICA lines normal: check the pay level table above, then your W-4 status and exemption.',
         'Federal amount drops after a raise in 401(k) or benefits elections: the pre-tax deductions are doing it.',
-        'Federal amount fine on each stub but a balance due every April: look for a second job or a working spouse with Step 2 blank.',
+        'Federal amount fine on each stub but a balance due every April: look for a second job or a working spouse with Step 2 blank. Our guide to [estimating your refund from a pay stub](/guides/tax-refund-from-paycheck) shows how to check before you file.',
         'Year-to-date federal tax far below what our [paycheck calculator](/paycheck-calculator) estimates for your salary: a new W-4 with an amount in Step 4(c) spreads the shortfall over the remaining checks.',
       ],
     },

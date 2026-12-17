@@ -63,7 +63,7 @@ available for its core facts.
 | 16 | nyc-paycheck | NYC take-home pay / New York City income tax on a paycheck | skipped 2026-12-16: NYC tax not in the site engine and tax.ny.gov not reachable |
 | 17 | proof-of-income-car-loan | pay stubs for a car loan / proof of income for a mortgage | skipped 2026-12-16: no allowed official source for lender income rules (CFPB/lender sites not accessible) |
 | 18 | supplemental-wages | supplemental wages explained / flat 22% and 37% rates | done 2026-12-16 |
-| 19 | tax-refund-from-paycheck | how big will my refund be / refund from W-2 withholding | |
+| 19 | tax-refund-from-paycheck | how big will my refund be / refund from W-2 withholding | done 2026-12-17 |
 | 20 | additional-medicare-tax | additional Medicare tax 0.9% on a paycheck | |
 
 ## Cadence
