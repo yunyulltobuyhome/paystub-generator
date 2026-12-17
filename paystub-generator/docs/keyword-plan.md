@@ -64,7 +64,7 @@ available for its core facts.
 | 17 | proof-of-income-car-loan | pay stubs for a car loan / proof of income for a mortgage | skipped 2026-12-16: no allowed official source for lender income rules (CFPB/lender sites not accessible) |
 | 18 | supplemental-wages | supplemental wages explained / flat 22% and 37% rates | done 2026-12-16 |
 | 19 | tax-refund-from-paycheck | how big will my refund be / refund from W-2 withholding | done 2026-12-17 |
-| 20 | additional-medicare-tax | additional Medicare tax 0.9% on a paycheck | |
+| 20 | additional-medicare-tax | additional Medicare tax 0.9% on a paycheck | done 2026-12-17 |
 
 ## Cadence
 

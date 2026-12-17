@@ -157,7 +157,9 @@ export default function WhatIsFICA() {
             <li>
               <strong>If you earn over {usd(SURTAX_AT)}:</strong> an additional 0.9% Medicare tax
               applies to the wages above that threshold only, not to your whole salary. Employers do
-              not match this one.
+              not match this one. Our guide to the{' '}
+              <Link to="/guides/additional-medicare-tax" className="text-blue-600 hover:underline">Additional Medicare Tax</Link>{' '}
+              covers married couples and two-job cases.
             </li>
             <li>
               <strong>Pre-tax health insurance lowers FICA; 401(k) does not.</strong> Section 125
