@@ -152,7 +152,9 @@ export default function WhatIsFICA() {
             <li>
               <strong>If you earn over {usd(BASE)}:</strong> you will cross the cap partway through
               the year and your take-home will jump on that paycheck: the 6.2% line stops. It
-              resets every January, which is why January take-home is lower than December's.
+              resets every January, which is why January take-home is lower than December's. See{' '}
+              <Link to="/guides/social-security-wage-base" className="text-blue-600 hover:underline">which paycheck hits the 2026 wage base</Link>{' '}
+              for your salary.
             </li>
             <li>
               <strong>If you earn over {usd(SURTAX_AT)}:</strong> an additional 0.9% Medicare tax
