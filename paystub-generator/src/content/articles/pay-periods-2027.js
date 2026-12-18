@@ -73,7 +73,7 @@ export default {
         note: 'Annual salary ÷ periods. Hourly workers are paid for hours worked, so their checks follow the calendar instead.',
       },
       after: [
-        'Semimonthly checks are about 8% larger than biweekly ones, because the same salary is split 24 ways instead of 26. Biweekly workers make up the difference with those two extra checks a year.',
+        'Semimonthly checks are about 8% larger than biweekly ones, because the same salary is split 24 ways instead of 26. Biweekly workers make up the difference with those two extra checks a year. Our [biweekly vs semimonthly comparison](/guides/biweekly-vs-semimonthly) shows the take-home side by side.',
         'In a 27-payday year, an employer either keeps the usual check and pays out more in total, or divides the salary by 27 so each check is smaller. The second approach can leave federal withholding short, since the tables still assume 26 periods. Our [27-paycheck years guide](/guides/27-paycheck-years) covers both approaches and every year through 2040.',
       ],
     },
