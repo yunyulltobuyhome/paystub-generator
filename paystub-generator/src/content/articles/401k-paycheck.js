@@ -50,7 +50,7 @@ export default {
       h2: 'What changes on the pay stub',
       list: [
         '**Federal taxable wages** drop by the contribution, and so does federal income tax withheld.',
-        '**Social Security and Medicare** stay the same. They are figured on the full gross pay, including the 401(k) amount.',
+        '**Social Security and Medicare** stay the same. They are figured on the full gross pay, including the 401(k) amount. HSA contributions through a cafeteria plan are different; see [how an HSA changes your paycheck](/guides/hsa-paycheck).',
         '**Employer contributions**, such as a match, are exempt from income tax withholding, Social Security and Medicare under Pub. 15, so they do not change the paycheck.',
       ],
     },
