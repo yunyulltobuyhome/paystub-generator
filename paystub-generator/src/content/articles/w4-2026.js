@@ -107,7 +107,7 @@ export default {
       h2: 'Claiming exempt: the two-part test',
       body: [
         'You can write "Exempt" on a 2026 W-4 only if both are true: you had no federal income tax liability in 2025, and you expect none in 2026. No liability in 2025 means your total tax on line 24 of the 2025 Form 1040 was zero (or less than certain refundable credits), or your income was below the filing threshold.',
-        'An exempt W-4 stops all federal income tax withholding, as the last row of the first table shows, but Social Security and Medicare are still withheld. The exemption lasts one year: a new W-4 is due by **February 16, 2027** to keep it. Claiming exempt when you will owe tax means a bill, and possibly a penalty, at filing time.',
+        'An exempt W-4 stops all federal income tax withholding, as the last row of the first table shows, but Social Security and Medicare are still withheld. The exemption lasts one year: a new W-4 is due by **February 16, 2027** to keep it. Claiming exempt when you will owe tax means a bill, and possibly a penalty, at filing time. For how the 2027 withholding tables change each check, see [paycheck changes in 2027](/guides/paycheck-changes-2027).',
       ],
     },
     {
