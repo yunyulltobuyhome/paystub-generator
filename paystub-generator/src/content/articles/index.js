@@ -21,6 +21,7 @@ import ssWageBase from './social-security-wage-base.js'
 import biweeklyVsSemimonthly from './biweekly-vs-semimonthly.js'
 import paycheckChanges2027 from './paycheck-changes-2027.js'
 import hsaPaycheck from './hsa-paycheck.js'
+import childTaxCreditW4 from './child-tax-credit-w4.js'
 
 export const ARTICLES = [
   noTaxOnOvertime,
@@ -43,6 +44,7 @@ export const ARTICLES = [
   biweeklyVsSemimonthly,
   paycheckChanges2027,
   hsaPaycheck,
+  childTaxCreditW4,
 ].sort((a, b) => b.published.localeCompare(a.published))
 
 export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug)
