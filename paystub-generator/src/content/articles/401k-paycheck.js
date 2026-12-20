@@ -73,7 +73,7 @@ export default {
     {
       h2: 'Roth 401(k) contributions work differently',
       body: [
-        'Designated Roth contributions are made with after-tax dollars. They come out of the paycheck after federal income tax is figured, so a Roth contribution lowers take-home pay by the full amount. Traditional and Roth contributions share the same yearly deferral limit.',
+        'Designated Roth contributions are made with after-tax dollars. They come out of the paycheck after federal income tax is figured, so a Roth contribution lowers take-home pay by the full amount. Traditional and Roth contributions share the same yearly deferral limit. For the other end, taking money out, see [W-4R withholding on retirement withdrawals](/guides/retirement-withholding-w4r).',
         'States handle 401(k) contributions under their own rules, and the figures above leave state tax out. Our [401(k) paycheck calculator](/401k-paycheck-calculator) includes your state, and the [paycheck calculator](/paycheck-calculator) shows a full check.',
       ],
     },

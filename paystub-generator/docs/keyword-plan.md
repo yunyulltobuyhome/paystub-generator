@@ -70,7 +70,7 @@ available for its core facts.
 | 23 | paycheck-changes-2027 | 2027 paycheck changes / new withholding tables (Pub. 15-T 2027) | done 2026-12-19 |
 | 24 | hsa-paycheck | HSA contribution limits / HSA pre-tax payroll deduction (IRS Pub. 969, Rev. Proc.) | done 2026-12-19 |
 | 25 | child-tax-credit-w4 | child tax credit on W-4 Step 3 / dependents and withholding | done 2026-12-20 |
-| 26 | retirement-withholding-w4r | W-4R / withholding on 401(k) or IRA withdrawals (IRS Form W-4R) | |
+| 26 | retirement-withholding-w4r | W-4R / withholding on 401(k) or IRA withdrawals (IRS Form W-4R) | done 2026-12-20 |
 | 27 | dependent-care-fsa | dependent care FSA limit / payroll deduction (IRS Pub. 503, Pub. 15-B) | |
 | 28 | backup-withholding | backup withholding 24% (IRS Topic 307) | |
 | 29 | gross-up-net-to-gross | gross-up a bonus / net to gross pay (Pub. 15) | |
