@@ -62,7 +62,7 @@ export default {
         '**After-tax payroll deduction outside a cafeteria plan:** included in wages and taxed like pay. The contribution can still be deducted on the tax return, but Social Security and Medicare are not refunded.',
       ],
       after: [
-        'Our guide on [how a 401(k) changes a paycheck](/guides/401k-paycheck) shows the comparison from the retirement side.',
+        'Our guide on [how a 401(k) changes a paycheck](/guides/401k-paycheck) shows the comparison from the retirement side, and the [dependent care FSA guide](/guides/dependent-care-fsa) covers the child care account.',
       ],
     },
   ],
