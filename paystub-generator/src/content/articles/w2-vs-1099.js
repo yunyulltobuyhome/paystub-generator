@@ -102,7 +102,7 @@ export default {
         'Nothing is withheld from 1099 payments, so contractors generally make quarterly estimated payments with Form 1040-ES.',
         'Business expenses reduce net profit, which lowers both SE tax and income tax. The examples above assume none.',
         'Above $201,750 of taxable income ($403,500 married filing jointly) in 2026, the QBI deduction starts to be limited for some businesses.',
-        'Our [self-employment tax calculator](/self-employment-tax-calculator) estimates the SE tax and quarterly payment amounts for your own numbers.',
+        'Our [self-employment tax calculator](/self-employment-tax-calculator) estimates the SE tax and quarterly payment amounts for your own numbers. If a client asks for a Form W-9 and you do not return it, they may have to hold back 24% of each payment as [backup withholding](/guides/backup-withholding).',
       ],
     },
   ],
