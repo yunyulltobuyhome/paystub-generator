@@ -95,6 +95,7 @@ export default {
         'If a large refund is likely because you are in the 10% or 12% bracket, the money returns at filing; there is no way to make the employer withhold less than 22% under the flat method.',
         'If you are in the 24% bracket or higher, the flat method under-withholds. An extra amount in Step 4(c) of the W-4 can cover the gap; see [how to fill out the 2026 W-4](/guides/w4-2026).',
         'A pre-tax 401(k) contribution taken from the bonus lowers federal income tax on it, though not FICA.',
+        'An employer that wants the employee to receive an exact amount can [gross up the bonus](/guides/gross-up-net-to-gross), dividing the target by one minus the tax rates.',
       ],
     },
   ],
