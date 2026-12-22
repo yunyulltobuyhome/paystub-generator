@@ -74,7 +74,7 @@ available for its core facts.
 | 27 | dependent-care-fsa | dependent care FSA limit / payroll deduction (IRS Pub. 503, Pub. 15-B) | done 2026-12-21 |
 | 28 | backup-withholding | backup withholding 24% (IRS Topic 307) | done 2026-12-21 |
 | 29 | gross-up-net-to-gross | gross-up a bonus / net to gross pay (Pub. 15) | done 2026-12-22 |
-| 30 | estimated-tax-side-gig | estimated tax for a side gig on top of a W-2 job (Form 1040-ES, Pub. 505) | |
+| 30 | estimated-tax-side-gig | estimated tax for a side gig on top of a W-2 job (Form 1040-ES, Pub. 505) | done 2026-12-22 |
 
 ## Cadence
 

@@ -58,7 +58,7 @@ export default {
         note: 'Single filer, $60,000 a year, 26 pay periods. Computed from the 2026 Annual Percentage Method tables (Pub. 15-T, standard schedule).',
       },
       after: [
-        'Step 3 is a straight dollar credit spread across the year: $2,200 divided by 26 checks is $84.62 less withheld each time ([more on Step 3 and dependents](/guides/child-tax-credit-w4)). Steps 4(a) and 4(b) move income instead of tax, so their effect is the amount times your bracket rate, here 12%, divided by 26. That is why a $6,000 deduction only lowers each check by about $27.',
+        'Step 3 is a straight dollar credit spread across the year: $2,200 divided by 26 checks is $84.62 less withheld each time ([more on Step 3 and dependents](/guides/child-tax-credit-w4)). Steps 4(a) and 4(b) move income instead of tax, so their effect is the amount times your bracket rate, here 12%, divided by 26. That is why a $6,000 deduction only lowers each check by about $27. Step 4(c) is the simplest place to cover tax on [side gig income](/guides/estimated-tax-side-gig) without quarterly payments.',
       ],
     },
     {
