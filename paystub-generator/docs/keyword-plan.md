@@ -75,6 +75,16 @@ available for its core facts.
 | 28 | backup-withholding | backup withholding 24% (IRS Topic 307) | done 2026-12-21 |
 | 29 | gross-up-net-to-gross | gross-up a bonus / net to gross pay (Pub. 15) | done 2026-12-22 |
 | 30 | estimated-tax-side-gig | estimated tax for a side gig on top of a W-2 job (Form 1040-ES, Pub. 505) | done 2026-12-22 |
+| 31 | two-jobs-w4 | two jobs withholding / W-4 Step 2 checkbox / multiple jobs worksheet (Form W-4 2026, Pub. 15-T) | |
+| 32 | two-earner-couple-w4 | married filing jointly both working W-4 / spouse withholding (Form W-4 2026, Pub. 505) | |
+| 33 | excess-social-security-two-employers | excess social security withheld from two jobs / refund on Form 1040 (Pub. 505) | |
+| 34 | group-term-life-imputed-income | imputed income on pay stub / group-term life over $50,000 (Pub. 15-B table) | |
+| 35 | taxable-fringe-benefits | are gift cards / cell phones / employer perks taxable on a paycheck (Pub. 15-B) | |
+| 36 | mileage-reimbursement-tax | is mileage reimbursement taxable / accountable plan / 2026 standard mileage rate (IRS notice, Pub. 15-B) | |
+| 37 | health-fsa-paycheck | health FSA limit 2026 / FSA payroll deduction (Rev. Proc. 2025-32, Pub. 15-B) | |
+| 38 | sick-pay-disability-tax | is short-term disability or sick pay taxed / third-party sick pay (Pub. 15-A) | |
+| 39 | w2-box-12-codes | W-2 box 12 codes explained (General Instructions for Forms W-2 and W-3) | |
+| 40 | nanny-tax-household-employee | nanny tax threshold / household employee payroll (Pub. 926) | |
 
 ## Cadence
 
