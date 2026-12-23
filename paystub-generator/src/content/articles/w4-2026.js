@@ -38,7 +38,7 @@ export default {
       h2: 'The five steps on one page',
       list: [
         '**Step 1, personal information.** Name, address, Social Security number and filing status: single or married filing separately, married filing jointly, or head of household. The status sets which withholding table your employer uses.',
-        '**Step 2, multiple jobs or spouse works.** Only if you hold more than one job at once, or you file jointly and your spouse also works. There are three ways to complete it, compared further down.',
+        '**Step 2, multiple jobs or spouse works.** Only if you hold more than one job at once, or you file jointly and your spouse also works. There are three ways to complete it, compared further down for a couple and in our [two jobs W-4 guide](/guides/two-jobs-w4) for one person.',
         '**Step 3, dependents and other credits.** Only if your total income will be $200,000 or less ($400,000 joint): $2,200 for each qualifying child under 17 and $500 for each other dependent, plus other credits you expect.',
         '**Step 4, other adjustments.** (a) income with no withholding, such as interest or retirement income; (b) deductions beyond the standard deduction, from the worksheet on page 4; (c) any extra dollar amount you want withheld each check.',
         '**Step 5, sign and date.** The form is not valid without a signature. An employer who does not get a properly completed form withholds as if you were single with no other entries.',

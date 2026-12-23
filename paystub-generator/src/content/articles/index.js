@@ -27,6 +27,7 @@ import dependentCareFsa from './dependent-care-fsa.js'
 import backupWithholding from './backup-withholding.js'
 import grossUp from './gross-up-net-to-gross.js'
 import estimatedTaxSideGig from './estimated-tax-side-gig.js'
+import twoJobsW4 from './two-jobs-w4.js'
 
 export const ARTICLES = [
   noTaxOnOvertime,
@@ -55,6 +56,7 @@ export const ARTICLES = [
   backupWithholding,
   grossUp,
   estimatedTaxSideGig,
+  twoJobsW4,
 ].sort((a, b) => b.published.localeCompare(a.published))
 
 export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug)
