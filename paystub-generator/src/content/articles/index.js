@@ -28,6 +28,7 @@ import backupWithholding from './backup-withholding.js'
 import grossUp from './gross-up-net-to-gross.js'
 import estimatedTaxSideGig from './estimated-tax-side-gig.js'
 import twoJobsW4 from './two-jobs-w4.js'
+import groupTermLife from './group-term-life-imputed-income.js'
 
 export const ARTICLES = [
   noTaxOnOvertime,
@@ -57,6 +58,7 @@ export const ARTICLES = [
   grossUp,
   estimatedTaxSideGig,
   twoJobsW4,
+  groupTermLife,
 ].sort((a, b) => b.published.localeCompare(a.published))
 
 export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug)

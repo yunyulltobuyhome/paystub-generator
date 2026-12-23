@@ -50,7 +50,7 @@ export default {
         `The exclusion cannot be more than the earned income of the employee or, if married, the spouse with the lower earned income. Pub. 503 has special rules for a spouse who is a student or unable to care for themselves.`,
         'A highly compensated employee, for 2026 someone who was a 5% owner or earned more than $160,000 in the preceding year, may not get the exclusion if the employer\'s plan favors highly compensated employees.',
         'Care has to be for a qualifying person, such as your child under age 13, so that you can work.',
-        'The employer reports the benefits in box 10 of Form W-2, and any amount that cannot be excluded is added to wages in boxes 1, 3 and 5.',
+        'The employer reports the benefits in box 10 of Form W-2, and any amount that cannot be excluded is added to wages in boxes 1, 3 and 5. Employer life insurance works the other way: coverage over $50,000 adds [imputed income](/guides/group-term-life-imputed-income) to taxable wages.',
       ],
     },
     {

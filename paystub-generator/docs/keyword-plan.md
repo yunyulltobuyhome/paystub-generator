@@ -76,9 +76,9 @@ available for its core facts.
 | 29 | gross-up-net-to-gross | gross-up a bonus / net to gross pay (Pub. 15) | done 2026-12-22 |
 | 30 | estimated-tax-side-gig | estimated tax for a side gig on top of a W-2 job (Form 1040-ES, Pub. 505) | done 2026-12-22 |
 | 31 | two-jobs-w4 | two jobs withholding / W-4 Step 2 checkbox / multiple jobs worksheet (Form W-4 2026, Pub. 15-T) | done 2026-12-23 |
-| 32 | two-earner-couple-w4 | married filing jointly both working W-4 / spouse withholding (Form W-4 2026, Pub. 505) | |
-| 33 | excess-social-security-two-employers | excess social security withheld from two jobs / refund on Form 1040 (Pub. 505) | |
-| 34 | group-term-life-imputed-income | imputed income on pay stub / group-term life over $50,000 (Pub. 15-B table) | |
+| 32 | two-earner-couple-w4 | married filing jointly both working W-4 / spouse withholding (Form W-4 2026, Pub. 505) | skipped 2026-12-23: already covered by the married-couple Step 2 comparison in w4-2026 |
+| 33 | excess-social-security-two-employers | excess social security withheld from two jobs / refund on Form 1040 (Pub. 505) | skipped 2026-12-23: already covered in social-security-wage-base (two employers section) |
+| 34 | group-term-life-imputed-income | imputed income on pay stub / group-term life over $50,000 (Pub. 15-B table) | done 2026-12-23 |
 | 35 | taxable-fringe-benefits | are gift cards / cell phones / employer perks taxable on a paycheck (Pub. 15-B) | |
 | 36 | mileage-reimbursement-tax | is mileage reimbursement taxable / accountable plan / 2026 standard mileage rate (IRS notice, Pub. 15-B) | |
 | 37 | health-fsa-paycheck | health FSA limit 2026 / FSA payroll deduction (Rev. Proc. 2025-32, Pub. 15-B) | |
