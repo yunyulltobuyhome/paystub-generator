@@ -4,13 +4,14 @@ import AdSlot from './AdSlot'
 import EmbedSnippet from './EmbedSnippet'
 import { AD_SLOTS } from '../config/ads'
 import RelatedTools from './RelatedTools'
+import { Link } from 'react-router-dom'
 
 // Rates are user-editable because the IRS updates the standard mileage rate
 // every year (and sometimes mid-year). Defaults are starting points only —
 // the UI tells users to confirm the current rate on IRS.gov.
 const PURPOSES = [
-  { v: 'business', l: 'Business', rate: '0.70' },
-  { v: 'medical', l: 'Medical / Moving', rate: '0.21' },
+  { v: 'business', l: 'Business', rate: '0.76' },
+  { v: 'medical', l: 'Medical / Moving', rate: '0.235' },
   { v: 'charity', l: 'Charitable', rate: '0.14' },
 ]
 
@@ -22,7 +23,7 @@ export default function MileageCalc() {
   })
 
   const [purpose, setPurpose] = useState('business')
-  const [rate, setRate] = useState('0.70')
+  const [rate, setRate] = useState('0.76')
   const [miles, setMiles] = useState('')
   const [weeklyMiles, setWeeklyMiles] = useState('')
   const [taxRate, setTaxRate] = useState('22')
@@ -104,7 +105,7 @@ export default function MileageCalc() {
             <label className={labelClass}>Rate Per Mile</label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">$</span>
-              <input type="number" step="0.001" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="0.70" className={`${inputClass} pl-7`} />
+              <input type="number" step="0.001" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="0.76" className={`${inputClass} pl-7`} />
             </div>
           </div>
         </div>
@@ -199,7 +200,9 @@ export default function MileageCalc() {
           <p className="leading-relaxed mt-3">
             Employers are not required by federal law to reimburse mileage, though some states do
             require reimbursement of necessary business expenses. Many employers use the IRS rate
-            because reimbursement at or below it is generally not taxable to the employee.
+            because reimbursement at or below it is generally not taxable to the employee. See{' '}
+            <Link to="/guides/mileage-reimbursement-tax" className="underline font-semibold">when mileage reimbursement is taxable</Link>{' '}
+            for how a flat car allowance compares.
           </p>
         </div>
 
