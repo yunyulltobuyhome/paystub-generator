@@ -40,7 +40,7 @@ export default {
         'Severance pay. See [how severance pay is taxed](/guides/severance-pay-tax).',
         'Payments for accumulated sick leave, and a lump sum for unused vacation. See [PTO payout tax](/guides/pto-payout-tax).',
         'Back pay and retroactive pay increases.',
-        'Taxable fringe benefits, payments for nondeductible moving expenses, and expense allowances paid under a nonaccountable plan.',
+        'Taxable fringe benefits, such as [employer gift cards](/guides/taxable-fringe-benefits), payments for nondeductible moving expenses, and expense allowances paid under a nonaccountable plan.',
         'Overtime pay and reported tips, though employers may choose to treat these as regular wages instead.',
       ],
     },
