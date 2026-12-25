@@ -81,7 +81,7 @@ available for its core facts.
 | 34 | group-term-life-imputed-income | imputed income on pay stub / group-term life over $50,000 (Pub. 15-B table) | done 2026-12-23 |
 | 35 | taxable-fringe-benefits | are gift cards / cell phones / employer perks taxable on a paycheck (Pub. 15-B) | done 2026-12-24 |
 | 36 | mileage-reimbursement-tax | is mileage reimbursement taxable / accountable plan / 2026 standard mileage rate (IRS notice, Pub. 15-B) | done 2026-12-24 |
-| 37 | health-fsa-paycheck | health FSA limit 2026 / FSA payroll deduction (Rev. Proc. 2025-32, Pub. 15-B) | |
+| 37 | health-fsa-paycheck | health FSA limit 2026 / FSA payroll deduction (Rev. Proc. 2025-32, Pub. 15-B) | done 2026-12-25 |
 | 38 | sick-pay-disability-tax | is short-term disability or sick pay taxed / third-party sick pay (Pub. 15-A) | |
 | 39 | w2-box-12-codes | W-2 box 12 codes explained (General Instructions for Forms W-2 and W-3) | |
 | 40 | nanny-tax-household-employee | nanny tax threshold / household employee payroll (Pub. 926) | |

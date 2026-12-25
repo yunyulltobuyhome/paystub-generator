@@ -31,6 +31,7 @@ import twoJobsW4 from './two-jobs-w4.js'
 import groupTermLife from './group-term-life-imputed-income.js'
 import taxableFringe from './taxable-fringe-benefits.js'
 import mileageTax from './mileage-reimbursement-tax.js'
+import healthFsa from './health-fsa-paycheck.js'
 
 export const ARTICLES = [
   noTaxOnOvertime,
@@ -63,6 +64,7 @@ export const ARTICLES = [
   groupTermLife,
   taxableFringe,
   mileageTax,
+  healthFsa,
 ].sort((a, b) => b.published.localeCompare(a.published))
 
 export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug)
