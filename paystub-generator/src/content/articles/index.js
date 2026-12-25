@@ -32,6 +32,7 @@ import groupTermLife from './group-term-life-imputed-income.js'
 import taxableFringe from './taxable-fringe-benefits.js'
 import mileageTax from './mileage-reimbursement-tax.js'
 import healthFsa from './health-fsa-paycheck.js'
+import sickPay from './sick-pay-disability-tax.js'
 
 export const ARTICLES = [
   noTaxOnOvertime,
@@ -65,6 +66,7 @@ export const ARTICLES = [
   taxableFringe,
   mileageTax,
   healthFsa,
+  sickPay,
 ].sort((a, b) => b.published.localeCompare(a.published))
 
 export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug)

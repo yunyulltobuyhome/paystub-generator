@@ -38,7 +38,7 @@ export default {
         'Bonuses, awards and prizes. See our [bonus tax rate guide](/guides/bonus-tax-rate-2026).',
         'Commissions. See [how commission is taxed](/guides/commission-tax).',
         'Severance pay. See [how severance pay is taxed](/guides/severance-pay-tax).',
-        'Payments for accumulated sick leave, and a lump sum for unused vacation. See [PTO payout tax](/guides/pto-payout-tax).',
+        'Payments for accumulated sick leave, and a lump sum for unused vacation. See [PTO payout tax](/guides/pto-payout-tax). Disability benefits paid while you are out sick follow separate rules; see [is short-term disability taxable](/guides/sick-pay-disability-tax).',
         'Back pay and retroactive pay increases.',
         'Taxable fringe benefits, such as [employer gift cards](/guides/taxable-fringe-benefits), payments for nondeductible moving expenses, and expense allowances paid under a nonaccountable plan.',
         'Overtime pay and reported tips, though employers may choose to treat these as regular wages instead.',
