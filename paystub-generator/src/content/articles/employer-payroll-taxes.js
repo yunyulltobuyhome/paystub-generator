@@ -85,7 +85,7 @@ export default {
     {
       h2: 'Costs this table leaves out',
       body: [
-        'State unemployment insurance is usually the largest addition. Each state sets its own rates and wage base, which can differ from the federal $7,000. Workers\' compensation insurance, health benefits, retirement matching and paid leave come on top. Our [employee cost calculator](/employee-cost-calculator) adds those to the federal figures, and the [paycheck calculator](/paycheck-calculator) shows the employee side of the same wages.',
+        'State unemployment insurance is usually the largest addition. Each state sets its own rates and wage base, which can differ from the federal $7,000. Workers\' compensation insurance, health benefits, retirement matching and paid leave come on top. Our [employee cost calculator](/employee-cost-calculator) adds those to the federal figures, and the [paycheck calculator](/paycheck-calculator) shows the employee side of the same wages. Families who hire a nanny or housekeeper follow separate household employer rules; see our [nanny tax guide](/guides/nanny-tax-household-employee).',
       ],
     },
   ],

@@ -34,6 +34,7 @@ import mileageTax from './mileage-reimbursement-tax.js'
 import healthFsa from './health-fsa-paycheck.js'
 import sickPay from './sick-pay-disability-tax.js'
 import w2Box12 from './w2-box-12-codes.js'
+import nannyTax from './nanny-tax-household-employee.js'
 
 export const ARTICLES = [
   noTaxOnOvertime,
@@ -69,6 +70,7 @@ export const ARTICLES = [
   healthFsa,
   sickPay,
   w2Box12,
+  nannyTax,
 ].sort((a, b) => b.published.localeCompare(a.published))
 
 export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug)
