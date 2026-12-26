@@ -83,7 +83,7 @@ available for its core facts.
 | 36 | mileage-reimbursement-tax | is mileage reimbursement taxable / accountable plan / 2026 standard mileage rate (IRS notice, Pub. 15-B) | done 2026-12-24 |
 | 37 | health-fsa-paycheck | health FSA limit 2026 / FSA payroll deduction (Rev. Proc. 2025-32, Pub. 15-B) | done 2026-12-25 |
 | 38 | sick-pay-disability-tax | is short-term disability or sick pay taxed / third-party sick pay (Pub. 15-A) | done 2026-12-25 |
-| 39 | w2-box-12-codes | W-2 box 12 codes explained (General Instructions for Forms W-2 and W-3) | |
+| 39 | w2-box-12-codes | W-2 box 12 codes explained (General Instructions for Forms W-2 and W-3) | done 2026-12-26 |
 | 40 | nanny-tax-household-employee | nanny tax threshold / household employee payroll (Pub. 926) | |
 
 ## Cadence

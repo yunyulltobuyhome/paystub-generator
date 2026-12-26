@@ -104,7 +104,7 @@ export default {
     {
       h2: 'How to claim it',
       list: [
-        'Find the amount. For 2026 your W-2 reports qualified overtime in box 12 with code **TT**. Contractors paid overtime see it in box 1d of Form 1099-NEC or box 14 of Form 1099-MISC.',
+        'Find the amount. For 2026 your W-2 reports qualified overtime in box 12 with code **TT** (see [all W-2 box 12 codes](/guides/w2-box-12-codes)). Contractors paid overtime see it in box 1d of Form 1099-NEC or box 14 of Form 1099-MISC.',
         'Fill in Part III of **Schedule 1-A** and attach it to Form 1040. You do not need to itemize; the deduction sits alongside the standard deduction.',
         'Use a valid Social Security number, and if you are married, file jointly. Married filing separately cannot claim it.',
         'For 2025 returns, W-2s did not split overtime out. Notice 2025-69 lets you use a pay stub or employer statement, and divide total time-and-a-half pay by 3 if only the total is shown.',
