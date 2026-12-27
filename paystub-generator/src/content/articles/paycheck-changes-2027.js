@@ -65,7 +65,7 @@ export default {
       h2: 'Other items to look at in January',
       list: [
         'Medicare stays at 1.45%, and the 0.9% Additional Medicare Tax still begins above $200,000 of wages from one employer.',
-        'A W-4 that claimed exempt from withholding for 2026 must be renewed to stay exempt in 2027.',
+        'A W-4 that claimed exempt from withholding for 2026 must be renewed to stay exempt in 2027. The [2027 W-4](/guides/w4-2027) also raises the Step 3 child amount to $2,300.',
         'A raise, new benefit elections or a new 401(k) percentage often start in January too, which can mask or exaggerate the table change.',
         'Withholding is an estimate of the tax. The [2026 W-4 guide](/guides/w4-2026) explains how to adjust it.',
       ],
