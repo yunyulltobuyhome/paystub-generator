@@ -36,6 +36,7 @@ import sickPay from './sick-pay-disability-tax.js'
 import w2Box12 from './w2-box-12-codes.js'
 import nannyTax from './nanny-tax-household-employee.js'
 import w42027 from './w4-2027.js'
+import claimExempt from './claim-exempt-w4-renewal.js'
 
 export const ARTICLES = [
   noTaxOnOvertime,
@@ -73,6 +74,7 @@ export const ARTICLES = [
   w2Box12,
   nannyTax,
   w42027,
+  claimExempt,
 ].sort((a, b) => b.published.localeCompare(a.published))
 
 export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug)
