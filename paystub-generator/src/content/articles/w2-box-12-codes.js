@@ -25,7 +25,7 @@ export default {
   },
   intro: [
     'Box 12 of Form W-2 holds amounts that need their own label, each marked with a one- or two-letter code. Some explain why your taxable wages in box 1 are lower than your pay. Others are there only for information and change nothing on your return.',
-    'The 2026 W-2 adds three codes tied to new law: **TP** for cash tips reported to the employer, **TT** for qualified overtime, and **TA** for employer contributions to a Trump account. W-2s for 2026 are the first to carry them.',
+    'The 2026 W-2 adds three codes tied to new law: **TP** for cash tips reported to the employer, **TT** for qualified overtime, and **TA** for employer contributions to a Trump account. W-2s for 2026 are the first to carry them, and they are due by February 1, 2027 (see [W-2 deadline and corrections](/guides/w2-deadline-corrections)).',
   ],
   sections: [
     {

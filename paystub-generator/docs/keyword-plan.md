@@ -87,7 +87,7 @@ available for its core facts.
 | 40 | nanny-tax-household-employee | nanny tax threshold / household employee payroll (Pub. 926) | done 2026-12-26 |
 | 41 | w4-2027 | 2027 W-4 changes / new W-4 for 2027 (Form W-4 2027, Pub. 15-T 2027) | done 2026-12-27 |
 | 42 | claim-exempt-w4-renewal | claim exempt on W-4 / exempt status expires February 15 (Form W-4, Pub. 505) | done 2026-12-27 |
-| 43 | w2-deadline-corrections | when do W-2s come out / W-2 deadline January 31 / W-2c corrections (W-2 and W-3 instructions) | |
+| 43 | w2-deadline-corrections | when do W-2s come out / W-2 deadline January 31 / W-2c corrections (W-2 and W-3 instructions) | done 2026-12-30 |
 | 44 | trump-account-employer-contribution | Trump account employer contribution / code TA (Pub. 15-A 2027, W-2 instructions) | |
 | 45 | commuter-benefits-paycheck | commuter benefits / transit and parking pre-tax limit 2026 (Pub. 15-B) | |
 | 46 | educational-assistance-5250 | employer tuition assistance $5,250 / student loan repayment benefit (Pub. 15-B) | |
