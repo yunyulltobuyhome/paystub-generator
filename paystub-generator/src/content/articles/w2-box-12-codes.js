@@ -33,7 +33,7 @@ export default {
       list: [
         '**TP: total cash tips reported to the employer.** The W-2 instructions say tips are still generally subject to income tax withholding and Social Security and Medicare. Employers also list the Treasury Tipped Occupation Code in the new box 14b. See [no tax on tips](/guides/no-tax-on-tips) for the deduction.',
         '**TT: total qualified overtime compensation.** Only the amount above the regular rate counts, for example the "half" of time-and-a-half. Overtime stays in box 1 and is still subject to withholding and FICA. See [no tax on overtime](/guides/no-tax-on-overtime).',
-        '**TA: employer contributions to a Trump account** for an employee or an employee\'s dependent under a section 128 program. The instructions say employers may contribute up to $2,500 a year beginning July 4, 2026, toward a $5,000 account limit, excluded from the employee\'s income.',
+        '**TA: employer contributions to a Trump account** for an employee or an employee\'s dependent under a section 128 program. The instructions say employers may contribute up to $2,500 a year beginning July 4, 2026, toward a $5,000 account limit, excluded from the employee\'s income. See [Trump account employer contributions](/guides/trump-account-employer-contribution).',
       ],
     },
     {

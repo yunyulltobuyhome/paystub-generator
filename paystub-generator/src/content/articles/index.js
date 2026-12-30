@@ -38,6 +38,7 @@ import nannyTax from './nanny-tax-household-employee.js'
 import w42027 from './w4-2027.js'
 import claimExempt from './claim-exempt-w4-renewal.js'
 import w2Deadline from './w2-deadline-corrections.js'
+import trumpAccount from './trump-account-employer-contribution.js'
 
 export const ARTICLES = [
   noTaxOnOvertime,
@@ -77,6 +78,7 @@ export const ARTICLES = [
   w42027,
   claimExempt,
   w2Deadline,
+  trumpAccount,
 ].sort((a, b) => b.published.localeCompare(a.published))
 
 export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug)
