@@ -77,7 +77,7 @@ export default {
         'Self-employed people and more-than-2% S corporation shareholders are not treated as employees for this exclusion.',
       ],
       after: [
-        'For other perks that do show up as taxable pay, see our [taxable fringe benefits guide](/guides/taxable-fringe-benefits). Health and dependent care accounts work in a similar pre-tax way; see the [health FSA guide](/guides/health-fsa-paycheck).',
+        'For other perks that do show up as taxable pay, see our [taxable fringe benefits guide](/guides/taxable-fringe-benefits). Health and dependent care accounts work in a similar pre-tax way; see the [health FSA guide](/guides/health-fsa-paycheck). Employer tuition and student loan help has its own yearly limit; see [educational assistance up to $5,250](/guides/educational-assistance-5250).',
       ],
     },
   ],
