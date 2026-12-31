@@ -43,7 +43,7 @@ export default {
         'Occasional personal use of a company copier that is mostly used for business',
       ],
       after: [
-        'Pub. 15-B is explicit that **cash and cash equivalents**, including gift certificates, gift cards and the use of a charge or credit card, are never excludable as de minimis, however little they are worth. Season tickets, a country club membership and weekend use of a company boat or apartment are also on its list of items that do not qualify.',
+        'Pub. 15-B is explicit that **cash and cash equivalents**, including gift certificates, gift cards and the use of a charge or credit card, are never excludable as de minimis, however little they are worth. Season tickets, a country club membership and weekend use of a company boat or apartment are also on its list of items that do not qualify. Transit passes and work parking follow their own monthly limits; see [commuter benefits](/guides/commuter-benefits-paycheck).',
       ],
     },
     {

@@ -89,7 +89,7 @@ available for its core facts.
 | 42 | claim-exempt-w4-renewal | claim exempt on W-4 / exempt status expires February 15 (Form W-4, Pub. 505) | done 2026-12-27 |
 | 43 | w2-deadline-corrections | when do W-2s come out / W-2 deadline January 31 / W-2c corrections (W-2 and W-3 instructions) | done 2026-12-30 |
 | 44 | trump-account-employer-contribution | Trump account employer contribution / code TA (Pub. 15-A 2027, W-2 instructions) | done 2026-12-30 (Pub. 15-A 2027 moved the topic to Pub. 15-B; sourced from Notice 2025-68 and W-2 instructions) |
-| 45 | commuter-benefits-paycheck | commuter benefits / transit and parking pre-tax limit 2026 (Pub. 15-B) | |
+| 45 | commuter-benefits-paycheck | commuter benefits / transit and parking pre-tax limit 2026 (Pub. 15-B) | done 2026-12-31 |
 | 46 | educational-assistance-5250 | employer tuition assistance $5,250 / student loan repayment benefit (Pub. 15-B) | |
 | 47 | adoption-assistance-paycheck | employer adoption assistance / W-2 code T (Pub. 15-B, W-2 instructions) | |
 | 48 | per-diem-travel-tax | per diem taxable or not / travel allowance on a paycheck (Pub. 15, Pub. 463) | |
