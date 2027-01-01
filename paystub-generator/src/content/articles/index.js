@@ -41,6 +41,7 @@ import w2Deadline from './w2-deadline-corrections.js'
 import trumpAccount from './trump-account-employer-contribution.js'
 import commuter from './commuter-benefits-paycheck.js'
 import eduAssist from './educational-assistance-5250.js'
+import adoption from './adoption-assistance-paycheck.js'
 
 export const ARTICLES = [
   noTaxOnOvertime,
@@ -83,6 +84,7 @@ export const ARTICLES = [
   trumpAccount,
   commuter,
   eduAssist,
+  adoption,
 ].sort((a, b) => b.published.localeCompare(a.published))
 
 export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug)

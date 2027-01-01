@@ -79,7 +79,7 @@ export default {
       },
       after: [
         'If the owners are the only employees, they cannot receive section 127 assistance at all, because of the 5% limit.',
-        'On the W-2, the excluded amount is left out of boxes 1, 3 and 5. For other benefits that are taxed, see our [taxable fringe benefits guide](/guides/taxable-fringe-benefits), and for pre-tax transit and parking, the [commuter benefits guide](/guides/commuter-benefits-paycheck).',
+        'On the W-2, the excluded amount is left out of boxes 1, 3 and 5. For other benefits that are taxed, see our [taxable fringe benefits guide](/guides/taxable-fringe-benefits), and for pre-tax transit and parking, the [commuter benefits guide](/guides/commuter-benefits-paycheck). Adoption assistance works differently: it is free of income tax but not FICA; see [employer adoption assistance](/guides/adoption-assistance-paycheck).',
       ],
     },
   ],
